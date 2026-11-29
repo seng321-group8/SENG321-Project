@@ -1,9 +1,12 @@
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
 from career_advising.models import Department, Keyword, StudentProfile
+
+User = get_user_model()
 
 
 class StudentProfileValidationTests(TestCase):
@@ -13,9 +16,15 @@ class StudentProfileValidationTests(TestCase):
             Keyword.objects.create(name=f"Topic {i}", is_active=True)
             for i in range(1, 7)
         ]
+        self._user_seq = 0
+
+    def _next_user(self):
+        self._user_seq += 1
+        return User.objects.create_user(username=f"student_test_{self._user_seq}")
 
     def _make_profile(self, gpa=Decimal("3.00"), class_year=2):
         return StudentProfile.objects.create(
+            user=self._next_user(),
             class_year=class_year,
             gpa=gpa,
             department=self.dept,

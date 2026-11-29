@@ -116,7 +116,7 @@ def cancel(user, appt_id, reason) -> Appointment:
             actor = ADVISOR
         else:
             raise NotFound()          # do not reveal other people's appointments
-       was_confirmed = appt.status == CONFIRMED
+        was_confirmed = appt.status == CONFIRMED
         appt.status = next_status(
             appt.status,
             "cancel",

@@ -6,7 +6,7 @@ States:  REQUESTED -> CONFIRMED -> COMPLETED | NO_SHOW
 "Active" = REQUESTED or CONFIRMED (a pending request already holds the slot and counts against the
 student's one-active-appointment limit).
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional
 
 from .errors import (
@@ -69,6 +69,7 @@ def next_status(
     *,
     now: Optional[datetime] = None,
     slot_end: Optional[datetime] = None,
+    slot_start: Optional[datetime] = None,
     reason: Optional[str] = None,
 ) -> str:
     if action not in TRANSITIONS:
@@ -80,6 +81,13 @@ def next_status(
         raise InvalidTransition()
     if action == "cancel" and not (reason and reason.strip()):
         raise ReasonRequired()
+    if (
+        action == "cancel"
+        and now is not None
+        and slot_start is not None
+        and (slot_start - now) <= timedelta(minutes=30)
+    ):
+        raise InvalidTransition("Görüşmeye 30 dakika veya daha az süre kala iptal yapılamaz.")
     if action in ("complete", "no_show") and (now is None or slot_end is None or now < slot_end):
         raise InvalidTransition("Randevu saati bitmeden bu işaretleme yapılamaz.")
     return target

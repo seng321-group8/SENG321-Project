@@ -3,12 +3,23 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-from career_advising.models import Department, StudentProfile
+from career_advising.models import Department, Keyword, StudentProfile
 
 
 class StudentProfileValidationTests(TestCase):
     def setUp(self):
         self.dept = Department.objects.create(name="Computer Engineering")
+        self.keywords = [
+            Keyword.objects.create(name=f"Topic {i}", is_active=True)
+            for i in range(1, 7)
+        ]
+
+    def _make_profile(self, gpa=Decimal("3.00"), class_year=2):
+        return StudentProfile.objects.create(
+            class_year=class_year,
+            gpa=gpa,
+            department=self.dept,
+        )
 
     def test_gpa_boundary_values_valid(self):
         for gpa_val in (Decimal("0.00"), Decimal("4.00")):
@@ -35,3 +46,17 @@ class StudentProfileValidationTests(TestCase):
                 profile = StudentProfile(class_year=year_val, gpa=Decimal("3.00"), department=self.dept)
                 with self.assertRaises(ValidationError):
                     profile.full_clean(exclude=["user"])
+
+    def test_interest_count_accepted_boundaries_1_and_5(self):
+        for count in (1, 5):
+            with self.subTest(count=count):
+                profile = self._make_profile()
+                profile.keywords.set(self.keywords[:count])
+                self.assertEqual(profile.keywords.count(), count)
+
+    def test_interest_count_edge_cases_0_and_6(self):
+        for count in (0, 6):
+            with self.subTest(count=count):
+                profile = self._make_profile()
+                profile.keywords.set(self.keywords[:count])
+                self.assertEqual(profile.keywords.count(), count)

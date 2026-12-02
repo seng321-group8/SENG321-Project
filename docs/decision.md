@@ -37,6 +37,7 @@ Sources: team meeting of October 27, 2026 (D-01 to D-13) and the project brief o
 | D-26 | Privacy | Accepted |
 | D-27 | Technology stack | Accepted |
 | D-28 | Advisor seed data | Accepted |
+| D-29 | Booking window | Accepted |
 
 ## D-01 Platform
 - Status: Accepted
@@ -188,13 +189,14 @@ Sources: team meeting of October 27, 2026 (D-01 to D-13) and the project brief o
 - Rationale: Transparent, testable rules; every student is matched as long as any quota is free.
 - Run time confirmed by the Product Owner on November 2, 2026: Sunday 22:00 (Europe/Istanbul).
 - Confirmed by the Product Owner on November 3, 2026: students are processed in order of fewest candidate advisors first, then by registration time.
+- Confirmed by the Product Owner on December 2, 2026: in round 3 the advisors of the student's own department that have free quota are considered first, and the one with the most free quota is chosen among them; if none has free quota, all advisors with free quota are considered. Ties are broken randomly with a seed that is fixed in tests.
 
 ## D-21 Advisor change request
 - Status: Accepted
 - Accepted on: November 2, 2026
 - Proposed by: Team (project brief)
 - Owner: Aybüke
-- Decision: A student sends a change request to the administrator with a reason (time conflict, field mismatch, communication issue, year change, other) and an explanation of at least 20 characters. Only one pending request is allowed. The administrator approves or rejects it with a note. On approval the student is re-matched excluding the previous advisor; if no other advisor is available, the student stays with the current advisor. On approval, future appointments with the previous advisor are cancelled.Moving to a new year gives the student an optional right to request a change; there is no automatic re-matching.
+- Decision: A student sends a change request to the administrator with a reason (time conflict, field mismatch, communication issue, year change, other) and an explanation of at least 20 characters. Only one pending request is allowed. The administrator approves or rejects it with a note. On approval the student is re-matched excluding the previous advisor; if no other advisor is available, the student stays with the current advisor. On approval, future appointments with the previous advisor are cancelled. Moving to a new year gives the student an optional right to request a change; there is no automatic re-matching.
 - Rationale: Fair and recorded changes without disrupting existing matches.
 - Confirmed by the Product Owner on November 3, 2026: year-change requests go to the administrator through the same flow, with the reason "year change".
 
@@ -252,3 +254,13 @@ Sources: team meeting of October 27, 2026 (D-01 to D-13) and the project brief o
 - Source: Guidance from the course instructor (in person)
 - Decision: The team prepares the advisor data itself for 24 advisors by filling in the advisor form on their behalf from public faculty pages, CVs and publications. The instructor allowed the team to simulate missing information (office hours, unanswered fields). The data is stored in `docs/data/advisor-seed.json` without names or e-mail addresses and is used for development and demonstration; it is not a confirmed response from the advisors.
 - Rationale: The advisors do not have time to fill in a form one by one. This gives realistic data without asking each advisor for time.
+
+## D-29 Booking window
+- Status: Accepted
+- Accepted on: December 2, 2026
+- Proposed by: Fatima (Lead Software Architect)
+- Confirmed by: Aybüke (Product Owner), December 2, 2026
+- Owner: Fatima
+- Decision: A student can see and book the free slots of the assigned advisor from now until 14 days from now. Office hours repeat every week, so the system shows the slots of the next two weeks only. The number of days is a setting.
+- Rationale: A limit is needed because office hours are weekly rules without an end date; two weeks is long enough to plan a meeting and short enough that the advisor's availability is still reliable.
+- Effect: `listAvailableSlots` returns only slots inside the window, and `requestAppointment` rejects a start time beyond it with `INVALID_START_TIME` (openapi.yaml).

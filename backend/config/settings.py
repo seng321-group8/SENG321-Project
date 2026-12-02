@@ -25,8 +25,11 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "corsheaders",
     "rest_framework",
+    "career_advising.accounts",
     "career_advising",
 ]
+
+AUTH_USER_MODEL = "accounts.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -100,7 +103,16 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = env_list("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
 
+# Authentication (#87). Secret and lifetimes come from the environment, never from source code.
+AUTH_TOKEN_SECRET = os.getenv("AUTH_TOKEN_SECRET", "")            # empty -> SECRET_KEY
+ACCESS_TOKEN_TTL_SECONDS = int(os.getenv("ACCESS_TOKEN_TTL_SECONDS", str(8 * 3600)))
+VERIFICATION_TOKEN_TTL_SECONDS = int(os.getenv("VERIFICATION_TOKEN_TTL_SECONDS", str(24 * 3600)))
+RESEND_VERIFICATION_LIMIT = int(os.getenv("RESEND_VERIFICATION_LIMIT", "3"))
+RESEND_VERIFICATION_WINDOW_SECONDS = int(os.getenv("RESEND_VERIFICATION_WINDOW_SECONDS", "3600"))
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
+
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["career_advising.accounts.authentication.JWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "EXCEPTION_HANDLER": "career_advising.exception_handler.api_exception_handler",
 }

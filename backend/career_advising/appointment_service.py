@@ -117,7 +117,14 @@ def cancel(user, appt_id, reason) -> Appointment:
         else:
             raise NotFound()          # do not reveal other people's appointments
         was_confirmed = appt.status == CONFIRMED
-        appt.status = next_status(appt.status, "cancel", actor, reason=reason)
+        appt.status = next_status(
+            appt.status,
+            "cancel",
+            actor,
+            now=timezone.now(),
+            slot_start=appt.slot.start,
+            reason=reason,
+        )
         appt.cancelled_by, appt.cancel_reason = user, reason.strip()
         appt.save(update_fields=["status", "cancelled_by", "cancel_reason"])
         _after_commit(notifications.send_cancellation_emails, appt.pk, was_confirmed, actor)

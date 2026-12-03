@@ -65,6 +65,22 @@ class MatchingTests(unittest.TestCase):
     def test_input_has_no_gpa_field(self):
         self.assertFalse(hasattr(self.s, "gpa"))
 
+    def test_valid_boundary_year_and_keywords(self):
+        r_min = select_advisor(S(class_year=1, department_id=1, keywords=frozenset({10})), [])
+        r_max = select_advisor(S(class_year=4, department_id=1, keywords=frozenset({1, 2, 3, 4, 5})), [])
+        self.assertFalse(r_min.matched)
+        self.assertIsNone(r_min.advisor_id)
+        self.assertFalse(r_max.matched)
+        self.assertIsNone(r_max.advisor_id)
+
+    def test_waiting_list_when_quotas_full(self):
+        r = select_advisor(
+            self.s,
+            [adv(1, {10, 20}, n=30, quota=30), adv(2, {10}, n=5, quota=5)],
+        )
+        self.assertFalse(r.matched)
+        self.assertIsNone(r.advisor_id)
+
 
 if __name__ == "__main__":
     unittest.main()

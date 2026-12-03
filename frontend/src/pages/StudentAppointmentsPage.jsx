@@ -116,9 +116,21 @@ export default function StudentAppointmentsPage() {
   }
 
   useEffect(() => {
+    let cancelled = false;
     const controller = new AbortController();
-    loadAll(statusFilter, controller.signal);
-    return () => controller.abort();
+
+    async function init() {
+      await loadAll(statusFilter, controller.signal);
+      if (cancelled) return;
+    }
+
+    init();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter]);
 
   const selectedSlot = slots.find((s) => `${s.officeHourId}__${s.startAt}` === selectedSlotKey) || null;

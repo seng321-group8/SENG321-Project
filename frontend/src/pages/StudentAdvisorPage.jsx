@@ -40,9 +40,20 @@ export default function StudentAdvisorPage() {
   }
 
   useEffect(() => {
+    let cancelled = false;
     const controller = new AbortController();
-    loadAdvisor(controller.signal);
-    return () => controller.abort();
+
+    async function init() {
+      await loadAdvisor(controller.signal);
+      if (cancelled) return;
+    }
+
+    init();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, []);
 
   if (loading) {

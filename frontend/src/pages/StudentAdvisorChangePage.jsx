@@ -59,10 +59,21 @@ export default function StudentAdvisorChangePage() {
     }
   }
 
-  useEffect(() => {
+ useEffect(() => {
+    let cancelled = false;
     const controller = new AbortController();
-    loadRequests(controller.signal);
-    return () => controller.abort();
+
+    async function init() {
+      await loadRequests(controller.signal);
+      if (cancelled) return;
+    }
+
+    init();
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, []);
 
   const hasPendingRequest = requests.some((req) => req.status === "PENDING");

@@ -6,6 +6,17 @@ import RequireRole from "./components/RequireRole.jsx";
 import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
 import LoginPage from "./pages/LoginPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
+import StudentAdvisorChangePage from "./pages/StudentAdvisorChangePage.jsx";
+import StudentAdvisorPage from "./pages/StudentAdvisorPage.jsx";
+import StudentAppointmentsPage from "./pages/StudentAppointmentsPage.jsx";
+
+const CUSTOM_PAGES = {
+  student: {
+    advisor: StudentAdvisorPage,
+    appointments: StudentAppointmentsPage,
+    "advisor-change": StudentAdvisorChangePage,
+  },
+};
 
 function PublicShell() {
   return (
@@ -38,13 +49,15 @@ export default function App() {
         <Route key={role} path={ROLE_PREFIX[role]} element={<RequireRole role={role} />}>
           <Route element={<Layout role={role} />}>
             <Route index element={<Navigate to={HOME[role]} replace />} />
-            {NAV[role].map((item) => (
-              <Route
-                key={item.path}
-                path={item.path}
-                element={<PlaceholderPage title={item.label} note={item.note} />}
-              />
-            ))}
+            {NAV[role].map((item) => {
+              const CustomComponent = CUSTOM_PAGES[role]?.[item.path];
+              const element = CustomComponent ? (
+                <CustomComponent />
+              ) : (
+                <PlaceholderPage title={item.label} note={item.note} />
+              );
+              return <Route key={item.path} path={item.path} element={element} />;
+            })}
           </Route>
         </Route>
       ))}

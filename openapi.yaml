@@ -16,8 +16,7 @@ info:
     - Appointment length is fixed at 30 minutes. The advisor enters weekly
       office hours (for example Tuesday 14:00-16:00). The system splits each
       range into 30-minute slots and shows a student the free ones within the
-      booking window (14 days by default, to be confirmed by the Product
-      Owner). A slot is free when no `REQUESTED` or `CONFIRMED` appointment
+      booking window (14 days, decision D-29). A slot is free when no `REQUESTED` or `CONFIRMED` appointment
       uses it.
     - Appointment flow: `REQUESTED` -> `CONFIRMED` / `REJECTED` ->
       `COMPLETED` / `NO_SHOW`. A student or advisor can cancel with a reason,
@@ -765,8 +764,7 @@ paths:
         Free slots are computed from the advisor's weekly office hours, minus
         the times that already have a `REQUESTED` or `CONFIRMED` appointment.
         Only times in the future and within the booking window are returned
-        (the window is a setting, 14 days by default, to be confirmed by the
-        Product Owner). A student can only see their own advisor's slots
+        (the window is 14 days, a setting, decision D-29). A student can only see their own advisor's slots
         (otherwise 403).
       parameters:
         - $ref: '#/components/parameters/AdvisorId'

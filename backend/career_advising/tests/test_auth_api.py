@@ -170,25 +170,36 @@ class ResendTests(AuthApiCase):
         self.assertEqual((res.status_code, res.json()["code"]), (400, "VALIDATION_ERROR"))
 
 
+class _AnyUser(APIView):
+    """Stands in for any protected operation: default authentication and permission classes."""
+
+    def get(self, request):
+        return Response({"id": str(request.user.id)})
+
+
 class BearerAndRoleTests(AuthApiCase):
-    PROTECTED = "/api/v1/appointments/"                        # any protected operation
+    def call(self, authorization=None):
+        extra = {"HTTP_AUTHORIZATION": authorization} if authorization is not None else {}
+        return _AnyUser.as_view()(APIRequestFactory().get("/x", **extra))
 
     def login_token(self):
         self.register_and_verify()
         return self.client.post(BASE + "login", {"email": EMAIL, "password": PASSWORD}, format="json").json()["token"]
 
     def test_protected_endpoint_needs_a_valid_token(self):
-        self.assertEqual(self.client.get(self.PROTECTED).status_code, 401)
-        res = self.client.get(self.PROTECTED, HTTP_AUTHORIZATION="Bearer not.a.token")
-        self.assertEqual((res.status_code, res.json()["code"]), (401, "UNAUTHORIZED"))
-        self.assertEqual(self.client.get(self.PROTECTED, HTTP_AUTHORIZATION="Bearer").status_code, 401)
+        self.assertEqual(self.call().status_code, 401)
+        res = self.call("Bearer not.a.token")
+        self.assertEqual((res.status_code, res.data["code"]), (401, "UNAUTHORIZED"))
+        self.assertEqual(self.call("Bearer").status_code, 401)
         user = User.objects.create_user(username="x@ankarabilim.edu.tr", email="x@ankarabilim.edu.tr", password="x")
         expired = tokens.make_access_token(user.id, "STUDENT", token_secret(), -5)
-        self.assertEqual(self.client.get(self.PROTECTED, HTTP_AUTHORIZATION=f"Bearer {expired}").status_code, 401)
+        self.assertEqual(self.call(f"Bearer {expired}").status_code, 401)
 
     def test_valid_token_is_accepted(self):
         token = self.login_token()
-        self.assertEqual(self.client.get(self.PROTECTED, HTTP_AUTHORIZATION=f"Bearer {token}").status_code, 200)
+        res = self.call(f"Bearer {token}")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.data["id"], str(User.objects.get(email=EMAIL).id))
 
     def test_role_check_gives_403_for_wrong_role_and_401_without_login(self):
         factory = APIRequestFactory()

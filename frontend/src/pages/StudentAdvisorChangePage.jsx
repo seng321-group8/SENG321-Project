@@ -1,256 +1,229 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
-import {
-  createAdvisorChangeRequest,
-  listAdvisorChangeRequests,
-} from "../api/endpoints.js";
+import { ApiError } from "../api/client.js";
+import { createAdvisorChangeRequest, getMyAdvisor, listAdvisorChangeRequests } from "../api/endpoints.js";
+import { errorMessage, formatLongDateTime } from "../utils/appointments.js";
 
-const REASON_OPTIONS = [
-  { value: "time_conflict", label: "Saat çakışması (time_conflict)" },
-  { value: "field_mismatch", label: "İlgi alanı / uzmanlık uyuşmazlığı (field_mismatch)" },
-  { value: "communication_issue", label: "İletişim sorunu (communication_issue)" },
-  { value: "year_change", label: "Sınıf değişikliği (year_change)" },
-  { value: "other", label: "Diğer (other)" },
+// Values of openapi.yaml ChangeReason (D-21).
+const REASONS = [
+  { value: "time_conflict", label: "Time conflict" },
+  { value: "field_mismatch", label: "Field mismatch" },
+  { value: "communication_issue", label: "Communication issue" },
+  { value: "year_change", label: "Year change" },
+  { value: "other", label: "Other" },
 ];
+const REASON_LABEL = Object.fromEntries(REASONS.map((item) => [item.value, item.label]));
+const MIN_EXPLANATION = 20;
+const MAX_EXPLANATION = 1000;
 
-const STATUS_LABELS = {
-  PENDING: "Beklemede (PENDING)",
-  APPROVED: "Onaylandı (APPROVED)",
-  REJECTED: "Reddedildi (REJECTED)",
+const REQUEST_BADGE = { PENDING: "badge--warning", APPROVED: "badge--success", REJECTED: "badge--danger" };
+const OUTCOME_LABEL = {
+  reassigned: "You were matched with a new advisor.",
+  kept_current_advisor: "No other advisor had a free place, so your current advisor remains.",
 };
 
-const OUTCOME_LABELS = {
-  reassigned: "Yeni danışmana atandı (reassigned)",
-  kept_current_advisor: "Mevcut danışmanda kalındı (kept_current_advisor)",
-};
-
-function formatDateTime(value) {
-  if (!value) return "-";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("tr-TR", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
-}
-
+// Screens 5a / 5b in docs/ux/student-screens.md (FR-37, FR-38, US-19).
 export default function StudentAdvisorChangePage() {
-  const [requests, setRequests] = useState([]);
-  const [reason, setReason] = useState("field_mismatch");
-  const [explanation, setExplanation] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [advisor, setAdvisor] = useState(null);
+  const [requests, setRequests] = useState([]);
+
+  const [reason, setReason] = useState("");
+  const [explanation, setExplanation] = useState("");
+  const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState(null);
 
-  async function loadRequests(signal) {
-    setLoading(true);
-    try {
-      const list = await listAdvisorChangeRequests(undefined, signal);
-      setRequests(Array.isArray(list) ? list : []);
-    } catch (err) {
-      if (err?.name === "AbortError") return;
-      setRequests([]);
-      setFeedback({
-        type: "error",
-        text: err?.message || "Danışman değişiklik talepleri yüklenemedi.",
-      });
-    } finally {
-      if (!signal?.aborted) setLoading(false);
-    }
-  }
-
- useEffect(() => {
-    let cancelled = false;
+  useEffect(() => {
     const controller = new AbortController();
 
-    async function init() {
-      await loadRequests(controller.signal);
-      if (cancelled) return;
+    async function load() {
+      setLoading(true);
+      setLoadError("");
+      try {
+        let assigned = null;
+        try {
+          assigned = (await getMyAdvisor(controller.signal))?.advisor || null;
+        } catch (err) {
+          if (!(err instanceof ApiError && err.status === 404)) throw err;
+        }
+        const list = await listAdvisorChangeRequests(undefined, controller.signal);
+        if (controller.signal.aborted) return;
+        setAdvisor(assigned);
+        setRequests(Array.isArray(list) ? list : []);
+      } catch (err) {
+        if (controller.signal.aborted) return;
+        setLoadError(errorMessage(err, "Could not load your advisor change requests."));
+      }
+      if (!controller.signal.aborted) setLoading(false);
     }
 
-    init();
+    load();
+    return () => controller.abort();
+  }, [reloadKey]);
 
-    return () => {
-      cancelled = true;
-      controller.abort();
-    };
-  }, []);
+  const pending = requests.find((item) => item.status === "PENDING") || null;
+  const history = requests.filter((item) => item.status !== "PENDING");
+  const shownReason = pending ? pending.reason : reason;
+  const shownExplanation = pending ? pending.explanation || "" : explanation;
 
-  const hasPendingRequest = requests.some((req) => req.status === "PENDING");
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    const trimmed = explanation.trim();
-    if (trimmed.length < 20) {
-      setFeedback({
-        type: "error",
-        text: "Açıklama en az 20 karakter olmalıdır.",
-      });
-      return;
+  function validate() {
+    const next = {};
+    if (!reason) next.reason = "Select a reason.";
+    if (explanation.trim().length < MIN_EXPLANATION) {
+      next.explanation = `Write at least ${MIN_EXPLANATION} characters.`;
     }
+    return next;
+  }
 
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (pending) return;
+    const next = validate();
+    setErrors(next);
+    setSubmitError("");
+    if (Object.keys(next).length) return;
     setSubmitting(true);
-    setFeedback(null);
     try {
-      await createAdvisorChangeRequest({
-        reason,
-        explanation: trimmed,
-      });
+      await createAdvisorChangeRequest({ reason, explanation: explanation.trim() });
+      setReason("");
       setExplanation("");
-      setFeedback({
-        type: "success",
-        text: "Danışman değişiklik talebin oluşturuldu.",
-      });
-      await loadRequests();
+      setReloadKey((key) => key + 1);
     } catch (err) {
-      setFeedback({
-        type: "error",
-        text: err?.message || "Talep gönderilemedi.",
-      });
+      setSubmitError(errorMessage(err, "The request could not be sent."));
     } finally {
       setSubmitting(false);
     }
   }
 
-  return (
-    <section className="card">
-      <div className="profile-header">
-        <div>
-          <span className="eyebrow">Student · #95</span>
-          <h1>Advisor Change</h1>
-          <p className="muted">
-            Aynı anda yalnızca 1 beklemede (PENDING) talep bulunabilir.
-          </p>
-        </div>
-        <button type="button" className="button" onClick={() => loadRequests()}>
-          Yenile
-        </button>
+  if (loading) {
+    return (
+      <div className="profile-center">
+        <section className="card profile-card">
+          <p className="muted">Loading...</p>
+        </section>
       </div>
+    );
+  }
 
-      {feedback && (
-        <div
-          className={`alert ${
-            feedback.type === "error"
-              ? "alert--error"
-              : feedback.type === "success"
-                ? "alert--success"
-                : "alert--info"
-          }`}
-          role="alert"
-        >
-          <p>{feedback.text}</p>
-        </div>
-      )}
+  return (
+    <div className="profile-center">
+      <section className="card profile-card">
+        <h1 className="profile-card__title">Request Advisor Change</h1>
 
-      {loading ? (
-        <p className="muted">Talepler yükleniyor...</p>
-      ) : (
-        <div className="profile-layout">
-          <div className="cv-box">
-            <h2>Yeni Değişiklik Talebi Oluştur</h2>
-            {hasPendingRequest ? (
-              <div className="alert alert--info" style={{ marginBottom: 0 }}>
-                <p>
-                  Zaten beklemede (PENDING) bir danışman değişiklik talebin var. Sonuçlanana kadar yeni talep açamazsın.
-                </p>
+        {loadError && (
+          <div className="alert alert--error" role="alert">
+            <p>{loadError}</p>
+          </div>
+        )}
+
+        {!loadError && !advisor && !pending && (
+          <div className="alert alert--info">
+            <p>
+              You can request an advisor change after you are matched. See <Link to="/student/advisor">My Advisor</Link>.
+            </p>
+          </div>
+        )}
+
+        {!loadError && (advisor || pending) && (
+          <form className="form" onSubmit={handleSubmit} noValidate>
+            {advisor && (
+              <div className="info-box">
+                Current Advisor: {advisor.fullName}
+                {advisor.department?.name ? ` • ${advisor.department.name}` : ""}
               </div>
-            ) : (
-              <form className="form" onSubmit={handleSubmit}>
-                <div className="field">
-                  <label htmlFor="change-reason" className="field__label">
-                    Gerekçe (Reason)
-                  </label>
-                  <select
-                    id="change-reason"
-                    className="field__input"
-                    value={reason}
-                    onChange={(e) => setReason(e.target.value)}
-                  >
-                    {REASON_OPTIONS.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+            )}
 
-                <div className="field">
-                  <label htmlFor="change-explanation" className="field__label">
-                    Açıklama (20 - 1000 karakter)
-                  </label>
-                  <textarea
-                    id="change-explanation"
-                    rows={5}
-                    minLength={20}
-                    maxLength={1000}
-                    required
-                    className="field__input"
-                    placeholder="Danışman değişikliği isteme nedenini en az 20 karakterle açıkla..."
-                    value={explanation}
-                    onChange={(e) => setExplanation(e.target.value)}
-                  />
-                  <span className="field__hint">{explanation.trim().length} / 1000 karakter</span>
-                </div>
+            <div className="field">
+              <label htmlFor="reason" className="field__label">
+                Reason
+              </label>
+              <select
+                id="reason"
+                className={errors.reason ? "field__input field__input--error" : "field__input"}
+                value={shownReason}
+                onChange={(event) => setReason(event.target.value)}
+                disabled={Boolean(pending)}
+              >
+                <option value="">Select a reason</option>
+                {REASONS.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+              {errors.reason && <span className="field__error">{errors.reason}</span>}
+            </div>
 
-                <button
-                  type="submit"
-                  className="button button--primary"
-                  disabled={submitting}
-                >
-                  {submitting ? "Gönderiliyor..." : "Talep Gönder"}
+            <div className="field">
+              <label htmlFor="explanation" className="field__label">
+                Explanation
+              </label>
+              <textarea
+                id="explanation"
+                rows={4}
+                maxLength={MAX_EXPLANATION}
+                className={errors.explanation ? "field__input field__input--error" : "field__input"}
+                placeholder="Explain why you are requesting an advisor change..."
+                value={shownExplanation}
+                onChange={(event) => setExplanation(event.target.value)}
+                disabled={Boolean(pending)}
+              />
+              <span className="field__hint field__hint--right">
+                Minimum {MIN_EXPLANATION} characters
+                {!pending ? ` (${explanation.trim().length}/${MIN_EXPLANATION})` : ""}
+              </span>
+              {errors.explanation && <span className="field__error">{errors.explanation}</span>}
+            </div>
+
+            {submitError && (
+              <div className="alert alert--error" role="alert">
+                <p>{submitError}</p>
+              </div>
+            )}
+
+            {pending ? (
+              <>
+                <button type="button" className="button button--full button--locked" disabled>
+                  Request pending
                 </button>
-              </form>
-            )}
-          </div>
-
-          <div className="cv-box">
-            <h2>Taleplerim</h2>
-            {requests.length === 0 ? (
-              <p className="muted" style={{ margin: 0 }}>Henüz danışman değişiklik talebin yok.</p>
+                <div className="alert alert--warning" role="status">
+                  <p>
+                    <strong>Status: Pending Admin Review</strong> — If approved, you will be re-matched (excluding your
+                    previous advisor). If rejected, your current advisor remains.
+                  </p>
+                </div>
+              </>
             ) : (
-              <div className="form">
-                {requests.map((req) => {
-                  const badgeClass =
-                    req.status === "APPROVED" ? "badge--matched" : "badge--waiting";
-                  return (
-                    <div key={req.id} className="cv-box">
-                      <div className="profile-header">
-                        <div className="cv-box__meta">
-                          <strong>{req.reason}</strong>
-                          <span className="muted">
-                            Oluşturulma: {formatDateTime(req.createdAt)}
-                          </span>
-                        </div>
-                        <span className={`badge ${badgeClass}`}>
-                          {STATUS_LABELS[req.status] || req.status}
-                        </span>
-                      </div>
-
-                      {req.explanation && (
-                        <p className="muted" style={{ margin: 0 }}>
-                          Açıklama: {req.explanation}
-                        </p>
-                      )}
-
-                      {req.outcome && (
-                        <p className="muted" style={{ margin: 0 }}>
-                          Sonuç: {OUTCOME_LABELS[req.outcome] || req.outcome}
-                        </p>
-                      )}
-
-                      {req.decisionNote && (
-                        <p className="muted" style={{ margin: 0 }}>
-                          Yönetici notu: {req.decisionNote}
-                        </p>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              <button type="submit" className="button button--primary button--full" disabled={submitting}>
+                {submitting ? "Sending..." : "Submit Request"}
+              </button>
             )}
-          </div>
-        </div>
-      )}
-    </section>
+          </form>
+        )}
+
+        {history.length > 0 && (
+          <>
+            <h2 className="section-title section-title--spaced">Previous Requests</h2>
+            <div className="list">
+              {history.map((item) => (
+                <div key={item.id} className="row-card">
+                  <div className="row-card__head">
+                    <span>{REASON_LABEL[item.reason] || item.reason}</span>
+                    <span className={`badge ${REQUEST_BADGE[item.status] || "badge--neutral"}`}>{item.status}</span>
+                  </div>
+                  <p className="row-card__meta">Sent: {formatLongDateTime(item.createdAt)}</p>
+                  {item.outcome && <p className="row-card__meta">{OUTCOME_LABEL[item.outcome] || item.outcome}</p>}
+                  {item.decisionNote && <p className="row-card__meta">Administrator note: {item.decisionNote}</p>}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+    </div>
   );
 }

@@ -1,3 +1,5 @@
+> **Status (#86):** `models.py` now follows `docs/architecture/class-diagram.md` and `openapi.yaml` v0.5.0 (UUID keys, `Interest`, weekly `OfficeHour`, `AdvisorChangeRequest`, `MatchingRun`/`MatchingResult`). The old single-round matching service, the appointment service and their endpoints were removed; they are rebuilt on the new models in #89 (matching), #90 (appointments) and #130 (e-mails, `.ics`). Pure rules in `domain/` are unchanged. Accounts, login and roles are in `accounts/`.
+
 # career_advising — Uygulama ve Entegrasyon modülü (Bölüm 6)
 
 Kapsam: **kural tabanlı eşleştirme servisi**, **ofis saati / randevu akışı** ve **e-posta + .ics takvim entegrasyonu**.

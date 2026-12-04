@@ -13,7 +13,8 @@ import StudentAppointmentsPage from "./pages/StudentAppointmentsPage.jsx";
 import StudentProfilePage from "./pages/StudentProfilePage.jsx";
 import VerifyEmailPage from "./pages/VerifyEmailPage.jsx";
 
-const CUSTOM_PAGES = {
+// Screens that are already built. Every other NAV entry shows a placeholder.
+const PAGES = {
   student: {
     profile: StudentProfilePage,
     advisor: StudentAdvisorPage,
@@ -35,6 +36,11 @@ function RootRedirect() {
   return <Navigate to={session ? homePathFor(session.role) : "/login"} replace />;
 }
 
+function elementForRoute(role, item) {
+  const Page = PAGES[role]?.[item.path];
+  return Page ? <Page /> : <PlaceholderPage title={item.label} note={item.note} />;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -51,15 +57,9 @@ export default function App() {
         <Route key={role} path={ROLE_PREFIX[role]} element={<RequireRole role={role} />}>
           <Route element={<Layout role={role} />}>
             <Route index element={<Navigate to={HOME[role]} replace />} />
-            {NAV[role].map((item) => {
-              const CustomComponent = CUSTOM_PAGES[role]?.[item.path];
-              const element = CustomComponent ? (
-                <CustomComponent />
-              ) : (
-                <PlaceholderPage title={item.label} note={item.note} />
-              );
-              return <Route key={item.path} path={item.path} element={element} />;
-            })}
+            {NAV[role].map((item) => (
+              <Route key={item.path} path={item.path} element={elementForRoute(role, item)} />
+            ))}
           </Route>
         </Route>
       ))}

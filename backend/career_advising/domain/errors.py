@@ -6,8 +6,9 @@ class DomainError(Exception):
     code = "bad_request"
     default_message = "Geçersiz istek."
 
-    def __init__(self, message=None):
+    def __init__(self, message=None, details=None):
         self.message = message or self.default_message
+        self.details = details  # optional list of {"field": ..., "message": ...}
         super().__init__(self.message)
 
 
@@ -75,3 +76,71 @@ class NotFound(DomainError):
     status_code = 404
     code = "not_found"
     default_message = "Kayıt bulunamadı."
+
+
+# --- Authentication and authorization (#87). Codes follow openapi.yaml (upper-case) ---
+
+class ValidationFailed(DomainError):
+    status_code = 400
+    code = "VALIDATION_ERROR"
+    default_message = "The request could not be validated."
+
+
+class EmailDomainNotAllowed(DomainError):
+    status_code = 400
+    code = "EMAIL_DOMAIN_NOT_ALLOWED"
+    default_message = "Only ankarabilim.edu.tr e-mail addresses can register."
+
+
+class StudentEmailFormatInvalid(DomainError):
+    status_code = 400
+    code = "STUDENT_EMAIL_FORMAT_INVALID"
+    default_message = "A student e-mail must look like s230205030@ankarabilim.edu.tr (s + 9 digits)."
+
+
+class AdvisorSelfRegistrationNotAllowed(DomainError):
+    status_code = 400
+    code = "ADVISOR_SELF_REGISTRATION_NOT_ALLOWED"
+    default_message = "Advisor accounts are created by an administrator."
+
+
+class EmailAlreadyRegistered(DomainError):
+    status_code = 409
+    code = "EMAIL_ALREADY_REGISTERED"
+    default_message = "An account with this e-mail already exists."
+
+
+class VerificationTokenInvalid(DomainError):
+    status_code = 400
+    code = "VERIFICATION_TOKEN_INVALID"
+    default_message = "The verification link is invalid or has expired."
+
+
+class EmailAlreadyVerified(DomainError):
+    status_code = 409
+    code = "EMAIL_ALREADY_VERIFIED"
+    default_message = "This e-mail address is already verified."
+
+
+class EmailNotVerified(DomainError):
+    status_code = 403
+    code = "EMAIL_NOT_VERIFIED"
+    default_message = "You must verify your e-mail address before logging in."
+
+
+class Unauthorized(DomainError):
+    status_code = 401
+    code = "UNAUTHORIZED"
+    default_message = "Authentication is required."
+
+
+class Forbidden(DomainError):
+    status_code = 403
+    code = "FORBIDDEN"
+    default_message = "You are not allowed to access this resource."
+
+
+class TooManyRequests(DomainError):
+    status_code = 429
+    code = "TOO_MANY_REQUESTS"
+    default_message = "Too many attempts. Try again later."

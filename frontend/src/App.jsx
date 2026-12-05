@@ -6,6 +6,9 @@ import RequireRole from "./components/RequireRole.jsx";
 import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
 import LoginPage from "./pages/LoginPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
+import RegisterPage from "./pages/RegisterPage.jsx";
+import StudentProfilePage from "./pages/StudentProfilePage.jsx";
+import VerifyEmailPage from "./pages/VerifyEmailPage.jsx";
 
 function PublicShell() {
   return (
@@ -20,6 +23,13 @@ function RootRedirect() {
   return <Navigate to={session ? homePathFor(session.role) : "/login"} replace />;
 }
 
+function elementForRoute(role, item) {
+  if (role === "student" && item.path === "profile") {
+    return <StudentProfilePage />;
+  }
+  return <PlaceholderPage title={item.label} note={item.note} />;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -27,10 +37,8 @@ export default function App() {
 
       <Route element={<PublicShell />}>
         <Route path="/login" element={<LoginPage />} />
-        <Route
-          path="/register"
-          element={<PlaceholderPage title="Register" note="Name, school e-mail and password (issue #94)." />}
-        />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" note="This address does not exist." />} />
       </Route>
 
@@ -42,7 +50,7 @@ export default function App() {
               <Route
                 key={item.path}
                 path={item.path}
-                element={<PlaceholderPage title={item.label} note={item.note} />}
+                element={elementForRoute(role, item)}
               />
             ))}
           </Route>

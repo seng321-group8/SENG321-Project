@@ -7,8 +7,21 @@ import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
 import LoginPage from "./pages/LoginPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import StudentAdvisorChangePage from "./pages/StudentAdvisorChangePage.jsx";
+import StudentAdvisorPage from "./pages/StudentAdvisorPage.jsx";
+import StudentAppointmentsPage from "./pages/StudentAppointmentsPage.jsx";
 import StudentProfilePage from "./pages/StudentProfilePage.jsx";
 import VerifyEmailPage from "./pages/VerifyEmailPage.jsx";
+
+// Screens that are already built. Every other NAV entry shows a placeholder.
+const PAGES = {
+  student: {
+    profile: StudentProfilePage,
+    advisor: StudentAdvisorPage,
+    appointments: StudentAppointmentsPage,
+    "advisor-change": StudentAdvisorChangePage,
+  },
+};
 
 function PublicShell() {
   return (
@@ -24,10 +37,8 @@ function RootRedirect() {
 }
 
 function elementForRoute(role, item) {
-  if (role === "student" && item.path === "profile") {
-    return <StudentProfilePage />;
-  }
-  return <PlaceholderPage title={item.label} note={item.note} />;
+  const Page = PAGES[role]?.[item.path];
+  return Page ? <Page /> : <PlaceholderPage title={item.label} note={item.note} />;
 }
 
 export default function App() {
@@ -47,11 +58,7 @@ export default function App() {
           <Route element={<Layout role={role} />}>
             <Route index element={<Navigate to={HOME[role]} replace />} />
             {NAV[role].map((item) => (
-              <Route
-                key={item.path}
-                path={item.path}
-                element={elementForRoute(role, item)}
-              />
+              <Route key={item.path} path={item.path} element={elementForRoute(role, item)} />
             ))}
           </Route>
         </Route>

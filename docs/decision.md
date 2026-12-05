@@ -38,6 +38,7 @@ Sources: team meeting of October 27, 2026 (D-01 to D-13) and the project brief o
 | D-27 | Technology stack | Accepted |
 | D-28 | Advisor seed data | Accepted |
 | D-29 | Booking window | Accepted |
+| D-30 | Sprint 3 MVP scope | Accepted |
 
 ## D-01 Platform
 - Status: Accepted
@@ -264,3 +265,12 @@ Sources: team meeting of October 27, 2026 (D-01 to D-13) and the project brief o
 - Decision: A student can see and book the free slots of the assigned advisor from now until 14 days from now. Office hours repeat every week, so the system shows the slots of the next two weeks only. The number of days is a setting.
 - Rationale: A limit is needed because office hours are weekly rules without an end date; two weeks is long enough to plan a meeting and short enough that the advisor's availability is still reliable.
 - Effect: `listAvailableSlots` returns only slots inside the window, and `requestAppointment` rejects a start time beyond it with `INVALID_START_TIME` (openapi.yaml).
+
+## D-30 Sprint 3 MVP scope
+- Status: Accepted
+- Accepted on: December 2, 2026
+- Proposed by: Aybüke (Product Owner)
+- Owner: Aybüke
+- Decision: The Sprint 3 MVP contains the 20 P1 stories of the backlog (US-01 – US-20, 60 points) and the advisor change request (US-25, US-26, 8 points), 22 stories and 68 points in total: registration, e-mail verification and sign-in; administration of interests, advisor accounts and quotas; student and advisor profiles; the weekly three-round matching with "run now" and run history; office hours; appointment request, decision, cancellation and outcome; appointment e-mails with an .ics file; the advisor change request and its decision. The following stories are deferred to the final submission: Google Calendar connection and Google Meet links (US-21), the manual meeting link (US-22), CV upload and download (US-23, US-24). In the MVP an online appointment can be requested and confirmed, and the meeting link is shared outside the system until US-21 and US-22 are delivered. The MVP is demonstrated with the seed data of D-28 and demo accounts for a student, an advisor and an administrator; e-mails use the development e-mail backend in the demonstration.
+- Rationale: The MVP covers the main flow of the product from registration to a completed appointment. The advisor change request was a P2 story; it is moved into the MVP because its API and screens are already planned in Sprint 3 (#91, #95, #132) and the team has capacity. Calendar integration and CV handling depend on external services and file storage and are not needed to demonstrate the main flow.
+- Tracking: Each story is delivered through the Sprint 3 technical issues listed in `docs/backlog.md` §8.

@@ -26,9 +26,16 @@ function buildUrl(baseUrl, path, query) {
 
 export async function apiRequest(
   path,
-  { method = "GET", body, query, signal, baseUrl = API_BASE_URL } = {},
+  {
+    method = "GET",
+    body,
+    query,
+    signal,
+    baseUrl = API_BASE_URL,
+    accept = "application/json, */*",
+  } = {},
 ) {
-  const headers = { Accept: "application/json" };
+  const headers = { Accept: accept };
   const session = getSession();
   if (session?.token) headers.Authorization = `Bearer ${session.token}`;
 
@@ -51,7 +58,7 @@ export async function apiRequest(
   const data = isJson ? await response.json().catch(() => null) : null;
 
   if (!response.ok) throw new ApiError(response.status, data);
-    if (!isJson) {
+  if (!isJson) {
     const file = await response.blob();
     return file.size > 0 ? file : null;
   }

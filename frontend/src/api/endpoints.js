@@ -50,7 +50,10 @@ export function uploadMyCv(file, signal) {
 }
 
 export function downloadMyCv(signal) {
-  return apiRequest("/students/me/cv", { signal });
+  return apiRequest("/students/me/cv", {
+    signal,
+    accept: "application/pdf, application/json",
+  });
 }
 
 export function deleteMyCv(signal) {
@@ -58,7 +61,10 @@ export function deleteMyCv(signal) {
 }
 
 export function downloadStudentCv(studentId, signal) {
-  return apiRequest(`/students/${studentId}/cv`, { signal });
+  return apiRequest(`/students/${studentId}/cv`, {
+    signal,
+    accept: "application/pdf, application/json",
+  });
 }
 
 // Advisor
@@ -152,7 +158,10 @@ export function cancelAppointment(appointmentId, reason, signal) {
 }
 
 export function downloadAppointmentCalendar(appointmentId, signal) {
-  return apiRequest(`/appointments/${appointmentId}/calendar.ics`, { signal });
+  return apiRequest(`/appointments/${appointmentId}/calendar.ics`, {
+    signal,
+    accept: "text/calendar, application/json",
+  });
 }
 
 // Change Requests

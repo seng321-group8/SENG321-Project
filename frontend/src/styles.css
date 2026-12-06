@@ -578,9 +578,7 @@ body {
 .status--offline .status__dot {
   background: #d04a4a;
 }
-/* --- Appointment, advisor and status components (#95, #96) ----------------
-   Shared by the student and advisor screens. Colours come from the tokens above
-   and the palette table in frontend/README.md. */
+
 
 .card--wide {
   width: 100%;
@@ -773,4 +771,29 @@ body {
   .row-card__actions {
     width: 100%;
   }
+}
+.brand { font-size: clamp(1.1rem, 1.7vw, 1.5rem); font-weight: 400; }
+.nav__link { font-size: clamp(1rem, 1.6vw, 1.4rem); }
+.nav a.nav__link + a.nav__link { border-left: 2px solid var(--ink); border-radius: 0; }
+
+.profile-card--wide { width: min(946px, 100%); }
+.profile-card__body { max-width: 560px; }
+.callout--center { max-width: 660px; margin: 48px auto; padding: 48px 54px; font-size: 1.2rem; line-height: 1.5; }
+
+.form--narrow { width: 100%; max-width: 520px; margin: 0 auto; }
+
+.page-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 56px); }
+.badge { text-transform: uppercase; font-weight: 700; }
+.row-card .button-row { justify-content: flex-end; }
+.row-card .button--locked,
+.row-card .button--locked:disabled {
+  border-color: var(--line);
+  background: var(--surface-alt);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .nav a.nav__link + a.nav__link { border-left: 0; }
 }

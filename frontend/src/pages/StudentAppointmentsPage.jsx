@@ -26,7 +26,6 @@ import {
 
 const slotKey = (slot) => `${slot.officeHourId}|${slot.startAt}`;
 
-// Screen 4 in docs/ux/student-screens.md (FR-23 .. FR-29, US-15, US-17).
 export default function StudentAppointmentsPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -36,8 +35,7 @@ export default function StudentAppointmentsPage() {
   const [appointments, setAppointments] = useState([]);
 
   const [selectedSlot, setSelectedSlot] = useState("");
-  const [meetingType, setMeetingType] = useState("in_person");
-  const [note, setNote] = useState("");
+  const [meetingType, setMeetingType] = useState("online");
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [message, setMessage] = useState("");
@@ -46,6 +44,12 @@ export default function StudentAppointmentsPage() {
   const [cancelReason, setCancelReason] = useState("");
   const [cancelError, setCancelError] = useState("");
   const [busyId, setBusyId] = useState(null);
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const id = setInterval(() => setTick((t) => t + 1), 30000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -99,15 +103,12 @@ export default function StudentAppointmentsPage() {
     setFormError("");
     setMessage("");
     try {
-      const body = { officeHourId: slot.officeHourId, startAt: slot.startAt, meetingType };
-      if (note.trim()) body.note = note.trim();
-      await requestAppointment(body);
-      setNote("");
+      await requestAppointment({ officeHourId: slot.officeHourId, startAt: slot.startAt, meetingType });
       setMessage("Your request was sent. Your advisor will approve or reject it.");
       reload();
     } catch (err) {
       setFormError(errorMessage(err, "The request could not be sent."));
-      if (err instanceof ApiError && err.status === 409) reload(); // slot taken or active appointment
+      if (err instanceof ApiError && err.status === 409) reload();
     } finally {
       setSubmitting(false);
     }
@@ -322,22 +323,6 @@ export default function StudentAppointmentsPage() {
               {!advisor.offersOnline && (
                 <span className="field__hint">Your advisor offers in-person meetings only.</span>
               )}
-            </div>
-
-            <div className="field">
-              <label htmlFor="note" className="field__label">
-                Note (optional)
-              </label>
-              <textarea
-                id="note"
-                rows={3}
-                maxLength={500}
-                className="field__input"
-                placeholder="What would you like to talk about?"
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                disabled={hasActive}
-              />
             </div>
 
             {formError && (

@@ -76,6 +76,33 @@ class Transitions(unittest.TestCase):
             R.next_status("CONFIRMED", "complete", "advisor", now=START, slot_end=END)
         self.assertEqual(R.next_status("CONFIRMED", "no_show", "advisor", now=END, slot_end=END), "NO_SHOW")
 
+    def test_cancel_allowed_more_than_30_minutes_before_start(self):
+        slot_start = NOW + timedelta(minutes=31)
+        self.assertEqual(
+            R.next_status(
+                "CONFIRMED",
+                "cancel",
+                "student",
+                now=NOW,
+                slot_start=slot_start,
+                reason="Program değişikliği",
+            ),
+            "CANCELLED",
+        )
+
+    def test_cancel_blocked_within_30_minutes_of_start(self):
+        for delta_minutes in (30, 10):
+            with self.subTest(minutes_before=delta_minutes):
+                with self.assertRaises(E.InvalidTransition):
+                    R.next_status(
+                        "CONFIRMED",
+                        "cancel",
+                        "student",
+                        now=NOW,
+                        slot_start=NOW + timedelta(minutes=delta_minutes),
+                        reason="Geç iptal",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()

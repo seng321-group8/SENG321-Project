@@ -10,7 +10,6 @@ export const ROLE_LABEL = {
   administrator: "Administrator",
 };
 
-// The page a user lands on after login.
 export const HOME = {
   student: "advisor",
   advisor: "requests",

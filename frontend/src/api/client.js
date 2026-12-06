@@ -1,8 +1,7 @@
-import { getSession } from "../auth/session.js";
+import { clearSession, getSession } from "../auth/session.js";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
-// Errors follow the Error schema of openapi.yaml (code, message, details).
 export class ApiError extends Error {
   constructor(status, problem) {
     super(problem?.message || problem?.title || `Request failed with status ${status}`);
@@ -52,6 +51,11 @@ export async function apiRequest(
   });
 
   if (response.status === 204) return null;
+
+  if (response.status === 401 && session && path !== "/auth/login") {
+    clearSession();
+    window.location.assign("/login");
+  }
 
   const contentType = response.headers.get("content-type") || "";
   const isJson = contentType.includes("json");

@@ -13,7 +13,6 @@ import StudentAppointmentsPage from "./pages/StudentAppointmentsPage.jsx";
 import StudentProfilePage from "./pages/StudentProfilePage.jsx";
 import VerifyEmailPage from "./pages/VerifyEmailPage.jsx";
 
-// Screens that are already built. Every other NAV entry shows a placeholder.
 const PAGES = {
   student: {
     profile: StudentProfilePage,

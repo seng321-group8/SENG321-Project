@@ -1,3 +1,11 @@
 """Routes of the domain endpoints. Each feature PR adds its own paths (appointments #90, matching #89,
 admin #129, ...); account routes are in accounts/urls.py."""
-urlpatterns = []
+from django.urls import path
+
+from .profile_api import DepartmentsView, InterestsView, MyStudentProfileView
+
+urlpatterns = [
+    path("departments", DepartmentsView.as_view()),
+    path("interests", InterestsView.as_view()),
+    path("students/me/profile", MyStudentProfileView.as_view()),
+]

@@ -2,7 +2,6 @@ import { getSession } from "../auth/session.js";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
-// Errors follow the Error schema of openapi.yaml (code, message, details).
 export class ApiError extends Error {
   constructor(status, problem) {
     super(problem?.message || problem?.title || `Request failed with status ${status}`);

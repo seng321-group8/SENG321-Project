@@ -11,7 +11,6 @@ function isNotMatched(err) {
   return err instanceof ApiError && (err.status === 404 || err.code === "NOT_MATCHED_YET");
 }
 
-// Screen 3 / 3b in docs/ux/student-screens.md (FR-20, FR-21, US-12).
 export default function StudentAdvisorPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");

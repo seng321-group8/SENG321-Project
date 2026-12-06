@@ -5,7 +5,6 @@ import { ApiError } from "../api/client.js";
 import { createAdvisorChangeRequest, getMyAdvisor, listAdvisorChangeRequests } from "../api/endpoints.js";
 import { errorMessage, formatLongDateTime } from "../utils/appointments.js";
 
-// Values of openapi.yaml ChangeReason (D-21).
 const REASONS = [
   { value: "time_conflict", label: "Time conflict" },
   { value: "field_mismatch", label: "Field mismatch" },
@@ -23,7 +22,6 @@ const OUTCOME_LABEL = {
   kept_current_advisor: "No other advisor had a free place, so your current advisor remains.",
 };
 
-// Screens 5a / 5b in docs/ux/student-screens.md (FR-37, FR-38, US-19).
 export default function StudentAdvisorChangePage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);

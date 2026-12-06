@@ -6,12 +6,13 @@ States:  REQUESTED -> CONFIRMED -> COMPLETED | NO_SHOW
 "Active" = REQUESTED or CONFIRMED (a pending request already holds the slot and counts against the
 student's one-active-appointment limit).
 """
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Optional
 
 from .errors import (
     ActiveAppointmentExists,
     ActorNotAllowed,
+    CancellationWindowClosed,
     InvalidMeetingType,
     InvalidTransition,
     NotYourAdvisor,
@@ -28,6 +29,9 @@ ONLINE, IN_PERSON = "ONLINE", "IN_PERSON"
 MEETING_TYPES = (ONLINE, IN_PERSON)
 
 STUDENT, ADVISOR = "student", "advisor"
+
+# D-18 / FR-29: neither side can cancel 30 minutes or less before the start (QM-03: "<= 30 min" is locked).
+CANCELLATION_LOCK = timedelta(minutes=30)
 
 # action -> (allowed actors, allowed source states, resulting state)
 TRANSITIONS = {
@@ -69,6 +73,7 @@ def next_status(
     *,
     now: Optional[datetime] = None,
     slot_end: Optional[datetime] = None,
+    slot_start: Optional[datetime] = None,
     reason: Optional[str] = None,
 ) -> str:
     if action not in TRANSITIONS:
@@ -80,6 +85,13 @@ def next_status(
         raise InvalidTransition()
     if action == "cancel" and not (reason and reason.strip()):
         raise ReasonRequired()
+    if action == "cancel" and now is not None and slot_start is not None and not can_cancel(slot_start, now):
+        raise CancellationWindowClosed()             # 409, both student and advisor
     if action in ("complete", "no_show") and (now is None or slot_end is None or now < slot_end):
         raise InvalidTransition("Randevu saati bitmeden bu işaretleme yapılamaz.")
     return target
+
+
+def can_cancel(slot_start: datetime, now: datetime) -> bool:
+    """True when the appointment starts more than 30 minutes after `now`."""
+    return slot_start - now > CANCELLATION_LOCK

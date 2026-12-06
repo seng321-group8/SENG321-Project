@@ -16,16 +16,16 @@ React + Vite web client for the Career Advisor Matching system.
 To keep all **Student (#94, #95)**, **Advisor (#96)**, and **Admin (#132)** screens visually consistent with the Figma designs, **do not create separate per-page CSS files or duplicate navigation bars**. Use the shared layout, helpers, CSS variables, and classes in `src/styles.css`.
 
 ### 1. Layout, Navigation & Route Guards
-- **`src/components/Layout.jsx` & `src/navigation.js`:** Authenticated routes automatically render inside `Layout` via `App.jsx`, providing the top header (`Career Advisor Matching`), role-based navigation links separated by `|` (`Profile | My Advisor | Appointments | Advisor Change` for Student; `Profile | Requests | Advisees` for Advisor; `Quotas & Matching | Interests | Change Requests | Accounts` for Admin), responsive mobile menu (`☰`), `Sign out` button, and footer with live `ApiStatus`. **Never create a separate `<header>`, `<nav>`, or `<footer>` inside page components.**
+- **`src/components/Layout.jsx` & `src/navigation.js`:** Authenticated routes automatically render inside `Layout` via `App.jsx`, providing the top header (`Career Advisor Matching`), role-based navigation links separated by `|` (`Profile | My Advisor | Appointments | Advisor Change` for Student; `Profile | Requests | Advisees` for Advisor; `Matching | Advisors | Change requests | Interests` for Admin), responsive mobile menu (`☰`), `Sign out` button, and footer with live `ApiStatus`. **Never create a separate `<header>`, `<nav>`, or `<footer>` inside page components.**
 - **`src/components/RequireRole.jsx`:** Guards `/student`, `/advisor`, and `/admin` routes and renders the standard `403` card if a user accesses another role's path.
 - **`src/pages/PlaceholderPage.jsx`:** Temporary placeholder card (`title`, `note`) used until a route's screen is implemented.
 
 ### 2. Typography (`Inter`)
 Font family defined in `:root`: `Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
 - **Bold (`700`):** Page & card titles (*Student Profile*, *My Assigned Advisor*, *Advisor Quotas*, *Incoming Requests*), active navigation link (`.nav__link--active`), active auth tab (*Log In* / *Register*), and primary student/advisor names in list rows.
-- **SemiBold (`600`):** Topbar brand (`Career Advisor Matching`), nested section titles (*Education*, *Skills*, *Projects*, *Selected Advisor Details*), table column headers (*Name*, *Status*, *Action*, *Advisor*, *Department*), and buttons (`.button`).
+- **SemiBold (`600`):** Nested section titles (*Education*, *Skills*, *Projects*, *Selected Advisor Details*), table column headers (*Name*, *Status*, *Action*, *Advisor*, *Department*), and buttons (`.button`).
 - **Medium (`500`):** Form labels (`.field__label`), inactive topbar links (`.nav__link`), pill tags (`.interest-pill`), and status badges.
-- **Regular (`400`):** Body copy, descriptions, table cell values, form inputs, and helper captions.
+- **Regular (`400`):** Topbar brand (`Career Advisor Matching`), body copy, descriptions, table cell values, form inputs, and helper captions.
 
 ### 3. Color Palette (`src/styles.css`)
 

@@ -800,4 +800,10 @@ body {
   .profile-card--form .cv-picker {
     font-size: 1rem;
   }
+
+.brand { font-size: clamp(1.1rem, 1.7vw, 1.5rem); font-weight: 400; }
+.nav__link { font-size: clamp(1rem, 1.6vw, 1.4rem); }
+.nav a.nav__link + a.nav__link { border-left: 2px solid var(--ink); border-radius: 0; }
+@media (max-width: 767px) {
+  .nav a.nav__link + a.nav__link { border-left: 0; }
 }

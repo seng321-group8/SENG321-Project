@@ -1,9 +1,6 @@
-// Shared appointment helpers for the student (#95) and advisor (#96) screens.
-// Rules follow docs/srs.md: one active appointment (FR-26) and the 30-minute cancellation lock (FR-29, D-18).
-
 export const ACTIVE_STATUSES = ["REQUESTED", "CONFIRMED"];
 export const CANCEL_LOCK_MINUTES = 30;
-export const MIN_REASON_LENGTH = 5; // openapi.yaml ReasonInput.minLength
+export const MIN_REASON_LENGTH = 5; 
 export const MAX_REASON_LENGTH = 500;
 
 export const STATUS_LABEL = {
@@ -15,7 +12,6 @@ export const STATUS_LABEL = {
   NO_SHOW: "NO-SHOW",
 };
 
-// Badge colours from the shared palette in frontend/README.md.
 export const STATUS_BADGE = {
   REQUESTED: "badge--warning",
   CONFIRMED: "badge--success",
@@ -61,12 +57,10 @@ export function formatDay(value, now = new Date()) {
   return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: TIME_ZONE });
 }
 
-// "Wed, Nov 25 • 14:00 - 14:30"
 export function formatSlot(startAt, endAt, now = new Date()) {
   return `${formatDay(startAt, now)} • ${formatTime(startAt)} - ${formatTime(endAt)}`;
 }
 
-// "Sunday, 23 November, 22:00"
 export function formatLongDateTime(value) {
   const date = toDate(value);
   if (!date) return "-";
@@ -78,14 +72,12 @@ export function isActive(appointment) {
   return ACTIVE_STATUSES.includes(appointment?.status);
 }
 
-// True when the appointment starts in 30 minutes or less: neither side can cancel (FR-29, QM-03).
 export function isCancelLocked(appointment, now = Date.now()) {
   const start = toDate(appointment?.startAt);
   if (!start) return false;
   return start.getTime() - now <= CANCEL_LOCK_MINUTES * 60 * 1000;
 }
 
-// Outcome (COMPLETED / NO_SHOW) can be marked only after the meeting has ended.
 export function hasEnded(appointment, now = Date.now()) {
   const end = toDate(appointment?.endAt);
   return Boolean(end) && end.getTime() <= now;
@@ -123,7 +115,6 @@ function minutes(time) {
   return Number.isInteger(h) && Number.isInteger(m) ? h * 60 + m : NaN;
 }
 
-// Office hours are weekly rules in 30-minute steps (D-15, FR-23, openapi OfficeHourInput).
 export function validateOfficeHour({ startTime, endTime }) {
   const start = minutes(startTime);
   const end = minutes(endTime);

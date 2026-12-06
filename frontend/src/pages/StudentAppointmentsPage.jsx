@@ -26,7 +26,6 @@ import {
 
 const slotKey = (slot) => `${slot.officeHourId}|${slot.startAt}`;
 
-// Screen 4 in docs/ux/student-screens.md (FR-23 .. FR-29, US-15, US-17).
 export default function StudentAppointmentsPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -107,7 +106,7 @@ export default function StudentAppointmentsPage() {
       reload();
     } catch (err) {
       setFormError(errorMessage(err, "The request could not be sent."));
-      if (err instanceof ApiError && err.status === 409) reload(); // slot taken or active appointment
+      if (err instanceof ApiError && err.status === 409) reload();
     } finally {
       setSubmitting(false);
     }

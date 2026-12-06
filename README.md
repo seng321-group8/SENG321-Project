@@ -68,6 +68,14 @@ PostgreSQL and uploaded CV files use named volumes. Stop the containers with `do
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.
 
+## Tests and coverage
+
+Backend unit tests live in `backend/career_advising/tests/` and run on every push and pull request in the [CI workflow](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml). The build fails when total coverage is below 50 percent.
+
+- Run locally from `backend/`: `pytest -q --cov=career_advising --cov-report=term-missing`
+- Coverage report: open the latest [CI run on `develop`](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml?query=branch%3Adevelop) and download the `backend-coverage` artifact (`coverage.xml`). The coverage percentage is also printed in the "Run tests with coverage gate" step.
+- Test plan and scenario IDs: [`docs/test-scenario-matrix.md`](docs/test-scenario-matrix.md)
+
 ## License
 
 Licensed under the Apache License 2.0. See [LICENSE](LICENSE).

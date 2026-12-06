@@ -144,3 +144,11 @@ class TooManyRequests(DomainError):
     status_code = 429
     code = "TOO_MANY_REQUESTS"
     default_message = "Too many attempts. Try again later."
+
+
+# --- Appointments (#92). Codes follow openapi.yaml (upper-case) ---
+
+class CancellationWindowClosed(DomainError):
+    status_code = 409
+    code = "CANCELLATION_WINDOW_CLOSED"
+    default_message = "An appointment cannot be cancelled within 30 minutes of its start time."

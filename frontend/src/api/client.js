@@ -1,8 +1,7 @@
-import { getSession } from "../auth/session.js";
+import { clearSession, getSession } from "../auth/session.js";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
-// Errors follow the Error schema of openapi.yaml (code, message, details).
 export class ApiError extends Error {
   constructor(status, problem) {
     super(problem?.message || problem?.title || `Request failed with status ${status}`);
@@ -26,9 +25,16 @@ function buildUrl(baseUrl, path, query) {
 
 export async function apiRequest(
   path,
-  { method = "GET", body, query, signal, baseUrl = API_BASE_URL } = {},
+  {
+    method = "GET",
+    body,
+    query,
+    signal,
+    baseUrl = API_BASE_URL,
+    accept = "application/json, */*",
+  } = {},
 ) {
-  const headers = { Accept: "application/json" };
+  const headers = { Accept: accept };
   const session = getSession();
   if (session?.token) headers.Authorization = `Bearer ${session.token}`;
 
@@ -46,12 +52,17 @@ export async function apiRequest(
 
   if (response.status === 204) return null;
 
+  if (response.status === 401 && session && path !== "/auth/login") {
+    clearSession();
+    window.location.assign("/login");
+  }
+
   const contentType = response.headers.get("content-type") || "";
   const isJson = contentType.includes("json");
   const data = isJson ? await response.json().catch(() => null) : null;
 
   if (!response.ok) throw new ApiError(response.status, data);
-    if (!isJson) {
+  if (!isJson) {
     const file = await response.blob();
     return file.size > 0 ? file : null;
   }

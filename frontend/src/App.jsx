@@ -4,6 +4,9 @@ import { getSession } from "./auth/session.js";
 import Layout from "./components/Layout.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
+import AdvisorAdviseesPage from "./pages/AdvisorAdviseesPage.jsx";
+import AdvisorProfilePage from "./pages/AdvisorProfilePage.jsx";
+import AdvisorRequestsPage from "./pages/AdvisorRequestsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -13,12 +16,18 @@ import StudentAppointmentsPage from "./pages/StudentAppointmentsPage.jsx";
 import StudentProfilePage from "./pages/StudentProfilePage.jsx";
 import VerifyEmailPage from "./pages/VerifyEmailPage.jsx";
 
+// Screens that are already built. Every other NAV entry shows a placeholder.
 const PAGES = {
   student: {
     profile: StudentProfilePage,
     advisor: StudentAdvisorPage,
     appointments: StudentAppointmentsPage,
     "advisor-change": StudentAdvisorChangePage,
+  },
+  advisor: {
+    profile: AdvisorProfilePage,
+    requests: AdvisorRequestsPage,
+    advisees: AdvisorAdviseesPage,
   },
 };
 
@@ -35,11 +44,6 @@ function RootRedirect() {
   return <Navigate to={session ? homePathFor(session.role) : "/login"} replace />;
 }
 
-function GuestOnly({ children }) {
-  const session = getSession();
-  return session ? <Navigate to={homePathFor(session.role)} replace /> : children;
-}
-
 function elementForRoute(role, item) {
   const Page = PAGES[role]?.[item.path];
   return Page ? <Page /> : <PlaceholderPage title={item.label} note={item.note} />;
@@ -51,8 +55,8 @@ export default function App() {
       <Route path="/" element={<RootRedirect />} />
 
       <Route element={<PublicShell />}>
-        <Route path="/login" element={<GuestOnly><LoginPage /></GuestOnly>} />
-        <Route path="/register" element={<GuestOnly><RegisterPage /></GuestOnly>} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" note="This address does not exist." />} />
       </Route>

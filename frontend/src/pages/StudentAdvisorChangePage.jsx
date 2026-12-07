@@ -109,7 +109,7 @@ export default function StudentAdvisorChangePage() {
 
   return (
     <div className="profile-center">
-      <section className="card profile-card">
+      <section className="card profile-card profile-card--wide">
         <h1 className="profile-card__title">Request Advisor Change</h1>
 
         {loadError && (
@@ -127,7 +127,7 @@ export default function StudentAdvisorChangePage() {
         )}
 
         {!loadError && (advisor || pending) && (
-          <form className="form" onSubmit={handleSubmit} noValidate>
+          <form className="form form--narrow" onSubmit={handleSubmit} noValidate>
             {advisor && (
               <div className="info-box">
                 Current Advisor: {advisor.fullName}
@@ -153,12 +153,13 @@ export default function StudentAdvisorChangePage() {
                   </option>
                 ))}
               </select>
+              <span className="field__hint">Options: {REASONS.map((item) => item.label).join(", ")}</span>
               {errors.reason && <span className="field__error">{errors.reason}</span>}
             </div>
 
             <div className="field">
               <label htmlFor="explanation" className="field__label">
-                Explanation
+                {pending ? "Reason for Advisor Change" : "Explanation"}
               </label>
               <textarea
                 id="explanation"

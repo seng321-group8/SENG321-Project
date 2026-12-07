@@ -1,6 +1,6 @@
 export const ACTIVE_STATUSES = ["REQUESTED", "CONFIRMED"];
 export const CANCEL_LOCK_MINUTES = 30;
-export const MIN_REASON_LENGTH = 5; 
+export const MIN_REASON_LENGTH = 5;
 export const MAX_REASON_LENGTH = 500;
 
 export const STATUS_LABEL = {
@@ -64,8 +64,9 @@ export function formatSlot(startAt, endAt, now = new Date()) {
 export function formatLongDateTime(value) {
   const date = toDate(value);
   if (!date) return "-";
-  const day = date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: TIME_ZONE });
-  return `${day}, ${formatTime(date)}`;
+  const weekday = date.toLocaleDateString("en-GB", { weekday: "long", timeZone: TIME_ZONE });
+  const rest = date.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: TIME_ZONE });
+  return `${weekday}, ${rest}, ${formatTime(date)}`;
 }
 
 export function isActive(appointment) {

@@ -35,6 +35,11 @@ function RootRedirect() {
   return <Navigate to={session ? homePathFor(session.role) : "/login"} replace />;
 }
 
+function GuestOnly({ children }) {
+  const session = getSession();
+  return session ? <Navigate to={homePathFor(session.role)} replace /> : children;
+}
+
 function elementForRoute(role, item) {
   const Page = PAGES[role]?.[item.path];
   return Page ? <Page /> : <PlaceholderPage title={item.label} note={item.note} />;
@@ -46,8 +51,8 @@ export default function App() {
       <Route path="/" element={<RootRedirect />} />
 
       <Route element={<PublicShell />}>
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/login" element={<GuestOnly><LoginPage /></GuestOnly>} />
+        <Route path="/register" element={<GuestOnly><RegisterPage /></GuestOnly>} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
         <Route path="*" element={<PlaceholderPage title="Page not found" note="This address does not exist." />} />
       </Route>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import { ApiError } from "../api/client.js";
@@ -10,20 +10,17 @@ export default function VerifyEmailPage() {
   const [token, setToken] = useState(initialToken);
   const [status, setStatus] = useState(initialToken ? "verifying" : "idle");
   const [message, setMessage] = useState("");
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    if (!initialToken) return;
-    let active = true;
-
-    async function runVerification() {
-      setStatus("verifying");
+    if (!initialToken || startedRef.current) return;
+    startedRef.current = true;
+    (async () => {
       try {
         await verifyEmail({ token: initialToken });
-        if (!active) return;
         setStatus("success");
         setMessage("Your e-mail address has been verified. You can now log in.");
       } catch (err) {
-        if (!active) return;
         setStatus("error");
         setMessage(
           err instanceof ApiError
@@ -31,12 +28,7 @@ export default function VerifyEmailPage() {
             : "The verification link is invalid or has expired.",
         );
       }
-    }
-
-    runVerification();
-    return () => {
-      active = false;
-    };
+    })();
   }, [initialToken]);
 
   async function handleManualSubmit(event) {
@@ -66,7 +58,7 @@ export default function VerifyEmailPage() {
 
   return (
     <section className="card auth-card">
-      <div className="auth-card__header">
+      <div>
         <span className="eyebrow">Account Activation</span>
         <h1>Verify e-mail</h1>
       </div>

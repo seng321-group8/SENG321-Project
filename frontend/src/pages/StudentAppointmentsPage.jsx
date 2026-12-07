@@ -106,7 +106,7 @@ export default function StudentAppointmentsPage() {
       reload();
     } catch (err) {
       setFormError(errorMessage(err, "The request could not be sent."));
-      if (err instanceof ApiError && err.status === 409) reload();
+      if (err instanceof ApiError && err.status === 409) reload(); 
     } finally {
       setSubmitting(false);
     }

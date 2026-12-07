@@ -4,7 +4,7 @@ export function checkHealth(signal) {
   return apiRequest("/health/", { baseUrl: "/api", signal });
 }
 
-// Auth
+
 export function registerStudent(body, signal) {
   return apiRequest("/auth/register", { method: "POST", body, signal });
 }
@@ -21,7 +21,7 @@ export function login(body, signal) {
   return apiRequest("/auth/login", { method: "POST", body, signal });
 }
 
-// Reference
+
 export function listDepartments(signal) {
   return apiRequest("/departments", { signal });
 }
@@ -30,7 +30,7 @@ export function listInterests(query, signal) {
   return apiRequest("/interests", { query, signal });
 }
 
-// Student
+
 export function getMyStudentProfile(signal) {
   return apiRequest("/students/me/profile", { signal });
 }
@@ -67,7 +67,7 @@ export function downloadStudentCv(studentId, signal) {
   });
 }
 
-// Advisor
+
 export function getMyAdvisorProfile(signal) {
   return apiRequest("/advisors/me/profile", { signal });
 }
@@ -112,7 +112,7 @@ export function listAvailableSlots(advisorId, query, signal) {
   return apiRequest(`/advisors/${advisorId}/available-slots`, { query, signal });
 }
 
-// Appointments
+
 export function listAppointments(query, signal) {
   return apiRequest("/appointments", { query, signal });
 }
@@ -164,7 +164,7 @@ export function downloadAppointmentCalendar(appointmentId, signal) {
   });
 }
 
-// Change Requests
+
 export function listAdvisorChangeRequests(query, signal) {
   return apiRequest("/advisor-change-requests", { query, signal });
 }
@@ -173,7 +173,7 @@ export function createAdvisorChangeRequest(body, signal) {
   return apiRequest("/advisor-change-requests", { method: "POST", body, signal });
 }
 
-// Admin
+
 export function decideAdvisorChangeRequest(requestId, body, signal) {
   return apiRequest(`/admin/advisor-change-requests/${requestId}/decision`, {
     method: "POST",

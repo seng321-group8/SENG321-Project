@@ -578,9 +578,6 @@ body {
 .status--offline .status__dot {
   background: #d04a4a;
 }
-/* --- Appointment, advisor and status components (#95, #96) ----------------
-   Shared by the student and advisor screens. Colours come from the tokens above
-   and the palette table in frontend/README.md. */
 
 .card--wide {
   width: 100%;
@@ -694,8 +691,6 @@ body {
   background: var(--danger);
 }
 
-/* Locked buttons: "Submit Request" with an active appointment, "Request pending",
-   "Cancel locked (< 30 mins)". */
 .button--locked,
 .button--locked:disabled {
   border-color: #cbd5e1;
@@ -794,5 +789,42 @@ body {
 
 @media (max-width: 767px) {
   .page-grid { grid-template-columns: 1fr; }
+  .nav a.nav__link + a.nav__link { border-left: 0; }
+}
+.auth-card,
+.profile-card--form {
+  width: min(630px, 100%);
+}
+.auth-card {
+  padding: clamp(28px, 5vw, 56px) clamp(24px, 8vw, 75px);
+}
+.auth-card .field__label,
+.profile-card--form .field__label {
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+.auth-card .field__input,
+.profile-card--form .field__input,
+.profile-card--form .cv-picker {
+  padding: 8px 16px;
+  border-color: var(--ink);
+  font-size: 1.25rem;
+}
+.auth-card__sent-text {
+  color: #0ea5e9;
+}
+@media (max-width: 767px) {
+  .auth-card .field__label,
+  .profile-card--form .field__label,
+  .auth-card .field__input,
+  .profile-card--form .field__input,
+  .profile-card--form .cv-picker {
+    font-size: 1rem;
+  }
+
+.brand { font-size: clamp(1.1rem, 1.7vw, 1.5rem); font-weight: 400; }
+.nav__link { font-size: clamp(1rem, 1.6vw, 1.4rem); }
+.nav a.nav__link + a.nav__link { border-left: 2px solid var(--ink); border-radius: 0; }
+@media (max-width: 767px) {
   .nav a.nav__link + a.nav__link { border-left: 0; }
 }

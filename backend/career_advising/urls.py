@@ -4,4 +4,5 @@ from django.urls import include, path
 
 urlpatterns = [
     path("", include("career_advising.admin_api.urls")),
+    path("", include("career_advising.student_api.urls")),
 ]

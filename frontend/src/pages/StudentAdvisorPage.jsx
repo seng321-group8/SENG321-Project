@@ -11,7 +11,6 @@ function isNotMatched(err) {
   return err instanceof ApiError && (err.status === 404 || err.code === "NOT_MATCHED_YET");
 }
 
-// Screen 3 / 3b in docs/ux/student-screens.md (FR-20, FR-21, US-12).
 export default function StudentAdvisorPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -75,10 +74,10 @@ export default function StudentAdvisorPage() {
   if (!assignment) {
     return (
       <div className="profile-center">
-        <section className="card profile-card">
+        <section className="card profile-card profile-card--wide">
           <h1 className="profile-card__title">Waiting for Advisor Match</h1>
           {hasProfile ? (
-            <div className="callout">
+            <div className="callout callout--center">
               <p>
                 You are waiting for a match. Next matching run:{" "}
                 {profile?.nextAssignmentAt ? `${formatLongDateTime(profile.nextAssignmentAt)}.` : "Sunday, 22:00."}
@@ -103,17 +102,16 @@ export default function StudentAdvisorPage() {
 
   return (
     <div className="profile-center">
-      <section className="card profile-card">
+      <section className="card profile-card profile-card--wide">
         <h1 className="profile-card__title">My Assigned Advisor</h1>
 
-        <div className="form">
+        <div className="form profile-card__body">
           <div className="row-card">
             <p className="row-card__title">{advisor.fullName}</p>
             <p className="row-card__meta">
               Department: {advisor.department?.name || "-"} • Preference:{" "}
               {advisor.offersOnline ? "Online & In-person" : "In-person"}
             </p>
-            {advisor.email && <p className="row-card__meta">{advisor.email}</p>}
             {advisor.bio && (
               <p className="row-card__meta">
                 <strong>Bio:</strong> {advisor.bio}
@@ -140,10 +138,6 @@ export default function StudentAdvisorPage() {
                 )}
               </ul>
             </div>
-          )}
-
-          {assignment.assignedAt && (
-            <p className="row-card__meta">Assigned on {formatLongDateTime(assignment.assignedAt)}.</p>
           )}
 
           <div className="toggle-group">

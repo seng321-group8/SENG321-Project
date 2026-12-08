@@ -120,13 +120,10 @@ export default function StudentProfilePage() {
   );
 
   function addInterest(id) {
+    if (interestIds.includes(id) || interestIds.length >= MAX_INTERESTS) return;
     setFieldErrors((prev) => ({ ...prev, interestIds: undefined }));
-    setInterestIds((prev) => {
-      if (prev.includes(id) || prev.length >= MAX_INTERESTS) return prev;
-      const next = [...prev, id];
-      if (next.length >= MAX_INTERESTS) setPickerOpen(false);
-      return next;
-    });
+    setInterestIds([...interestIds, id]);
+    if (interestIds.length + 1 >= MAX_INTERESTS) setPickerOpen(false);
   }
 
   function removeInterest(id) {
@@ -160,6 +157,7 @@ export default function StudentProfilePage() {
           ? "Profile saved. Your current advisor assignment remains unchanged."
           : "Profile saved. You are queued for the next weekly matching run (Sunday 22:00).",
       );
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       if (err instanceof ApiError) {
         if (Array.isArray(err.details)) {
@@ -250,7 +248,7 @@ export default function StudentProfilePage() {
   if (loading) {
     return (
       <div className="profile-center">
-        <section className="card profile-card">
+        <section className="card profile-card profile-card--form">
           <h1 className="profile-card__title">Student Profile</h1>
           <p className="muted" style={{ textAlign: "center" }}>
             Loading your profile...
@@ -262,7 +260,7 @@ export default function StudentProfilePage() {
 
   return (
     <div className="profile-center">
-      <section className="card profile-card">
+      <section className="card profile-card profile-card--form">
         <h1 className="profile-card__title">Student Profile</h1>
 
         {loadError && (
@@ -337,11 +335,8 @@ export default function StudentProfilePage() {
             <input
               id="profile-gpa"
               name="gpa"
-              type="number"
+              type="text"
               inputMode="decimal"
-              step="0.01"
-              min="0"
-              max="4"
               placeholder="3.45"
               className={`field__input ${fieldErrors.gpa ? "field__input--error" : ""}`}
               value={gpa}
@@ -380,7 +375,7 @@ export default function StudentProfilePage() {
             </div>
 
             {pickerOpen && (
-              <div className="interest-picker" role="listbox" aria-label="Available interests">
+              <div className="interest-picker" aria-label="Available interests">
                 {unselectedInterests.length === 0 ? (
                   <span className="field__hint">No more interest areas available.</span>
                 ) : (
@@ -398,9 +393,7 @@ export default function StudentProfilePage() {
               </div>
             )}
 
-            <span className="field__hint">
-              Select at least 1 interest ({interestIds.length}/{MAX_INTERESTS})
-            </span>
+            <span className="field__hint">Select at least 1 interest</span>
             {fieldErrors.interestIds && (
               <span className="field__error">{fieldErrors.interestIds}</span>
             )}

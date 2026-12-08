@@ -5,7 +5,6 @@ import { ApiError } from "../api/client.js";
 import { createAdvisorChangeRequest, getMyAdvisor, listAdvisorChangeRequests } from "../api/endpoints.js";
 import { errorMessage, formatLongDateTime } from "../utils/appointments.js";
 
-// Values of openapi.yaml ChangeReason (D-21).
 const REASONS = [
   { value: "time_conflict", label: "Time conflict" },
   { value: "field_mismatch", label: "Field mismatch" },
@@ -23,7 +22,6 @@ const OUTCOME_LABEL = {
   kept_current_advisor: "No other advisor had a free place, so your current advisor remains.",
 };
 
-// Screens 5a / 5b in docs/ux/student-screens.md (FR-37, FR-38, US-19).
 export default function StudentAdvisorChangePage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -111,7 +109,7 @@ export default function StudentAdvisorChangePage() {
 
   return (
     <div className="profile-center">
-      <section className="card profile-card">
+      <section className="card profile-card profile-card--wide">
         <h1 className="profile-card__title">Request Advisor Change</h1>
 
         {loadError && (
@@ -129,7 +127,7 @@ export default function StudentAdvisorChangePage() {
         )}
 
         {!loadError && (advisor || pending) && (
-          <form className="form" onSubmit={handleSubmit} noValidate>
+          <form className="form form--narrow" onSubmit={handleSubmit} noValidate>
             {advisor && (
               <div className="info-box">
                 Current Advisor: {advisor.fullName}
@@ -155,12 +153,13 @@ export default function StudentAdvisorChangePage() {
                   </option>
                 ))}
               </select>
+              <span className="field__hint">Options: {REASONS.map((item) => item.label).join(", ")}</span>
               {errors.reason && <span className="field__error">{errors.reason}</span>}
             </div>
 
             <div className="field">
               <label htmlFor="explanation" className="field__label">
-                Explanation
+                {pending ? "Reason for Advisor Change" : "Explanation"}
               </label>
               <textarea
                 id="explanation"

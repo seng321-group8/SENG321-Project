@@ -142,7 +142,11 @@ export default function RegisterPage() {
         </div>
 
         <div className="auth-card__submit">
-          <button type="submit" className="button button--primary button--auth" disabled={submitting}>
+          <button
+            type="submit"
+            className="button button--primary button--auth"
+            disabled={submitting || Boolean(registeredEmail)}
+          >
             {submitting ? "Creating account..." : "Register"}
           </button>
         </div>

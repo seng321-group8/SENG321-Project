@@ -4,6 +4,9 @@ import { getSession } from "./auth/session.js";
 import Layout from "./components/Layout.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
+import AdvisorAdviseesPage from "./pages/AdvisorAdviseesPage.jsx";
+import AdvisorProfilePage from "./pages/AdvisorProfilePage.jsx";
+import AdvisorRequestsPage from "./pages/AdvisorRequestsPage.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import PlaceholderPage from "./pages/PlaceholderPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
@@ -19,6 +22,11 @@ const PAGES = {
     advisor: StudentAdvisorPage,
     appointments: StudentAppointmentsPage,
     "advisor-change": StudentAdvisorChangePage,
+  },
+  advisor: {
+    profile: AdvisorProfilePage,
+    requests: AdvisorRequestsPage,
+    advisees: AdvisorAdviseesPage,
   },
 };
 

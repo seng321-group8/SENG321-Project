@@ -9,9 +9,6 @@ urlpatterns = [
     path("interests", InterestsView.as_view()),
     path("students/me/profile", MyStudentProfileView.as_view()),
     path("", include("career_advising.admin_api.urls")),
-<<<<<<< HEAD
-    path("", include("career_advising.advisor_api.urls")),
-=======
     path("", include("career_advising.student_api.urls")),
->>>>>>> origin/develop
+    path("", include("career_advising.advisor_api.urls")),
 ]

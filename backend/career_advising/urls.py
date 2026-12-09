@@ -10,4 +10,5 @@ urlpatterns = [
     path("students/me/profile", MyStudentProfileView.as_view()),
     path("", include("career_advising.admin_api.urls")),
     path("", include("career_advising.student_api.urls")),
+    path("", include("career_advising.advisor_api.urls")),
 ]

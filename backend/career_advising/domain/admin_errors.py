@@ -18,3 +18,9 @@ class MatchingRunInProgress(DomainError):
     status_code = 409
     code = "MATCHING_RUN_IN_PROGRESS"
     default_message = "A matching run is already in progress."
+
+
+class NotMatchedYet(DomainError):
+    status_code = 404
+    code = "NOT_MATCHED_YET"
+    default_message = "You have not been matched yet. The next assignment run is on Sunday at 22:00."

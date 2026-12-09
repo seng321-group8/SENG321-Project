@@ -3,152 +3,111 @@
 
 class DomainError(Exception):
     status_code = 400
-    code = "bad_request"
+    code = "BAD_REQUEST"
     default_message = "Geçersiz istek."
 
-    def __init__(self, message=None, details=None):
+    def __init__(self, message=None):
         self.message = message or self.default_message
-        self.details = details  # optional list of {"field": ..., "message": ...}
         super().__init__(self.message)
 
 
 class InvalidProfile(DomainError):
     status_code = 400
-    code = "invalid_profile"
+    code = "INVALID_PROFILE"
     default_message = "Profil bilgileri geçersiz."
 
 
 class NotYourAdvisor(DomainError):
     status_code = 403
-    code = "not_your_advisor"
+    code = "NOT_YOUR_ADVISOR"
     default_message = "Yalnızca kendi danışmanınızın ofis saatlerinden randevu alabilirsiniz."
 
 
 class InvalidMeetingType(DomainError):
     status_code = 400
-    code = "invalid_meeting_type"
-    default_message = "Görüşme tipi ONLINE veya IN_PERSON olmalıdır."
+    code = "INVALID_MEETING_TYPE"
+    default_message = "Görüşme tipi online veya in_person olmalıdır."
 
 
 class SlotInPast(DomainError):
     status_code = 400
-    code = "slot_in_past"
+    code = "SLOT_IN_PAST"
     default_message = "Geçmiş bir ofis saatine randevu alınamaz."
 
 
 class SlotUnavailable(DomainError):
     status_code = 409
-    code = "slot_unavailable"
+    code = "SLOT_UNAVAILABLE"
     default_message = "Bu ofis saati dilimi dolu."
 
 
 class ActiveAppointmentExists(DomainError):
     status_code = 409
-    code = "active_appointment_exists"
+    code = "ACTIVE_APPOINTMENT_EXISTS"
     default_message = "Zaten aktif bir randevunuz var."
 
 
 class ActorNotAllowed(DomainError):
     status_code = 403
-    code = "actor_not_allowed"
+    code = "ACTOR_NOT_ALLOWED"
     default_message = "Bu işlemi yapma yetkiniz yok."
 
 
 class InvalidTransition(DomainError):
     status_code = 409
-    code = "invalid_transition"
+    code = "INVALID_TRANSITION"
     default_message = "Randevu bu durumdayken bu işlem yapılamaz."
 
 
 class ReasonRequired(DomainError):
     status_code = 400
-    code = "reason_required"
+    code = "REASON_REQUIRED"
     default_message = "İptal için gerekçe yazmalısınız."
 
 
 class MeetingLinkRequired(DomainError):
     status_code = 400
-    code = "meeting_link_required"
+    code = "MEETING_LINK_REQUIRED"
     default_message = "Online randevuyu onaylamak için görüşme bağlantısı gerekli."
 
 
 class NotFound(DomainError):
     status_code = 404
-    code = "not_found"
+    code = "NOT_FOUND"
     default_message = "Kayıt bulunamadı."
 
-
-# --- Authentication and authorization (#87). Codes follow openapi.yaml (upper-case) ---
-
-class ValidationFailed(DomainError):
-    status_code = 400
-    code = "VALIDATION_ERROR"
-    default_message = "The request could not be validated."
-
-
-class EmailDomainNotAllowed(DomainError):
-    status_code = 400
-    code = "EMAIL_DOMAIN_NOT_ALLOWED"
-    default_message = "Only ankarabilim.edu.tr e-mail addresses can register."
-
-
-class StudentEmailFormatInvalid(DomainError):
-    status_code = 400
-    code = "STUDENT_EMAIL_FORMAT_INVALID"
-    default_message = "A student e-mail must look like s230205030@ankarabilim.edu.tr (s + 9 digits)."
-
-
-class AdvisorSelfRegistrationNotAllowed(DomainError):
-    status_code = 400
-    code = "ADVISOR_SELF_REGISTRATION_NOT_ALLOWED"
-    default_message = "Advisor accounts are created by an administrator."
-
-
-class EmailAlreadyRegistered(DomainError):
-    status_code = 409
-    code = "EMAIL_ALREADY_REGISTERED"
-    default_message = "An account with this e-mail already exists."
-
-
-class VerificationTokenInvalid(DomainError):
-    status_code = 400
-    code = "VERIFICATION_TOKEN_INVALID"
-    default_message = "The verification link is invalid or has expired."
-
-
-class EmailAlreadyVerified(DomainError):
-    status_code = 409
-    code = "EMAIL_ALREADY_VERIFIED"
-    default_message = "This e-mail address is already verified."
-
-
-class EmailNotVerified(DomainError):
-    status_code = 403
-    code = "EMAIL_NOT_VERIFIED"
-    default_message = "You must verify your e-mail address before logging in."
-
-
-class Unauthorized(DomainError):
-    status_code = 401
-    code = "UNAUTHORIZED"
-    default_message = "Authentication is required."
-
-
-class Forbidden(DomainError):
-    status_code = 403
-    code = "FORBIDDEN"
-    default_message = "You are not allowed to access this resource."
-
-
-class TooManyRequests(DomainError):
-    status_code = 429
-    code = "TOO_MANY_REQUESTS"
-    default_message = "Too many attempts. Try again later."
-
-
-# --- Appointments (#92). Codes follow openapi.yaml (upper-case) ---
 
 class CancellationWindowClosed(DomainError):
     status_code = 409
     code = "CANCELLATION_WINDOW_CLOSED"
-    default_message = "An appointment cannot be cancelled within 30 minutes of its start time."
+    default_message = "Görüşmeye 30 dakika veya daha az kaldığı için randevu iptal edilemez."
+
+
+class OnlineNotOffered(DomainError):
+    status_code = 409
+    code = "ONLINE_NOT_OFFERED"
+    default_message = "Bu danışman online görüşme sunmuyor."
+
+
+class InvalidOfficeHour(DomainError):
+    status_code = 400
+    code = "INVALID_OFFICE_HOUR"
+    default_message = "Ofis saati geçersiz."
+
+
+class OfficeHourOverlap(DomainError):
+    status_code = 409
+    code = "OFFICE_HOUR_OVERLAP"
+    default_message = "Bu ofis saati mevcut bir ofis saatiyle çakışıyor."
+
+
+class SlotHasAppointments(DomainError):
+    status_code = 409
+    code = "SLOT_HAS_APPOINTMENTS"
+    default_message = "Bu ofis saatine bağlı randevu var, silinemez."
+
+
+class InvalidAdvisorProfile(DomainError):
+    status_code = 400
+    code = "INVALID_ADVISOR_PROFILE"
+    default_message = "Danışman profili geçersiz."

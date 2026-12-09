@@ -1,12 +1,18 @@
-"""Routes of the domain endpoints. Each feature PR adds its own paths (appointments #90, matching #89,
-admin #129, ...); account routes are in accounts/urls.py."""
-from django.urls import include, path
+from django.urls import path
 
-from .profile_api import DepartmentsView, InterestsView, MyStudentProfileView
+from . import views
 
 urlpatterns = [
-    path("departments", DepartmentsView.as_view()),
-    path("interests", InterestsView.as_view()),
-    path("students/me/profile", MyStudentProfileView.as_view()),
-    path("", include("career_advising.admin_api.urls")),
+    path("advisors/me/profile/", views.AdvisorProfileView.as_view()),
+    path("advisors/me/office-hours/", views.OfficeHoursView.as_view()),
+    path("advisors/me/office-hours/<int:pk>/", views.OfficeHourDetailView.as_view()),
+    path("students/me/matching/", views.MatchingView.as_view()),
+    path("students/me/advisor/slots/", views.OpenSlotsView.as_view()),
+    path("appointments/", views.AppointmentListCreateView.as_view()),
+    path("appointments/<int:pk>/approve/", views.ApproveView.as_view()),
+    path("appointments/<int:pk>/reject/", views.RejectView.as_view()),
+    path("appointments/<int:pk>/cancel/", views.CancelView.as_view()),
+    path("appointments/<int:pk>/complete/", views.CompleteView.as_view()),
+    path("appointments/<int:pk>/no-show/", views.NoShowView.as_view()),
+    path("appointments/<int:pk>/ics/", views.IcsDownloadView.as_view()),
 ]

@@ -1,7 +1,3 @@
-> **Status (#129, #89):** the administrator API is in `admin_api/` (`listAdvisors`, `createAdvisorAccount`, `updateAdvisorQuota`, `createInterest`, `updateInterest`, `listWaitingStudents`, `listMatchingRuns`, `runMatchingNow`) and the database side of the weekly matching is in `matching_service.py` (pure engine: `domain/matching_batch.py`). The weekly run is the command `python manage.py run_weekly_matching`; schedule it for Sunday 22:00 Europe/Istanbul (for example `0 22 * * 0` in cron). A new advisor receives a verification link and a temporary password by e-mail, because openapi.yaml has no set-password operation yet.
-
-> **Status (#86):** `models.py` now follows `docs/architecture/class-diagram.md` and `openapi.yaml` v0.5.0 (UUID keys, `Interest`, weekly `OfficeHour`, `AdvisorChangeRequest`, `MatchingRun`/`MatchingResult`). The old single-round matching service, the appointment service and their endpoints were removed; they are rebuilt on the new models in #89 (matching), #90 (appointments) and #130 (e-mails, `.ics`). Pure rules in `domain/` are unchanged. Accounts, login and roles are in `accounts/`.
-
 # career_advising — Uygulama ve Entegrasyon modülü (Bölüm 6)
 
 Kapsam: **kural tabanlı eşleştirme servisi**, **ofis saati / randevu akışı** ve **e-posta + .ics takvim entegrasyonu**.
@@ -11,6 +7,8 @@ Yığın: Django + Django REST Framework (rapordaki 2.1.1 ile aynı; Spring Boot
 
 ```
 domain/                   Saf Python, Django'ya bağımlı değil, burada test edildi
+  office_hours.py         30 dk dilimleme, çakışma, 14 günlük pencere
+  advisor_profile.py      Profil doğrulama (ilgi alanı 1-15, sınıf 1-4, bio)
   matching.py             Puanlama + danışman seçimi
   appointment_rules.py    409/403/400 kuralları + durum makinesi
   ics.py                  RFC 5545 .ics üretici (UTC, kaçışlama, 75 oktet katlama)
@@ -22,7 +20,8 @@ notifications.py          E-postalar + .ics eki
 integrations.py           Google Meet bağlantısı için kanca (başka modül dolduracak)
 views.py, urls.py, serializers.py, exception_handler.py
 frontend/AddToCalendarButton.jsx   "Takvime ekle" düğmesi (React + Tailwind)
-tests/                    33 saf mantık testi + Django entegrasyon testleri
+tests/                    58 saf mantık testi + Django entegrasyon testleri
+advisor_service.py        Danışman profili ve ofis saatleri (#128)
 ```
 
 ## Kurulum
@@ -39,27 +38,38 @@ Veritabanı: PostgreSQL (kısmi benzersiz kısıtlar için; SQLite da çalışı
 
 ## Uç noktalar
 
-| Yöntem | Yol | Açıklama | İlgili FR |
-|---|---|---|---|
-| POST | `/api/students/me/matching/` | Danışman ata (zaten atanmışsa değiştirmez) | FR-06, 07, 08 |
-| GET | `/api/students/me/advisor/slots/` | Kendi danışmanının boş, gelecekteki dilimleri | FR-11 |
-| POST | `/api/appointments/` | `{slot_id, meeting_type, location?}` talep gönder | FR-11, 12, 13 |
-| GET | `/api/appointments/` | Kendi randevuları (öğrenci veya danışman) | FR-20 |
-| POST | `/api/appointments/{id}/approve/` | `{meeting_link?}` onayla | FR-14, 15 |
-| POST | `/api/appointments/{id}/reject/` | Reddet | FR-14 |
-| POST | `/api/appointments/{id}/cancel/` | `{reason}` gerekçeli iptal (iki taraf) | FR-17 |
-| POST | `/api/appointments/{id}/complete/`, `/no-show/` | Danışman işaretler (slot bittikten sonra) | FR-18 |
-| GET | `/api/appointments/{id}/ics/` | "Takvime ekle" indirmesi (yalnızca onaylı, yalnızca iki taraf) | FR-19 |
+JSON alanları camelCase'tir (OpenAPI'deki `offersOnline` gibi). **Görüşme türü küçük harf: `"online"` | `"in_person"`.**
+Randevu durumları büyük harf: `REQUESTED, CONFIRMED, REJECTED, CANCELLED, COMPLETED, NO_SHOW`.
 
-Hata biçimi: `{"error": {"code": "slot_unavailable", "message": "..."}}`
-
-| Durum | Kod | Ne zaman |
+| Yöntem | Yol | Açıklama |
 |---|---|---|
-| 409 | `slot_unavailable` | Dilim dolu (talep veya onaylı randevu var) |
-| 409 | `active_appointment_exists` | Öğrencinin zaten aktif (Talep edildi / Onaylandı) randevusu var |
-| 403 | `not_your_advisor` | Başka danışmanın dilimi veya eşleşmemiş öğrenci |
-| 400 | `slot_in_past`, `invalid_meeting_type`, `reason_required`, `meeting_link_required`, `validation_error` | Geçersiz girdi |
-| 409 | `invalid_transition` | Duruma uymayan işlem (ör. iki kez onay) |
+| GET, PUT | `/api/advisors/me/profile/` | `{bio, interestIds[1..15], servedYears[1..4], offersOnline}` (#128). Profil değişince mevcut öğrenci atamaları değişmez |
+| GET, POST | `/api/advisors/me/office-hours/` | POST `{start, end}`: 30 dk'nın katı aralık, :00/:30 başlangıç, 30 dk'lık dilimlere bölünür. Çakışma → 409 (hiçbiri eklenmez) |
+| DELETE | `/api/advisors/me/office-hours/{id}/` | Yalnızca hiç randevusu olmayan dilim; aksi halde 409 |
+| POST | `/api/students/me/matching/` | Danışman ata (zaten atanmışsa değiştirmez) |
+| GET | `/api/students/me/advisor/slots/` | Yalnızca kendi danışmanının boş dilimleri, **önümüzdeki 14 gün** |
+| POST | `/api/appointments/` | `{slotId, meetingType, location?}` talep gönder (#90) |
+| GET | `/api/appointments/` | Kendi randevuları (öğrenci veya danışman) |
+| POST | `/api/appointments/{id}/approve/` | `{meetingLink?}` onayla |
+| POST | `/api/appointments/{id}/reject/` | Reddet |
+| POST | `/api/appointments/{id}/cancel/` | `{reason}` gerekçeli iptal; görüşmeye 30 dk veya daha az kaldıysa 409 |
+| POST | `/api/appointments/{id}/complete/`, `/no-show/` | Danışman işaretler (slot bittikten sonra) |
+| GET | `/api/appointments/{id}/ics/` | "Takvime ekle" indirmesi (yalnızca onaylı, yalnızca iki taraf) |
+
+Hata biçimi: `{"error": {"code": "SLOT_UNAVAILABLE", "message": "..."}}`
+
+| HTTP | Kod | Ne zaman |
+|---|---|---|
+| 409 | `SLOT_UNAVAILABLE` | Dilim dolu (talep veya onaylı randevu var) |
+| 409 | `ACTIVE_APPOINTMENT_EXISTS` | Öğrencinin zaten aktif (REQUESTED / CONFIRMED) randevusu var |
+| 409 | `CANCELLATION_WINDOW_CLOSED` | Görüşmeye 30 dk veya daha az kaldı (başladıysa da), iki taraf için |
+| 409 | `ONLINE_NOT_OFFERED` | Danışman `offersOnline = false` iken online talep |
+| 409 | `OFFICE_HOUR_OVERLAP` | Danışmanın mevcut ofis saatiyle çakışma |
+| 409 | `SLOT_HAS_APPOINTMENTS` | Randevu geçmişi olan dilim silinmek isteniyor |
+| 409 | `INVALID_TRANSITION` | Duruma uymayan işlem (ör. iki kez onay) |
+| 403 | `NOT_YOUR_ADVISOR`, `ACTOR_NOT_ALLOWED` | Başka danışmanın saati / yetkisiz rol |
+| 404 | `NOT_FOUND` | Kayıt yok ya da size ait değil |
+| 400 | `SLOT_IN_PAST`, `INVALID_MEETING_TYPE`, `REASON_REQUIRED`, `MEETING_LINK_REQUIRED`, `INVALID_OFFICE_HOUR`, `INVALID_ADVISOR_PROFILE`, `VALIDATION_ERROR` | Geçersiz girdi |
 
 ## Önemli tasarım kararları
 
@@ -69,13 +79,19 @@ Hata biçimi: `{"error": {"code": "slot_unavailable", "message": "..."}}`
 - **E-postalar:** talepte danışmana .ics'siz bildirim gider. Onayda hem öğrenciye hem danışmana `METHOD:REQUEST` .ics gider. Onaylı randevu iptalinde `METHOD:CANCEL` .ics gider (takvimden siler). Mail gönderimi `on_commit` içindedir; SMTP hatası randevuyu geri almaz.
 - **Danışman değişikliği (FR-26/27):** `matching_service.reassign_after_change_approval(student_profile_id)` onay modülünden çağrılır. Mevcut danışman hariç tutulur. Başka uygun danışman yoksa öğrenci mevcut danışmanında kalır ve hiçbir randevu iptal edilmez. Varsa eski danışmanla gelecekteki aktif randevular iptal edilir, iki tarafa e-posta gider. Eski danışman, **yalnızca gerçekten yeni danışman bulunursa** o öğrenci için kalıcı olarak hariç tutulur (**ekip onayı gereken varsayım**).
 
+## Varsayımlar (ekiple teyit edin)
+
+- **Alan adları ve hata kodları** OpenAPI'deki isimlerle birebir kontrol edilmeli (`slotId`, `meetingType`, `interestIds`, `servedYears`, `start`/`end`, kod adları). Hepsi `serializers.py` ve `domain/errors.py` içinde tek yerde.
+- Hizmet verilen sınıflar **1-4**, ilgi alanı **1-15** (görev metninde "14" ve "15" yazıyordu).
+- Tanıtım yazısı (`bio`) en fazla **1000** karakter; tek seferde en fazla **12 saatlik** ofis saati eklenebilir.
+- `offersOnline` varsayılanı **false**: danışman açmadan online talep alınmaz (409).
+- Kontenjan varsayılanı **20**. "Mevcut öğrenci sayısının altına inemez" kuralı yönetici API'sinde uygulanacak (bu pakette yok).
+
 ## Kararı bekleyen / yapılmayan işler
 
 - **[KARAR]** Yanıtlanmayan talebin otomatik düşme süresi ve randevu hatırlatması: yapılmadı.
-- **[KARAR]** Son iptal zamanı (randevuya X saat kala): kural eklenmedi, her zaman iptal edilebilir.
 - E-posta için yeniden deneme / outbox (NFR-05): yok; hata yalnızca loglanır. Üretimde Celery veya outbox tablosu önerilir.
 - Google OAuth ve Meet bağlantısı üretimi bu modülde yok; `integrations.py` kancası hazır.
-- Danışman ofis saati girişi (CRUD) bu modülde yok. Modelde `OfficeHourSlot` ve 30 dk doğrulaması hazır.
 
 ## Testler
 

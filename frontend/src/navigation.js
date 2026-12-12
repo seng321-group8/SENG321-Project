@@ -29,10 +29,10 @@ export const NAV = {
     { path: "advisees", label: "Advisees", note: "Students assigned to this advisor (issue #96)." },
   ],
   administrator: [
-    { path: "matching", label: "Matching", note: "Students waiting for a match, run now and run history." },
-    { path: "advisors", label: "Advisors", note: "Advisor accounts and quota." },
-    { path: "change-requests", label: "Change requests", note: "Approve or reject advisor change requests." },
-    { path: "interests", label: "Interests", note: "Rename or deactivate interests." },
+    { path: "matching", label: "Quotas & Matching", note: "Advisor quotas, waiting students, run now and run history." },
+    { path: "interests", label: "Interests", note: "Add, rename, deactivate and reactivate interests." },
+    { path: "change-requests", label: "Change Requests", note: "Approve or reject advisor change requests." },
+    { path: "advisors", label: "Accounts", note: "Create advisor accounts." },
   ],
 };
 

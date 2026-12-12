@@ -4,6 +4,10 @@ import { getSession } from "./auth/session.js";
 import Layout from "./components/Layout.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import { HOME, NAV, ROLE_PREFIX, homePathFor } from "./navigation.js";
+import AdminAccountsPage from "./pages/AdminAccountsPage.jsx";
+import AdminChangeRequestsPage from "./pages/AdminChangeRequestsPage.jsx";
+import AdminInterestsPage from "./pages/AdminInterestsPage.jsx";
+import AdminMatchingPage from "./pages/AdminMatchingPage.jsx";
 import AdvisorAdviseesPage from "./pages/AdvisorAdviseesPage.jsx";
 import AdvisorProfilePage from "./pages/AdvisorProfilePage.jsx";
 import AdvisorRequestsPage from "./pages/AdvisorRequestsPage.jsx";
@@ -27,6 +31,12 @@ const PAGES = {
     profile: AdvisorProfilePage,
     requests: AdvisorRequestsPage,
     advisees: AdvisorAdviseesPage,
+  },
+  administrator: {
+    matching: AdminMatchingPage,
+    interests: AdminInterestsPage,
+    "change-requests": AdminChangeRequestsPage,
+    advisors: AdminAccountsPage,
   },
 };
 

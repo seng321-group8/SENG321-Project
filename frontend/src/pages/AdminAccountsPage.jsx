@@ -134,7 +134,7 @@ export default function AdminAccountsPage() {
 
         {formOpen && (
           <form className="form row-card" onSubmit={handleCreate} noValidate>
-            <div className="inline-form">
+            <div className="inline-form" style={{ alignItems: "flex-start" }}>
               <div className="field">
                 <label htmlFor="adv-name" className="field__label">
                   Full Name

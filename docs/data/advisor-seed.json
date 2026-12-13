@@ -202,7 +202,7 @@
         "Data Science and Analytics",
         "Defense Industry"
       ],
-      "introduction": "I hold a PhD in Computer Engineering and have extensive R&D and leadership experience in defense software projects. My research focuses on modeling and simulation, large language models, machine learning, and reinforcement learning. I can guide students on AI research, defense industry careers, and graduate studies.",
+      "introduction": "I work on artificial intelligence, machine learning and modeling and simulation. I can guide students on AI projects, the defense industry and graduate studies.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -232,7 +232,7 @@
         "Web Development",
         "Defense Industry"
       ],
-      "introduction": "I hold a PhD in Computer Engineering and have extensive experience in software and simulation projects within the defense sector. My research covers artificial intelligence, machine learning, data mining, and web technologies. I can help with academic careers, graduate applications, and choosing a sector.",
+      "introduction": "I work on artificial intelligence, machine learning and data science. I can help students with project choices, graduate applications and choosing a sector.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -262,7 +262,7 @@
         "Supply Chain and Logistics",
         "Automotive Industry"
       ],
-      "introduction": "I hold a PhD in Industrial Engineering and work on multi-criteria decision making, fuzzy logic, AI-based autonomous systems, and logistics and supply chain optimization. I can guide students on academic development, graduate applications, projects, and choosing a sector.",
+      "introduction": "I work on decision making, optimization and logistics. I can guide students on projects, graduate applications and choosing a sector.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -293,7 +293,7 @@
         "Signal and Audio Processing",
         "Healthcare and Medical Technologies"
       ],
-      "introduction": "I hold a PhD in Electrical-Electronics Engineering with industry experience in healthcare technologies and electronics. My research focuses on biomedical signal and image processing, machine learning, control, and embedded systems. I can help with careers in the medical and electronics sectors, internships, graduation projects, and graduate applications.",
+      "introduction": "I work on biomedical and signal processing and machine learning. I can help students with internships, graduation projects and graduate applications.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -324,7 +324,7 @@
         "Sensor Systems",
         "Healthcare and Medical Technologies"
       ],
-      "introduction": "I hold a PhD in Materials Science and Nanotechnology and work on biosensors, nanotechnology, biomaterials, and health and environmental technologies. I can help students with finding internships, exchange programs, research projects, and graduate applications.",
+      "introduction": "I work on nanotechnology, sensors and biomedical technologies. I can help students find internships, research projects and graduate programs.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -354,7 +354,7 @@
         "Software Engineering",
         "Defense Industry"
       ],
-      "introduction": "I hold a PhD in Engineering and work on image and audio processing and information systems, with prior R&D management experience in the defense and telecommunications sectors. I can support students on academic careers, graduate applications, research projects, and transitioning into industry.",
+      "introduction": "I work on image and signal processing and information security. I can support students on research projects, graduate applications and moving into industry.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -384,7 +384,7 @@
         "Statistics and Probability",
         "Robotics and Control"
       ],
-      "introduction": "I hold a PhD in Mathematics with international research experience, working on algebraic topology and motion planning in robotics while teaching core mathematics courses. I can help with academic careers, graduate applications, research abroad, and scholarship opportunities.",
+      "introduction": "I work on mathematics, statistics and robotics. I can help students with graduate applications, research opportunities and scholarships.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -413,7 +413,7 @@
         "Production Systems and Lean Manufacturing",
         "Decision Making and Fuzzy Logic"
       ],
-      "introduction": "I hold a PhD in Industrial Engineering and teach operations research, optimization, inventory and supply chain management. I work on multi-criteria decision making and have supervised MSc theses in logistics.",
+      "introduction": "I work on optimization, supply chain and production systems. I can guide students on projects and graduate study.",
       "offers_online": true,
       "quota": 15,
       "office_hours": [
@@ -442,7 +442,7 @@
         "Sensor Systems",
         "Telecommunications"
       ],
-      "introduction": "I am a professor of Electrical-Electronics Engineering working on fiber-optic communication, optical amplifiers and optical sensor systems. I supervise graduate theses and can guide students interested in photonics and graduate study.",
+      "introduction": "I work on optics, sensor systems and telecommunications. I can guide students interested in photonics and graduate study.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -474,7 +474,7 @@
         "Modeling and Simulation",
         "Quality Management and Six Sigma"
       ],
-      "introduction": "I hold a PhD in Engineering Systems and work on data analytics, time-series forecasting, quality engineering, and simulation, with international research experience in sustainable supply chains and machine-learning-based forecasting. I can help with graduation projects, graduate applications, research abroad, and academic careers.",
+      "introduction": "I work on data analytics, statistics and simulation. I can help students with graduation projects, graduate applications and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -505,7 +505,7 @@
         "Software Development and Programming",
         "Startups and Entrepreneurship"
       ],
-      "introduction": "I work on computer networks and speech recognition, bringing prior industry experience as a defense engineer and software startup founder. I am happy to share my industry and entrepreneurship experience with students.",
+      "introduction": "I work on computer networks, signal processing and software development. I can share guidance on careers in industry and entrepreneurship.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -533,7 +533,7 @@
         "Cybersecurity",
         "Computer Networks"
       ],
-      "introduction": "I am an associate professor of Computer Engineering working on deep learning, cybersecurity and wireless sensor networks. I completed my postdoctoral research abroad and have supervised many MSc theses.",
+      "introduction": "I work on machine learning, cybersecurity and computer networks. I can help students with projects and graduate studies.",
       "offers_online": true,
       "quota": 10,
       "office_hours": [
@@ -565,7 +565,7 @@
         "Quality Management and Six Sigma",
         "Manufacturing Industry"
       ],
-      "introduction": "I hold a PhD in Industrial Engineering with international research experience in artificial intelligence and prior industry leadership in process improvement, lean manufacturing, and workforce optimization. I can support students on internships, graduation projects, study abroad, and careers in manufacturing and services.",
+      "introduction": "I work on optimization, production systems and quality management. I can support students on internships, graduation projects and careers in manufacturing.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -597,7 +597,7 @@
         "Business Analysis and Requirements Engineering",
         "Cybersecurity"
       ],
-      "introduction": "I hold a PhD in Educational Technology and work on human-computer interaction, generative AI, and learning analytics, with prior project management and technical recruitment experience in cybersecurity and e-learning. I can help with careers in cybersecurity and software projects, recruitment processes, and project management.",
+      "introduction": "I work on human-computer interaction, educational technology and project management. I can help students with software project careers, recruitment processes and project planning.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -659,7 +659,7 @@
         "Banking and Finance (FinTech)",
         "Startups and Entrepreneurship"
       ],
-      "introduction": "I hold a PhD in Electrical-Electronics Engineering and have extensive international industry experience as a systems engineer and program manager on broadband, fiber, and mobile network projects. I can help with telecommunications careers, entrepreneurship, and R&D projects.",
+      "introduction": "I work on telecommunications and embedded systems. I can help students with telecommunications careers, entrepreneurship and R&D projects.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -687,7 +687,7 @@
       "interests": [
         "Mathematics"
       ],
-      "introduction": "I completed my PhD in mathematics and work on topology, algebra and number theory. I can guide students on their mathematical foundations, graduate applications and academic career goals.",
+      "introduction": "I work on mathematics. I can guide students on their mathematical foundations, graduate applications and academic career goals.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -733,7 +733,7 @@
         "Cybersecurity",
         "Educational Technology and E-Learning"
       ],
-      "introduction": "I work on distance-learning design, information technologies, security and privacy, and software development. I can help students with building projects, career planning and academic development.",
+      "introduction": "I work on distance learning, information security and software development. I can help students with building projects, career planning and academic development.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -764,7 +764,7 @@
         "Machine Learning",
         "Cybersecurity"
       ],
-      "introduction": "I hold a PhD in Engineering Systems with a background in Computer Engineering, working on algorithms, software engineering, and computational methods while teaching programming courses. I can guide students on software development, algorithms, and academic careers.",
+      "introduction": "I work on algorithms, software engineering and programming. I can guide students on software development, algorithms and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -795,7 +795,7 @@
         "Ergonomics and Human Factors",
         "Defense Industry"
       ],
-      "introduction": "I hold a PhD in Industrial Engineering with international postdoctoral research experience, focusing on operations research, optimization, logistics, production planning, and ergonomics. I can guide students on industrial engineering, research projects, and academic careers.",
+      "introduction": "I work on operations research, optimization, logistics and ergonomics. I can guide students on industrial engineering, research projects and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -825,7 +825,7 @@
         "Optics and Photonics",
         "Renewable Energy and Solar Cells"
       ],
-      "introduction": "I hold a PhD in Micro and Nanotechnology and work on electronics, nanotechnology, photonics, and solar cell efficiency. With experience in funded research projects, I can guide students aiming for research and an academic career.",
+      "introduction": "I work on electronics, nanotechnology, photonics and solar energy. I can guide students aiming for research and an academic career.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -852,7 +852,7 @@
       "interests": [
         "Physics"
       ],
-      "introduction": "I hold a PhD in Physics with international research experience and publications in general physics, high-energy and particle physics, and gyroscope dynamics. I can guide students on physics research, academic careers, and graduate study abroad.",
+      "introduction": "I work on physics. I can guide students on physics research, academic careers and graduate study.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [

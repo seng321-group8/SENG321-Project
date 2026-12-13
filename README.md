@@ -44,35 +44,43 @@ Detailed responsibilities per activity: [RACI matrix](docs/raci.md).
 - `feature/<issue>-<short-name>`: one branch per issue.
 - No direct pushes to `main` or `develop`. Every change goes through a pull request linked to an issue and reviewed by at least one teammate.
 
-## Local development
+## Run locally and demo
 
-The project skeleton uses Django REST Framework, PostgreSQL, React and Docker Compose.
+Docker Desktop (or a running Docker Engine with Compose) is required. From a clean clone, run this command in the repository root:
 
-1. Copy the example configuration:
+```bash
+docker compose up --build
+```
 
-   ```bash
-   cp .env.example .env
-   ```
+The first run builds the API and web images, starts PostgreSQL, applies Django migrations, and starts the API and web app. No `.env` file is required for the local defaults. If your Docker installation uses the standalone Compose command, use `docker-compose up --build` instead. Wait until all three services are healthy, then open the web app at <http://localhost:5173/login>. The API health check is <http://localhost:8000/api/health/>; API routes start at `/api/v1/`.
 
-2. Replace the local-only secret and passwords in `.env`.
+For custom local settings, copy `.env.example` to `.env` before starting the stack and replace its development secret and passwords. Do not use the default secrets or demo credentials in a deployed environment.
 
-3. Build and start the complete stack:
+### Load the demo data
 
-   ```bash
-   docker-compose up --build
-   ```
+In a second terminal, from the repository root, run:
 
-4. Open the web client at <http://localhost:5173>. The API health endpoint is available at <http://localhost:8000/api/health/> and versioned API routes start at `/api/v1/`.
+```bash
+docker compose exec api python manage.py seed_demo
+```
 
-5. Load the demo data (24 seed advisors, one administrator and six waiting students):
+This loads 5 departments, 44 interests, 24 placeholder advisors, one administrator and six students waiting for matching. It is safe to run again. Use `docker-compose exec api python manage.py seed_demo` if your installation uses standalone Compose. All demo accounts have the password `DemoPass123` by default:
 
-   ```bash
-   docker-compose exec api python manage.py seed_demo
-   ```
+| Role | Demo login |
+|---|---|
+| Administrator | `admin.demo@ankarabilim.edu.tr` |
+| Advisor | `advisor.adv01@ankarabilim.edu.tr` (through `advisor.adv24@ankarabilim.edu.tr`) |
+| Student | `s230000001@ankarabilim.edu.tr` (through `s230000006@ankarabilim.edu.tr`) |
 
-   Every demo account uses the password `DemoPass123`. Administrator: `admin.demo@ankarabilim.edu.tr`; advisors: `advisor.adv01@ankarabilim.edu.tr` … `advisor.adv24@ankarabilim.edu.tr`; students: `s230000001@ankarabilim.edu.tr` … `s230000006@ankarabilim.edu.tr`. The command can be run again safely.
+### Suggested demo
 
-PostgreSQL and uploaded CV files use named volumes. Stop the containers with `docker-compose down`; add `-v` only when intentionally deleting local database and CV data.
+1. Log in as the administrator and open **Quotas & Matching**. Show the seeded advisors and six waiting students, then select **Run Matching Now**.
+2. Log out and log in as `s230000001@ankarabilim.edu.tr`. Open **My Advisor** to show the resulting match and **Profile** to show the seeded interests.
+3. Log out and log in as `advisor.adv01@ankarabilim.edu.tr`. Open **Profile** to show the advisor's seeded details and office hours.
+
+The seed students start unmatched, so the administrator must run matching before **My Advisor** shows an assignment. Matching may select an advisor other than ADV-01 for the example student; the advisor login above is for showing a seeded advisor profile.
+
+PostgreSQL and uploaded CV files use named volumes. Stop the stack with `docker compose down` (or `docker-compose down`). Add `-v` only when intentionally deleting local database and CV data.
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.
 

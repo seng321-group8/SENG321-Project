@@ -82,8 +82,8 @@ def send_cancellation_emails(appointment_id, was_confirmed, actor="system"):
     appointment = _load(appointment_id)
     calendar = appointment_ics(appointment, method="CANCEL", sequence=1) if was_confirmed else None
     recipients = {
-        "student": [appointment.advisor.user.email],
-        "advisor": [appointment.student.user.email],
+        "student": [appointment.advisor.user.email] + ([appointment.student.user.email] if was_confirmed else []),
+        "advisor": [appointment.student.user.email] + ([appointment.advisor.user.email] if was_confirmed else []),
         "system": [appointment.student.user.email, appointment.advisor.user.email],
     }[actor]
     for recipient in recipients:

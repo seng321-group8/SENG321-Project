@@ -1,4 +1,5 @@
-from datetime import timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -7,6 +8,7 @@ from django.utils import timezone
 
 from career_advising.models import AdvisorProfile, Appointment, Department, OfficeHour, StudentProfile
 from career_advising.notifications import (
+    appointment_ics,
     queue_cancellation_emails,
     queue_decision_emails,
     queue_request_email,
@@ -61,3 +63,11 @@ class NotificationTests(TestCase):
                          {self.appointment.student.user.email, self.appointment.advisor.user.email})
         self.assertTrue(all("Advisor changed" in message.body for message in mail.outbox))
         self.assertTrue(all("METHOD:CANCEL" in message.attachments[0][1] for message in mail.outbox))
+
+    def test_calendar_times_match_the_europe_istanbul_appointment(self):
+        self.appointment.start_at = datetime(2026, 12, 16, 14, 0, tzinfo=ZoneInfo("Europe/Istanbul"))
+        self.appointment.end_at = self.appointment.start_at + timedelta(minutes=30)
+        calendar = appointment_ics(self.appointment, method="REQUEST")
+        self.assertIn("DTSTART:20261216T110000Z\r\n", calendar)
+        self.assertIn("DTEND:20261216T113000Z\r\n", calendar)
+        self.assertIn(f"UID:appointment-{self.appointment.id}@ankarabilim.edu.tr", calendar)

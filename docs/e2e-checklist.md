@@ -20,6 +20,10 @@ The checklist is run by hand on the running system before the `sprint-3` release
 
 Run date: 2026-12-12 · Run by: Aybüke Balçık (API calls + browser run with the demo data) · Build: `develop` at `7a9b7d9` with the open PRs #153 (change requests), #97 (seed loader) and #132 (administrator screens) applied
 
+Re-run on 2026-12-13 for E2E-25 – E2E-35 and E2E-40 after #90 was merged · Build: `develop` at `4a6f3c9` (PostgreSQL, browser run with the demo data)
+
+Re-run on 2026-12-14 for E2E-25 – E2E-32 after #130 was merged · Build: `develop` at `af10c16` (PostgreSQL, browser run with the demo data)
+
 ## 1. Registration and login (US-01 – US-03)
 
 | ID | Steps | Expected result | Test ID | Result | Date | Issue |
@@ -63,22 +67,22 @@ Run date: 2026-12-12 · Run by: Aybüke Balçık (API calls + browser run with t
 | E2E-22 | Advisor → Profile → add Tuesday 10:00–11:00 | Office hour listed | T-AP-01 | Pass | 2026-12-12 | |
 | E2E-23 | Add Tuesday 10:15–11:00 | Error: times on the hour or half hour | T-AP-01 | Pass | 2026-12-12 | |
 | E2E-24 | Add Tuesday 10:30–11:30 (overlaps E2E-22) | Error: overlapping office hour (409) | T-AP-01 | Pass | 2026-12-12 | |
-| E2E-25 | Student → Appointments → choose a slot, In-person → Submit Request | Appointment REQUESTED; advisor e-mail in the log | T-AP-02 | **Fail** | 2026-12-12 | #90 |
-| E2E-26 | Same student, check the request form | "Submit Request" is grey and locked: "You already have an active appointment." | T-AP-05 | **Fail** | 2026-12-12 | #90 |
-| E2E-27 | Advisor that does not offer online: is "Online" selectable? | Online button disabled | T-AP-07 | **Fail** | 2026-12-12 | #90 |
-| E2E-28 | Two students request the same slot at the same time (two browsers) | One succeeds, the other gets "slot unavailable" (409) | T-AP-04 | **Fail** | 2026-12-12 | #90 |
-| E2E-29 | Advisor → Requests → **Approve** | CONFIRMED; student e-mail with `.ics`; student sees "Add to calendar (.ics)" | T-AP-08 | **Fail** | 2026-12-12 | #90 |
-| E2E-30 | Another request → **Reject** without a reason, then with a reason | First: error; second: REJECTED, student e-mailed, slot free again | T-AP-09 | **Fail** | 2026-12-12 | #90 |
+| E2E-25 | Student → Appointments → choose a slot, In-person → Submit Request | Appointment REQUESTED; advisor e-mail in the log | T-AP-02 | Pass | 2026-12-14 | |
+| E2E-26 | Same student, check the request form | "Submit Request" is grey and locked: "You already have an active appointment." | T-AP-05 | Pass | 2026-12-13 | |
+| E2E-27 | Advisor that does not offer online: is "Online" selectable? | Online button disabled | T-AP-07 | Pass | 2026-12-13 | |
+| E2E-28 | Two students request the same slot at the same time (two browsers) | One succeeds, the other gets "slot unavailable" (409) | T-AP-04 | Pass | 2026-12-13 | |
+| E2E-29 | Advisor → Requests → **Approve** | CONFIRMED; student e-mail with `.ics`; student sees "Add to calendar (.ics)" | T-AP-08 | Pass | 2026-12-14 | |
+| E2E-30 | Another request → **Reject** without a reason, then with a reason | First: error; second: REJECTED, student e-mailed, slot free again | T-AP-09 | Pass | 2026-12-14 | |
 
 ## 5. Cancellation and outcome (US-17, US-18)
 
 | ID | Steps | Expected result | Test ID | Result | Date | Issue |
 |---|---|---|---|---|---|---|
-| E2E-31 | Student cancels a CONFIRMED appointment that starts in 2+ hours, empty reason | Error: reason required | T-AP-12 | **Fail** | 2026-12-12 | #90 |
-| E2E-32 | Same, with a reason | CANCELLED, "Cancelled by student"; advisor e-mailed; slot free | T-AP-10 | **Fail** | 2026-12-12 | #90 |
-| E2E-33 | Appointment that starts in less than 30 minutes (student and advisor view) | "Cancel locked (< 30 mins)" button, disabled | T-AP-11 | **Fail** | 2026-12-12 | #90 |
-| E2E-34 | Advisor: Completed / No-Show before the meeting ends | Buttons grey and disabled | T-AP-13 | **Fail** | 2026-12-12 | #90 |
-| E2E-35 | Advisor: after the meeting ends → **Completed** | COMPLETED; moves to Past Appointments | T-AP-13 | **Fail** | 2026-12-12 | #90 |
+| E2E-31 | Student cancels a CONFIRMED appointment that starts in 2+ hours, empty reason | Error: reason required | T-AP-12 | Pass | 2026-12-13 | |
+| E2E-32 | Same, with a reason | CANCELLED, "Cancelled by student"; advisor e-mailed; slot free | T-AP-10 | Pass | 2026-12-14 | |
+| E2E-33 | Appointment that starts in less than 30 minutes (student and advisor view) | "Cancel locked (< 30 mins)" button, disabled | T-AP-11 | Pass | 2026-12-13 | |
+| E2E-34 | Advisor: Completed / No-Show before the meeting ends | Buttons grey and disabled | T-AP-13 | Pass | 2026-12-13 | |
+| E2E-35 | Advisor: after the meeting ends → **Completed** | COMPLETED; moves to Past Appointments | T-AP-13 | Pass | 2026-12-13 | |
 
 ## 6. Advisor change (US-19, US-20, US-25, US-26)
 
@@ -88,7 +92,7 @@ Run date: 2026-12-12 · Run by: Aybüke Balçık (API calls + browser run with t
 | E2E-37 | Reason "Field mismatch", 20+ characters → Submit | "Request pending" (grey) and "Pending Admin Review" box | T-CR-01 | Pass | 2026-12-12 | |
 | E2E-38 | Try to send a second request | Form locked; only one pending request | T-CR-03 | Pass | 2026-12-12 | |
 | E2E-39 | Administrator → Change Requests → **Reject** with an empty note | Error: a rejection needs a note | T-CR-06 | Pass | 2026-12-12 | |
-| E2E-40 | Another request → **Approve** | Student has a new advisor (not the old one); future appointments with the old advisor are CANCELLED (D-21) | T-CR-04 | Pass | 2026-12-12 | |
+| E2E-40 | Another request → **Approve** | Student has a new advisor (not the old one); future appointments with the old advisor are CANCELLED (D-21) | T-CR-04 | Pass | 2026-12-13 | |
 
 ## 7. Administrator lists (US-04, US-05)
 
@@ -109,11 +113,14 @@ Run date: 2026-12-12 · Run by: Aybüke Balçık (API calls + browser run with t
 
 | Total | Pass | Fail | Issues opened |
 |---|---|---|---|
-| 45 | 34 | 11 | none new: all failures are covered by #90 |
+| 45 | 45 | 0 | none |
 
-## Notes from the 12 December run
+## Notes from the 12, 13 and 14 December runs
 
-- **All 11 failures have one cause:** the appointment API (#90) is not implemented yet, so `GET/POST /appointments` returns 404. This blocks E2E-25 – E2E-35 and the appointment part of E2E-40. Run these items again after #90 is merged.
+- **12 December:** E2E-25 – E2E-35 failed because the appointment API (#90) was not implemented yet (`GET/POST /appointments` returned 404).
+- **13 December (after #90 was merged):** the appointment flow works in the browser: request, one active appointment, in-person only advisors, double booking (409), approve, reject with a reason, cancel with a reason, the 30-minute cancel lock, Completed / No-Show, the `.ics` download, and cancelling old appointments when an advisor change is approved (E2E-40).
+- **13 December:** E2E-25, E2E-29, E2E-30 and E2E-32 failed only because appointment e-mails were not sent yet (#130).
+- **14 December (after #130 was merged):** all four pass. The API log shows the request e-mail to the advisor, the confirmation to both parties with a calendar invitation, the rejection to the student, and the cancellation to both parties with a calendar cancel file. All 45 items pass.
 - **Change requests (admin screen):** the student's name shows as "Student" because `AdvisorChangeRequest` in `openapi.yaml` has no `studentName` field (only `studentId`). The request, decision and re-matching work.
 - **Advisor accounts:** the "Active / Verification pending" status from Figma is not shown because the `Advisor` schema has no status field.
 - **Results per item:**
@@ -144,22 +151,22 @@ Run date: 2026-12-12 · Run by: Aybüke Balçık (API calls + browser run with t
 | E2E-22 | 201 |
 | E2E-23 | 400 VALIDATION_ERROR |
 | E2E-24 | 409 OFFICE_HOUR_OVERLAP |
-| E2E-25 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-26 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-27 | Appointments screen cannot load: GET /appointments returns 404 (#90 not implemented) |
-| E2E-28 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-29 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-30 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-31 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-32 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-33 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-34 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
-| E2E-35 | GET/POST /appointments returns 404: appointment API (#90) not implemented |
+| E2E-25 | Browser: REQUESTED shown in My Appointments; API log: "New appointment request" e-mail to the advisor |
+| E2E-26 | "Submit Request" disabled; "You already have an active appointment." shown |
+| E2E-27 | Advisor ADV-01 (offersOnline=false): Online button disabled; "Your advisor offers in-person meetings only." |
+| E2E-28 | Two students, same slot, two parallel requests: 201 REQUESTED and 409 SLOT_ALREADY_BOOKED |
+| E2E-29 | Approve → CONFIRMED; student sees "Add to calendar (.ics)" and the file downloads (BEGIN:VCALENDAR); API log: "Appointment confirmed" e-mail with a text/calendar attachment to the student and the advisor |
+| E2E-30 | Empty reason: "Please write at least 5 characters."; with a reason: REJECTED, reason shown to the student, slot free again; API log: "Appointment request rejected" e-mail to the student |
+| E2E-31 | Empty reason: "Please write at least 5 characters." |
+| E2E-32 | CANCELLED, "Cancelled by student: …"; slot free again; API log: "Appointment cancelled" e-mail with a calendar cancel file to the advisor and the student |
+| E2E-33 | Appointment starting in 20 minutes: "Cancel locked" disabled on the student and the advisor screen |
+| E2E-34 | Future CONFIRMED appointment: Completed and No-Show disabled |
+| E2E-35 | After the end time: Completed enabled → "Marked as completed.", moved to Past Appointments as COMPLETED |
 | E2E-36 | 400 VALIDATION_ERROR |
 | E2E-37 | 201 |
 | E2E-38 | 409 PENDING_REQUEST_EXISTS |
 | E2E-39 | 400 VALIDATION_ERROR |
-| E2E-40 | Approved -> outcome reassigned, new advisor differs from the old one. Cancelling future appointments could not be checked (#90) |
+| E2E-40 | Approved -> outcome reassigned, new advisor differs from the old one. 13 Dec: the student's REQUESTED appointment with the old advisor became CANCELLED |
 | E2E-41 | 201/200/200, hidden from students True |
 | E2E-42 | 409 INTEREST_ALREADY_EXISTS |
 | E2E-43 | 201 |

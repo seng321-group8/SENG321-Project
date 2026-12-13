@@ -11,6 +11,8 @@ import { errorMessage, formatLongDateTime } from "../utils/appointments.js";
 
 const TRIGGER_LABEL = { scheduled: "Weekly", manual: "Manual", change_request: "Change request" };
 const RUN_BADGE = { RUNNING: "badge--warning", COMPLETED: "badge--success", FAILED: "badge--danger" };
+// Same columns on every row so "students / quota" and the button line up.
+const QUOTA_GRID = { display: "grid", gridTemplateColumns: "minmax(0, 1fr) 90px auto", alignItems: "center", gap: 12 };
 
 // Screen B1 in docs/ux/advisor-admin-screens.md (FR-08, FR-14, FR-20, FR-22, US-05, US-11, US-13).
 // Matching is automatic; there is no manual assignment of a student to an advisor (FR-16).
@@ -124,11 +126,11 @@ export default function AdminMatchingPage() {
         {advisors.length === 0 && <p className="muted">No advisors yet.</p>}
         {advisors.map((advisor) => (
           <div key={advisor.id} className="row-card">
-            <div className="row-card__head">
+            <div style={QUOTA_GRID}>
               <span>
                 <strong>{advisor.fullName}</strong> <span className="muted">{advisor.department?.name}</span>
               </span>
-              <span>
+              <span style={{ textAlign: "center" }}>
                 {advisor.studentCount} / {advisor.quota}
               </span>
               <button type="button" className="button button--small button--primary" onClick={() => startEdit(advisor)}>

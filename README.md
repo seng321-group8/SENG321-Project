@@ -64,6 +64,14 @@ The project skeleton uses Django REST Framework, PostgreSQL, React and Docker Co
 
 4. Open the web client at <http://localhost:5173>. The API health endpoint is available at <http://localhost:8000/api/health/> and versioned API routes start at `/api/v1/`.
 
+5. Load the demo data (24 seed advisors, one administrator and six waiting students):
+
+   ```bash
+   docker-compose exec api python manage.py seed_demo
+   ```
+
+   Every demo account uses the password `DemoPass123`. Administrator: `admin.demo@ankarabilim.edu.tr`; advisors: `advisor.adv01@ankarabilim.edu.tr` … `advisor.adv24@ankarabilim.edu.tr`; students: `s230000001@ankarabilim.edu.tr` … `s230000006@ankarabilim.edu.tr`. The command can be run again safely.
+
 PostgreSQL and uploaded CV files use named volumes. Stop the containers with `docker-compose down`; add `-v` only when intentionally deleting local database and CV data.
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.

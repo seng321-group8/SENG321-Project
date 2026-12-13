@@ -192,3 +192,95 @@ Counts were taken from GitHub on November 23, 2026, and cover the Sprint 2 pull 
 | Co-designed the advisor and administrator screens and contributed to the OpenAPI v0.5.0 alignment | Issues [#64](https://github.com/seng321-group8/SENG321-Project/issues/64), [#70](https://github.com/seng321-group8/SENG321-Project/issues/70) · PRs [#81](https://github.com/seng321-group8/SENG321-Project/pull/81), [#101](https://github.com/seng321-group8/SENG321-Project/pull/101) |
 | Filled in the faculty form for four advisors | Issue [#72](https://github.com/seng321-group8/SENG321-Project/issues/72) (comment) |
 | Reviewed teammates' pull requests | [#75](https://github.com/seng321-group8/SENG321-Project/pull/75), [#76](https://github.com/seng321-group8/SENG321-Project/pull/76) |
+
+---
+
+# Individual Contributions — Sprint 3
+
+**Team 8 · Career Advisor Matching and Appointment System**
+Release: [`sprint-3`](https://github.com/seng321-group8/SENG321-Project/releases/tag/sprint-3) · Milestone: [Sprint 3](https://github.com/seng321-group8/SENG321-Project/milestone/2)
+
+This section lists what each member did in Sprint 3 (November 22 – December 14, 2026): the project skeleton, the CI pipeline, the backend API, the React screens, unit tests, seed data and the end-to-end checklist for the first working MVP. Every item links to the GitHub records that support it.
+
+## Summary
+
+| Member | GitHub | Role | Merged PRs | Open PRs | Reviews |
+|---|---|---|---|---|---|
+| Aybüke BALÇIK | [aybuke9](https://github.com/aybuke9) | Product Owner and Requirements Engineer | 6 | 0 | 6 |
+| Şevval Nil UÇAR | [niluccr](https://github.com/niluccr) | Scrum Master and Agile Process Coach | 11 | 0 | 7 |
+| Fatima Zehra ÖKTEM | [fatimazhroktem](https://github.com/fatimazhroktem) | Lead Software Architect and Technical Lead | 5 | 0 | 5 |
+| Ebrar COMART | [ebrarcomart](https://github.com/ebrarcomart) | QA and Test Automation Engineer | 3 | 0 | 9 |
+| Yağız Efe DERE | [yagizder](https://github.com/yagizder) | DevOps and CI/CD Infrastructure Engineer | 6 | 0 | 4 |
+| Emine BARAN | [Eminebaran](https://github.com/Eminebaran) | Implementation and Integration Engineer | 3 | 0 | 3 |
+
+Counts were taken from GitHub on December 14, 2026, and cover the Sprint 3 pull requests #109, #110 and #133–#165 (the submission and release pull requests of this sprint are not counted). "Reviews" = pull requests of other members that the member approved. Pull request #154 was closed without merging and replaced by #155.
+
+---
+
+## Aybüke BALÇIK — Product Owner and Requirements Engineer
+- **Responsibilities:** MVP scope, seed data, administrator screens, end-to-end acceptance check.
+
+| Work | Evidence |
+|---|---|
+| Confirmed the Sprint 3 MVP scope (D-30: US-01 – US-20, US-25, US-26) and mapped every MVP story to an issue | Issue [#98](https://github.com/seng321-group8/SENG321-Project/issues/98) · PR [#141](https://github.com/seng321-group8/SENG321-Project/pull/141) · `docs/backlog.md`, `docs/decision.md` |
+| Wrote the `seed_demo` command: 5 departments, 44 interests, 24 placeholder advisors ADV-01 – ADV-24 with interests, quotas and office hours, one administrator and six waiting students; safe to run again; with tests | Issue [#97](https://github.com/seng321-group8/SENG321-Project/issues/97) · PR [#156](https://github.com/seng321-group8/SENG321-Project/pull/156) · `backend/career_advising/management/commands/seed_demo.py` |
+| Built the administrator screens: quotas and matching, interests, change requests, advisor accounts; later aligned the form fields and the quota rows | Issue [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) · PRs [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) · `frontend/src/pages/Admin*Page.jsx` |
+| Wrote the end-to-end checklist (45 items) and ran it on December 12, 13 and 14 until all 45 items passed | Issue [#99](https://github.com/seng321-group8/SENG321-Project/issues/99) · PRs [#158](https://github.com/seng321-group8/SENG321-Project/pull/158), [#164](https://github.com/seng321-group8/SENG321-Project/pull/164) · `docs/e2e-checklist.md` |
+| Reviewed teammates' pull requests | [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#139](https://github.com/seng321-group8/SENG321-Project/pull/139), [#143](https://github.com/seng321-group8/SENG321-Project/pull/143), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150), [#159](https://github.com/seng321-group8/SENG321-Project/pull/159), [#162](https://github.com/seng321-group8/SENG321-Project/pull/162) |
+
+## Şevval Nil UÇAR — Scrum Master and Agile Process Coach
+- **Responsibilities:** sprint planning and tracking, React skeleton and student/advisor screens, stand-up and retrospective records, submission and release.
+
+| Work | Evidence |
+|---|---|
+| Opened and assigned the Sprint 3 issues (#84 – #100, #128 – #132) and created the Sprint 3 milestone | Issues [#84](https://github.com/seng321-group8/SENG321-Project/issues/84)–[#100](https://github.com/seng321-group8/SENG321-Project/issues/100), [#128](https://github.com/seng321-group8/SENG321-Project/issues/128)–[#132](https://github.com/seng321-group8/SENG321-Project/issues/132) · [Project board](https://github.com/orgs/seng321-group8/projects/4) |
+| Built the React skeleton: routing, API client and layout; fixed the review findings and an npm audit vulnerability | Issue [#93](https://github.com/seng321-group8/SENG321-Project/issues/93) · PRs [#133](https://github.com/seng321-group8/SENG321-Project/pull/133), [#142](https://github.com/seng321-group8/SENG321-Project/pull/142), [#146](https://github.com/seng321-group8/SENG321-Project/pull/146) · `frontend/src/` |
+| Built the login, register and student profile screens to match Figma | Issue [#94](https://github.com/seng321-group8/SENG321-Project/issues/94) · PRs [#134](https://github.com/seng321-group8/SENG321-Project/pull/134), [#147](https://github.com/seng321-group8/SENG321-Project/pull/147) · `frontend/src/pages/` |
+| Built the advisor screens: profile and office hours, requests, advisees | Issue [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) · PRs [#150](https://github.com/seng321-group8/SENG321-Project/pull/150), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) · `frontend/src/pages/Advisor*Page.jsx` |
+| Fixed the backend tests after the model change and added boundary tests; excluded generated migrations from ruff | Issue [#92](https://github.com/seng321-group8/SENG321-Project/issues/92) · PRs [#143](https://github.com/seng321-group8/SENG321-Project/pull/143), [#148](https://github.com/seng321-group8/SENG321-Project/pull/148) |
+| Removed identifying details from the advisor introductions in the seed data | PRs [#159](https://github.com/seng321-group8/SENG321-Project/pull/159), [#162](https://github.com/seng321-group8/SENG321-Project/pull/162) · `docs/data/advisor-seed.json` |
+| Kept the Sprint 3 coordination records and the retrospective, wrote the Sprint 3 submission section and published the `sprint-3` release | Issue [#100](https://github.com/seng321-group8/SENG321-Project/issues/100) · `docs/standups.md`, `docs/retrospective.md`, `CONTRIBUTIONS.md`, `README.md` · [Release](https://github.com/seng321-group8/SENG321-Project/releases/tag/sprint-3) |
+| Reviewed teammates' pull requests | [#109](https://github.com/seng321-group8/SENG321-Project/pull/109), [#110](https://github.com/seng321-group8/SENG321-Project/pull/110), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#161](https://github.com/seng321-group8/SENG321-Project/pull/161), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) |
+
+## Fatima Zehra ÖKTEM — Lead Software Architect and Technical Lead
+- **Responsibilities:** authentication, matching engine, administrator API, technical decisions and review.
+
+| Work | Evidence |
+|---|---|
+| Implemented registration with e-mail verification, login and role checks | Issue [#87](https://github.com/seng321-group8/SENG321-Project/issues/87) · PR [#136](https://github.com/seng321-group8/SENG321-Project/pull/136) · `backend/career_advising/accounts/` |
+| Implemented the weekly batch matching engine (3 rounds, D-20) and the match reasons for the student | Issue [#89](https://github.com/seng321-group8/SENG321-Project/issues/89) · PRs [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152) · `backend/career_advising/matching_service.py` |
+| Implemented the administrator API: quotas, interests, advisor accounts, waiting students and matching runs | Issue [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) · PR [#145](https://github.com/seng321-group8/SENG321-Project/pull/145) · `backend/career_advising/admin_api/` |
+| Recorded D-29 (14-day booking window) and confirmed the third matching round of D-20 | PR [#139](https://github.com/seng321-group8/SENG321-Project/pull/139) · `docs/decision.md` |
+| Reviewed teammates' pull requests | [#135](https://github.com/seng321-group8/SENG321-Project/pull/135), [#138](https://github.com/seng321-group8/SENG321-Project/pull/138), [#148](https://github.com/seng321-group8/SENG321-Project/pull/148), [#153](https://github.com/seng321-group8/SENG321-Project/pull/153), [#155](https://github.com/seng321-group8/SENG321-Project/pull/155) |
+
+## Ebrar COMART — QA and Test Automation Engineer
+- **Responsibilities:** backend unit tests, student screens, review of the test and screen work.
+
+| Work | Evidence |
+|---|---|
+| Wrote the backend unit tests for matching, validation rules and state transitions | Issue [#92](https://github.com/seng321-group8/SENG321-Project/issues/92) · PR [#135](https://github.com/seng321-group8/SENG321-Project/pull/135) · `backend/career_advising/tests/` |
+| Built the student My Advisor, Appointments and Advisor Change screens and aligned them with Figma | Issue [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) · PRs [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144) · `frontend/src/pages/Student*Page.jsx` |
+| Reviewed teammates' pull requests | [#134](https://github.com/seng321-group8/SENG321-Project/pull/134), [#136](https://github.com/seng321-group8/SENG321-Project/pull/136), [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#147](https://github.com/seng321-group8/SENG321-Project/pull/147), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#158](https://github.com/seng321-group8/SENG321-Project/pull/158), [#163](https://github.com/seng321-group8/SENG321-Project/pull/163), [#164](https://github.com/seng321-group8/SENG321-Project/pull/164) |
+
+## Yağız Efe DERE — DevOps and CI/CD Infrastructure Engineer
+- **Responsibilities:** project skeleton, CI pipeline, profile and advisor change APIs, e-mails, run and demo guide.
+
+| Work | Evidence |
+|---|---|
+| Set up the project skeleton: Django REST Framework, PostgreSQL, React and Docker Compose | Issue [#84](https://github.com/seng321-group8/SENG321-Project/issues/84) · PR [#109](https://github.com/seng321-group8/SENG321-Project/pull/109) |
+| Added the GitHub Actions CI pipeline with tests, lint and the 50% coverage gate | Issue [#85](https://github.com/seng321-group8/SENG321-Project/issues/85) · PR [#110](https://github.com/seng321-group8/SENG321-Project/pull/110) · `.github/workflows/ci.yml` |
+| Implemented the student profile and interest API | Issue [#88](https://github.com/seng321-group8/SENG321-Project/issues/88) · PR [#149](https://github.com/seng321-group8/SENG321-Project/pull/149) |
+| Implemented the advisor change request API (D-21: future appointments with the old advisor are cancelled) | Issue [#91](https://github.com/seng321-group8/SENG321-Project/issues/91) · PR [#153](https://github.com/seng321-group8/SENG321-Project/pull/153) · `backend/career_advising/change_requests/` |
+| Added appointment e-mails with calendar files (.ics) for request, confirmation, rejection and cancellation | Issue [#130](https://github.com/seng321-group8/SENG321-Project/issues/130) · PR [#163](https://github.com/seng321-group8/SENG321-Project/pull/163) · `backend/career_advising/notifications.py` |
+| Documented how to run the system from a clean clone and the demo flow | Issue [#131](https://github.com/seng321-group8/SENG321-Project/issues/131) · PR [#161](https://github.com/seng321-group8/SENG321-Project/pull/161) · `README.md` |
+| Reviewed teammates' pull requests | [#133](https://github.com/seng321-group8/SENG321-Project/pull/133), [#142](https://github.com/seng321-group8/SENG321-Project/pull/142), [#146](https://github.com/seng321-group8/SENG321-Project/pull/146), [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) |
+
+## Emine BARAN — Implementation and Integration Engineer
+- **Responsibilities:** database models, advisor and appointment APIs.
+
+| Work | Evidence |
+|---|---|
+| Created the domain models, constraints and migrations for the OpenAPI v0.5.0 data model | Issue [#86](https://github.com/seng321-group8/SENG321-Project/issues/86) · PR [#138](https://github.com/seng321-group8/SENG321-Project/pull/138) · `backend/career_advising/models.py` |
+| Implemented the advisor profile, office hours, my students and free slots API (first attempt #154 was replaced by #155 on the current code) | Issue [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) · PR [#155](https://github.com/seng321-group8/SENG321-Project/pull/155) · `backend/career_advising/advisor_api/` |
+| Implemented the appointment API: request, confirm, reject, cancel with the 30-minute lock, outcome and the .ics download | Issue [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) · PR [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) · `backend/career_advising/appointment_api/` |
+| Reviewed teammates' pull requests | [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#156](https://github.com/seng321-group8/SENG321-Project/pull/156) |

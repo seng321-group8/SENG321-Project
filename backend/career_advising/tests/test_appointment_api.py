@@ -303,7 +303,7 @@ class OutcomeTests(AppointmentBase):
     def test_not_started_or_not_confirmed_is_409(self):
         future = self.make(status="CONFIRMED")
         self.assertEqual(self.patch(future).status_code, 409)
-        requested = self.past("REQUESTED")
+        requested = self.make(student=self.mate, status="REQUESTED", start=timezone.now() - timedelta(hours=1))
         response = self.patch(requested)
         self.assertEqual(response.status_code, 409)
         self.assertEqual(response.data["code"], "APPOINTMENT_STATE_CONFLICT")

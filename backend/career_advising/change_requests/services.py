@@ -11,7 +11,7 @@ from django.core.mail import send_mail
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
-from .. import matching_service
+from .. import matching_service, notifications
 from ..domain import matching_batch
 from ..domain.appointment_rules import ACTIVE_STATUSES, CANCELLED
 from ..domain.errors import DomainError, NotFound, ValidationFailed
@@ -163,19 +163,24 @@ def decide_request(request_id, admin_user, decision, note=""):
                 change.new_advisor_id = assignment.advisor_id
                 student.advisor_id = assignment.advisor_id
                 student.save(update_fields=["advisor"])
-                Appointment.objects.filter(
+                future_appointments = Appointment.objects.filter(
                     student=student, advisor_id=change.current_advisor_id,
                     start_at__gt=now, status__in=ACTIVE_STATUSES,
-                ).update(
+                )
+                cancelled = list(future_appointments.values_list("id", "status"))
+                future_appointments.update(
                     status=CANCELLED, cancelled_at=now,
                     cancellation_reason="Advisor change approved.",
                 )
-                old_advisor_email = change.current_advisor.user.email
-                _queue_change_mail(
-                    "Student advisor change approved",
-                    "A student's advisor change was approved. Future appointments with you were cancelled.",
-                    old_advisor_email,
-                )
+                for appointment_id, previous_status in cancelled:
+                    notifications.queue_cancellation_emails(
+                        appointment_id, previous_status == "CONFIRMED", actor="system")
+                if not cancelled:
+                    _queue_change_mail(
+                        "Student advisor change approved",
+                        "A student's advisor change was approved.",
+                        change.current_advisor.user.email,
+                    )
             else:
                 change.outcome = "kept_current_advisor"
                 _queue_change_mail(

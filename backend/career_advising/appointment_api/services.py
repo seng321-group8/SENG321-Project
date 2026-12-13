@@ -1,9 +1,10 @@
 """Appointment use cases (#90): request, list, details, confirm, reject, cancel, outcome, .ics (FR-22..FR-31).
-Response dictionaries use the names of openapi.yaml. E-mails are not sent here (#130 adds them after this merges)."""
+Response dictionaries use the names of openapi.yaml. Notifications are queued after commit."""
 from django.db import IntegrityError, transaction
 from django.http import HttpResponse
 from django.utils import timezone
 
+from .. import notifications
 from ..admin_api.services import as_uuid
 from ..domain import appointment_flow as flow
 from ..domain.appointment_errors import (
@@ -122,6 +123,7 @@ def request_appointment(user, office_hour_id, start_at, meeting_type, note=""):
             if active.filter(student=student).exists():
                 raise OneActiveAppointment()
             raise SlotAlreadyBooked()
+        notifications.queue_request_email(item.pk)
     return appointment_dict(_query().get(pk=item.pk))
 
 
@@ -167,6 +169,7 @@ def confirm_appointment(user, appointment_id, meeting_link=None):
         item.meeting_link, item.meeting_link_source = link, source
     item.status = status
     item.save(update_fields=["status", "meeting_link", "meeting_link_source"])
+    notifications.queue_decision_emails(item.pk, True)
     return appointment_dict(item)
 
 
@@ -177,6 +180,7 @@ def reject_appointment(user, appointment_id, reason):
     item.status = flow.reject(item.status)
     item.rejection_reason = reason.strip()
     item.save(update_fields=["status", "rejection_reason"])
+    notifications.queue_decision_emails(item.pk, False)
     return appointment_dict(item)
 
 
@@ -196,9 +200,11 @@ def cancel_appointment(user, appointment_id, reason):
     item = _load(appointment_id, lock=True)
     actor = _actor(user, item)
     now = timezone.now()
+    was_confirmed = item.status == CONFIRMED
     item.status = flow.cancel(item.status, item.start_at, now)
     item.cancelled_by, item.cancellation_reason, item.cancelled_at = actor, reason.strip(), now
     item.save(update_fields=["status", "cancelled_by", "cancellation_reason", "cancelled_at"])
+    notifications.queue_cancellation_emails(item.pk, was_confirmed, actor)
     return appointment_dict(item)
 
 

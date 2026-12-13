@@ -3,6 +3,8 @@ from datetime import datetime, timedelta
 from unittest import mock
 
 from django.contrib.auth import get_user_model
+from django.core import mail
+from django.test import override_settings
 from django.utils import timezone
 from rest_framework.test import APITestCase
 
@@ -338,3 +340,46 @@ class CalendarTests(AppointmentBase):
         self.assertEqual(self.client.get(f"{URL}/{item.id}/calendar.ics").status_code, 403)
         self.client.force_authenticate(self.advisor_user)
         self.assertEqual(self.client.get(f"{URL}/{item.id}/calendar.ics").status_code, 200)
+
+
+@override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
+class AppointmentNotificationTests(AppointmentBase):
+    def test_request_confirm_and_cancel_send_the_expected_mail(self):
+        with self.captureOnCommitCallbacks(execute=True):
+            booked = self.book()
+        self.assertEqual(booked.status_code, 201, booked.data)
+        appointment_id = booked.data["id"]
+        self.assertEqual([message.to for message in mail.outbox], [[self.advisor_user.email]])
+        self.assertFalse(mail.outbox[0].attachments)
+
+        mail.outbox.clear()
+        self.client.force_authenticate(self.advisor_user)
+        with self.captureOnCommitCallbacks(execute=True):
+            confirmed = self.client.post(f"{URL}/{appointment_id}/confirm", {}, format="json")
+        self.assertEqual(confirmed.status_code, 200, confirmed.data)
+        self.assertEqual({message.to[0] for message in mail.outbox},
+                         {self.student_user.email, self.advisor_user.email})
+        self.assertTrue(all("METHOD:REQUEST" in message.attachments[0][1]
+                            for message in mail.outbox))
+
+        mail.outbox.clear()
+        self.client.force_authenticate(self.student_user)
+        with self.captureOnCommitCallbacks(execute=True):
+            cancelled = self.client.post(
+                f"{URL}/{appointment_id}/cancel", {"reason": "Exam moved to this time"}, format="json")
+        self.assertEqual(cancelled.status_code, 200, cancelled.data)
+        self.assertEqual({message.to[0] for message in mail.outbox},
+                         {self.student_user.email, self.advisor_user.email})
+        self.assertTrue(all("Exam moved to this time" in message.body for message in mail.outbox))
+        self.assertTrue(all("METHOD:CANCEL" in message.attachments[0][1]
+                            for message in mail.outbox))
+
+    def test_rejection_notifies_the_student_without_a_calendar_file(self):
+        appointment = self.make()
+        self.client.force_authenticate(self.advisor_user)
+        with self.captureOnCommitCallbacks(execute=True):
+            rejected = self.client.post(
+                f"{URL}/{appointment.id}/reject", {"reason": "I am away that day"}, format="json")
+        self.assertEqual(rejected.status_code, 200, rejected.data)
+        self.assertEqual([message.to for message in mail.outbox], [[self.student_user.email]])
+        self.assertFalse(mail.outbox[0].attachments)

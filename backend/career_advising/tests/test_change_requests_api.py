@@ -172,7 +172,12 @@ class ChangeRequestApiTests(TestCase):
         self.assertEqual((run.trigger, run.status, run.processed_count, run.assigned_count),
                          ("change_request", FINISHED, 1, 1))
         self.assertEqual(MatchingResult.objects.get(run=run).advisor_id, self.new.id)
-        self.assertEqual([message.to for message in mail.outbox], [[self.old_user.email]])
+        self.assertEqual([message.to for message in mail.outbox],
+                         [[self.student_user.email], [self.old_user.email]])
+        self.assertTrue(all("METHOD:CANCEL" in message.attachments[0][1]
+                            for message in mail.outbox[:2]))
+        self.assertTrue(all("Advisor change approved." in message.body
+                            for message in mail.outbox[:2]))
 
     def test_approval_without_alternative_keeps_advisor_and_appointments(self):
         self.new.delete()

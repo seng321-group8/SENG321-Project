@@ -202,7 +202,7 @@
         "Data Science and Analytics",
         "Defense Industry"
       ],
-      "introduction": "I received my BSc in Computer Engineering from METU and my MSc and PhD from the University of Manchester. I worked for many years at TÜBİTAK BİLGEM as head of software and institute director, and as an advisor on electronic warfare and radar projects in the defense industry. I work on modeling and simulation, large language models, machine learning and reinforcement learning.",
+      "introduction": "I work on artificial intelligence, machine learning and modeling and simulation. I can guide students on AI projects, the defense industry and graduate studies.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -232,7 +232,7 @@
         "Web Development",
         "Defense Industry"
       ],
-      "introduction": "I hold a PhD in Computer Engineering from METU and worked for many years on software and simulation projects for defense organizations and NATO. My research covers artificial intelligence, machine learning, data mining and web technologies. I can help with academic careers, graduate applications and choosing a sector.",
+      "introduction": "I work on artificial intelligence, machine learning and data science. I can help students with project choices, graduate applications and choosing a sector.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -262,7 +262,7 @@
         "Supply Chain and Logistics",
         "Automotive Industry"
       ],
-      "introduction": "I received my PhD from Atılım University and work on multi-criteria decision making, fuzzy logic, AI-based autonomous vehicles, and logistics and supply chain optimization. I can guide students on academic development, graduate applications, projects and choosing a sector.",
+      "introduction": "I work on decision making, optimization and logistics. I can guide students on projects, graduate applications and choosing a sector.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -293,7 +293,7 @@
         "Signal and Audio Processing",
         "Healthcare and Medical Technologies"
       ],
-      "introduction": "I received my PhD in Electrical-Electronics Engineering from Çukurova University and have worked as a biomedical engineer in an international hospital and in the electronics industry. I work on biomedical signal and image processing, machine learning, control and embedded systems. I can help with careers in the medical and electronics sectors, internships, graduation projects and graduate applications.",
+      "introduction": "I work on biomedical and signal processing and machine learning. I can help students with internships, graduation projects and graduate applications.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -324,7 +324,7 @@
         "Sensor Systems",
         "Healthcare and Medical Technologies"
       ],
-      "introduction": "I received my PhD in Materials Science and Nanotechnology from Bilkent University and work on biosensors, nanotechnology, biomaterials and health and environmental technologies. As the faculty's internship and Erasmus coordinator, I can help with finding internships, exchange programs, TÜBİTAK projects and graduate applications.",
+      "introduction": "I work on nanotechnology, sensors and biomedical technologies. I can help students find internships, research projects and graduate programs.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -354,7 +354,7 @@
         "Software Engineering",
         "Defense Industry"
       ],
-      "introduction": "I completed my PhD at the New Jersey Institute of Technology and work on image and audio processing and information systems. I was a manager at TÜBİTAK Marmara Research Center and HAVELSAN and led many R&D projects in defense and telecommunications. I can support students on academic careers, graduate applications, TÜBİTAK projects and moving into industry.",
+      "introduction": "I work on image and signal processing and information security. I can support students on research projects, graduate applications and moving into industry.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -384,7 +384,7 @@
         "Statistics and Probability",
         "Robotics and Control"
       ],
-      "introduction": "I completed my MSc in topology and my PhD in mathematics at Ege University and was a visiting researcher at Universidade do Minho in Portugal. I work on algebraic topology and motion planning in robotics and teach calculus, linear algebra and differential equations. I can help with academic careers, MSc and PhD applications, research abroad and scholarship or TÜBİTAK applications.",
+      "introduction": "I work on mathematics, statistics and robotics. I can help students with graduate applications, research opportunities and scholarships.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -413,7 +413,7 @@
         "Production Systems and Lean Manufacturing",
         "Decision Making and Fuzzy Logic"
       ],
-      "introduction": "I hold a PhD in Industrial Engineering and teach operations research, optimization, inventory and supply chain management. I work on multi-criteria decision making and have supervised MSc theses in logistics.",
+      "introduction": "I work on optimization, supply chain and production systems. I can guide students on projects and graduate study.",
       "offers_online": true,
       "quota": 15,
       "office_hours": [
@@ -442,7 +442,7 @@
         "Sensor Systems",
         "Telecommunications"
       ],
-      "introduction": "I am a professor of Electrical-Electronics Engineering working on fiber-optic communication, optical amplifiers and optical sensor systems. I supervise graduate theses and can guide students interested in photonics and graduate study.",
+      "introduction": "I work on optics, sensor systems and telecommunications. I can guide students interested in photonics and graduate study.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -474,7 +474,7 @@
         "Modeling and Simulation",
         "Quality Management and Six Sigma"
       ],
-      "introduction": "I completed my PhD in Modeling and Design of Engineering Systems at Atılım University and work on data analytics, time-series forecasting, quality engineering and simulation. I publish on sustainable supply chains and machine-learning-based forecasting and was a visiting researcher at the University of Surrey in 2025–2026. I can help with graduation projects, graduate applications, research abroad and academic careers.",
+      "introduction": "I work on data analytics, statistics and simulation. I can help students with graduation projects, graduate applications and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -505,7 +505,7 @@
         "Software Development and Programming",
         "Startups and Entrepreneurship"
       ],
-      "introduction": "I work on computer networks and speech recognition. Before joining the university, I served as a naval officer, worked as an engineer in the defense industry and founded my own software company. I am happy to share my industry and entrepreneurship experience with students.",
+      "introduction": "I work on computer networks, signal processing and software development. I can share guidance on careers in industry and entrepreneurship.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -533,7 +533,7 @@
         "Cybersecurity",
         "Computer Networks"
       ],
-      "introduction": "I am an associate professor of Computer Engineering working on deep learning, cybersecurity and wireless sensor networks. I completed my postdoctoral research abroad and have supervised many MSc theses.",
+      "introduction": "I work on machine learning, cybersecurity and computer networks. I can help students with projects and graduate studies.",
       "offers_online": true,
       "quota": 10,
       "office_hours": [
@@ -565,7 +565,7 @@
         "Quality Management and Six Sigma",
         "Manufacturing Industry"
       ],
-      "introduction": "I completed my MSc in Industrial Engineering at Bilkent University and my PhD at the Université de Neuchâtel, and worked as a researcher at the EPFL Artificial Intelligence Laboratory. As organizational development manager at Bilkent Holding, I led process improvement, lean and workforce optimization projects. I can support students on internships, graduation projects, study abroad and careers in manufacturing and services.",
+      "introduction": "I work on optimization, production systems and quality management. I can support students on internships, graduation projects and careers in manufacturing.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -597,7 +597,7 @@
         "Business Analysis and Requirements Engineering",
         "Cybersecurity"
       ],
-      "introduction": "I received my PhD from the Department of Computer Education and Instructional Technology at METU and work on human-computer interaction, generative AI and learning analytics. I managed career and recruitment programs for junior security specialists at a cybersecurity company and worked as a project manager on public-sector and e-learning projects. I can help with careers in cybersecurity and software projects, recruitment processes and project management.",
+      "introduction": "I work on human-computer interaction, educational technology and project management. I can help students with software project careers, recruitment processes and project planning.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -659,7 +659,7 @@
         "Banking and Finance (FinTech)",
         "Startups and Entrepreneurship"
       ],
-      "introduction": "I graduated in Electrical-Electronics Engineering from METU, completed my MSc at Universität Duisburg-Essen and my PhD on an AI-based detection system. I worked for 17 years as a systems engineer and project and program manager at NEC Australia, Huawei and Türk Telekom on DSL, fiber and mobile network projects. I can help with telecom careers, entrepreneurship and TÜBİTAK projects.",
+      "introduction": "I work on telecommunications and embedded systems. I can help students with telecommunications careers, entrepreneurship and R&D projects.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [
@@ -687,7 +687,7 @@
       "interests": [
         "Mathematics"
       ],
-      "introduction": "I completed my PhD in mathematics and work on topology, algebra and number theory. I can guide students on their mathematical foundations, graduate applications and academic career goals.",
+      "introduction": "I work on mathematics. I can guide students on their mathematical foundations, graduate applications and academic career goals.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -733,7 +733,7 @@
         "Cybersecurity",
         "Educational Technology and E-Learning"
       ],
-      "introduction": "I work on distance-learning design, information technologies, security and privacy, and software development. I can help students with building projects, career planning and academic development.",
+      "introduction": "I work on distance learning, information security and software development. I can help students with building projects, career planning and academic development.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -764,7 +764,7 @@
         "Machine Learning",
         "Cybersecurity"
       ],
-      "introduction": "I graduated in Computer Engineering from Atılım University and completed my PhD in Modeling and Design of Engineering Systems. I work on algorithms, software engineering and computational methods and teach programming and computer science courses. I can guide students on software development, algorithms and academic careers.",
+      "introduction": "I work on algorithms, software engineering and programming. I can guide students on software development, algorithms and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -795,7 +795,7 @@
         "Ergonomics and Human Factors",
         "Defense Industry"
       ],
-      "introduction": "I completed my BSc, MSc and PhD in Industrial Engineering at METU and did postdoctoral research at the University of Waterloo. I work on operations research, optimization, logistics, production planning and ergonomics and have experience in industry projects. I can guide students on industrial engineering, research projects and academic careers.",
+      "introduction": "I work on operations research, optimization, logistics and ergonomics. I can guide students on industrial engineering, research projects and academic careers.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -825,7 +825,7 @@
         "Optics and Photonics",
         "Renewable Energy and Solar Cells"
       ],
-      "introduction": "I completed my BSc and MSc at Tabriz Azad University and my PhD in Micro and Nanotechnology at METU. I work on electronics, nanotechnology, photonics and the efficiency of solar cells. With my experience in TÜBİTAK-funded research projects, I can guide students aiming for research and an academic career.",
+      "introduction": "I work on electronics, nanotechnology, photonics and solar energy. I can guide students aiming for research and an academic career.",
       "offers_online": true,
       "quota": 20,
       "office_hours": [
@@ -852,7 +852,7 @@
       "interests": [
         "Physics"
       ],
-      "introduction": "I completed my BSc and MSc in Physics at METU and my PhD at Georg-August-Universität Göttingen in Germany. I have international publications on general physics, high-energy and particle physics and gyroscope dynamics. I can guide students on physics research, academic careers and graduate study abroad.",
+      "introduction": "I work on physics. I can guide students on physics research, academic careers and graduate study.",
       "offers_online": false,
       "quota": 20,
       "office_hours": [

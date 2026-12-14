@@ -8,16 +8,15 @@
 | Acceptance criteria | Ebrar — QA Engineer (review and completion) |
 | Feasibility and API impact | Emine — Implementation Engineer, Fatima Zehra — Lead Software Architect |
 | Capacity check | Nil — Scrum Master |
-| Related issues | #17 (Sprint 1), #59 (Sprint 2 refinement) |
-| Tool | GitHub Projects — one issue per story (Sprint 3 MVP stories are created as issues, see Section 8) |
-| Source of truth | `docs/srs.md` (FR-01 to FR-40), `docs/decision.md` (D-01 to D-27), `openapi.yaml` v0.4.0 |
-| Status | Refined for Sprint 3 planning |
+| Related issues | #17 (Sprint 1), #59 (Sprint 2 refinement), #98 (Sprint 3 MVP scope) |
+| Tool | GitHub Projects — Sprint 3 technical issues, each linked to its stories (see Section 8) |
+| Source of truth | `docs/srs.md` (FR-01 to FR-40), `docs/decision.md` (D-01 to D-30), `openapi.yaml` v0.5.0 |
+| Status | Sprint 3 MVP scope confirmed (D-30) |
 
 > **Traceability.** Each story lists the functional requirements it realizes
-> (`docs/srs.md`) and the API operations by `operationId` (`openapi.yaml` v0.4.0).
-> All operations listed exist in the contract, except the manual meeting-link
-> operation of US-22, which is added in #70. The full requirement-to-use-case
-> mapping is in `docs/use-cases.md`.
+> (`docs/srs.md`) and the API operations by `operationId` (`openapi.yaml` v0.5.0).
+> All operations listed exist in the contract. The full requirement-to-use-case
+> mapping is in `docs/use-cases.md`; the goal-to-test matrix is in `docs/traceability.md`.
 
 ## 1. Estimation, priority and ownership
 
@@ -91,8 +90,8 @@
 | 22 | US-24 | Assigned advisor downloads a student's CV | FR-36, FR-40 | P2 | Final | 2 | US-23, US-12 | Yağız | Aybüke | `downloadStudentCv` |
 | 23 | US-21 | Advisor connects Google Calendar; Meet link created for confirmed online appointments | FR-34 | P2 | Final | 5 | US-16 | Fatima | Aybüke | `getGoogleCalendarStatus`, `startGoogleCalendarConnect`, `completeGoogleCalendarConnect`, `disconnectGoogleCalendar` |
 | 24 | US-22 | Advisor enters a meeting link manually | FR-35 | P2 | Final | 1 | US-16 | Emine | Aybüke | `confirmAppointment` (`meetingLink`) |
-| 25 | US-25 | Student requests an advisor change with a reason and explanation | FR-37, FR-39, FR-40 | P2 | Final | 3 | US-12 | Emine | Aybüke | `createAdvisorChangeRequest`, `listAdvisorChangeRequests` |
-| 26 | US-26 | Admin decides on a change request; approved requests are re-matched | FR-38 | P2 | Final | 5 | US-25, US-10 | Fatima | Nil | `decideAdvisorChangeRequest` |
+| 25 | US-25 | Student requests an advisor change with a reason and explanation | FR-37, FR-39, FR-40 | P2 | Sprint 3 (MVP, D-30) | 3 | US-12 | Emine | Aybüke | `createAdvisorChangeRequest`, `listAdvisorChangeRequests` |
+| 26 | US-26 | Admin decides on a change request; approved requests are re-matched | FR-38 | P2 | Sprint 3 (MVP, D-30) | 5 | US-25, US-10 | Fatima | Nil | `decideAdvisorChangeRequest` |
 | | | **Total** | | | | **79** | | | | |
 
 P1 total: **60 points** (rows 1–20, Sprint 3 MVP). P2 total: **19 points** (rows 21–26, final submission).
@@ -320,15 +319,41 @@ A story enters a sprint only when:
 
 ## 8. Sprint 3 plan (MVP)
 
-Sprint 3 delivers the first working MVP (backlog priority **P1**, rows 1–20, **60 points**): registration and sign-in, administration, profiles, weekly matching, office hours, appointment request, decision and cancellation, e-mails and the .ics file. P2 stories (rows 21–26, 19 points) follow in the final submission.
+The MVP scope is decided in D-30: the 20 P1 stories (rows 1–20, 60 points) and the advisor change request (US-25, US-26, 8 points) — **22 stories, 68 points**. Deferred to the final submission: US-21 (Google Calendar and Meet), US-22 (manual meeting link), US-23 and US-24 (CV).
 
-Each P1 story is created as a GitHub issue on the project board with the milestone **Sprint 3**, the label `story`, the story points, the related FR numbers, the dependencies and the API and UI owners from Section 4. Technical tasks for CI (GitHub Actions, ≥ 50% unit-test coverage), Docker and the database are created as separate `task` issues by their owners.
+The stories are delivered through the Sprint 3 technical issues below (milestone **Sprint 3**). A story is done when its API issue and its UI issue are merged and its acceptance criteria in Section 5 pass in the end-to-end checklist ([#99](https://github.com/seng321-group8/SENG321-Project/issues/99)). Instead of a second issue per story, each technical issue is linked to its stories in this table, so that the board shows one item per piece of work. The API and UI owners follow the Sprint 3 issue assignments; they replace the planned owners in Section 4 where they differ.
+
+| Story | Title | Points | API issue | UI issue | Owners (API / UI) |
+|---|---|---:|---|---|---|
+| US-01, US-02, US-03 | Registration, e-mail verification, sign-in and roles | 8 | [#87](https://github.com/seng321-group8/SENG321-Project/issues/87) | [#94](https://github.com/seng321-group8/SENG321-Project/issues/94) | Fatima / Nil |
+| US-19 | Verification and appointment e-mails | 3 | [#87](https://github.com/seng321-group8/SENG321-Project/issues/87), [#130](https://github.com/seng321-group8/SENG321-Project/issues/130) | — | Fatima, Yağız |
+| US-04 | Admin manages the interest list | 3 | [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | Fatima / Aybüke |
+| US-05 | Admin creates advisor accounts and sets quota | 3 | [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | Fatima / Aybüke |
+| US-06 | Student completes profile | 3 | [#88](https://github.com/seng321-group8/SENG321-Project/issues/88) | [#94](https://github.com/seng321-group8/SENG321-Project/issues/94) | Yağız / Nil |
+| US-07 | Advisor completes profile | 3 | [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) | [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | Emine / Ebrar |
+| US-08, US-09, US-10 | Matching rounds 1–3 and scoring | 10 | [#89](https://github.com/seng321-group8/SENG321-Project/issues/89) | — | Fatima |
+| US-11 | Weekly run, run now, run history | 5 | [#89](https://github.com/seng321-group8/SENG321-Project/issues/89), [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | Fatima / Aybüke |
+| US-12 | Student sees assigned advisor and reason | 2 | [#89](https://github.com/seng321-group8/SENG321-Project/issues/89) | [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) | Fatima / Ebrar |
+| US-13 | Admin sees students waiting for a match | 2 | [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | Fatima / Aybüke |
+| US-14 | Advisor manages weekly office hours | 3 | [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) | [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | Emine / Ebrar |
+| US-15 | Student requests an appointment | 5 | [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) | [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) | Emine / Ebrar |
+| US-16 | Advisor accepts or rejects a request | 3 | [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) | [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | Emine / Ebrar |
+| US-17 | Student or advisor cancels with a reason | 3 | [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) | [#95](https://github.com/seng321-group8/SENG321-Project/issues/95), [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | Emine / Ebrar |
+| US-18 | Advisor views appointments and marks the outcome | 2 | [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) | [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | Emine / Ebrar |
+| US-20 | Confirmation e-mail with .ics | 2 | [#130](https://github.com/seng321-group8/SENG321-Project/issues/130) | — | Yağız |
+| US-25 | Student requests an advisor change | 3 | [#91](https://github.com/seng321-group8/SENG321-Project/issues/91) | [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) | Yağız / Ebrar |
+| US-26 | Admin decides on a change request | 5 | [#91](https://github.com/seng321-group8/SENG321-Project/issues/91), [#89](https://github.com/seng321-group8/SENG321-Project/issues/89) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | Yağız / Aybüke |
+
+Supporting issues: project skeleton [#84](https://github.com/seng321-group8/SENG321-Project/issues/84), CI with the 50% coverage gate [#85](https://github.com/seng321-group8/SENG321-Project/issues/85), database models [#86](https://github.com/seng321-group8/SENG321-Project/issues/86), unit tests [#92](https://github.com/seng321-group8/SENG321-Project/issues/92), React skeleton [#93](https://github.com/seng321-group8/SENG321-Project/issues/93), seed data loader [#97](https://github.com/seng321-group8/SENG321-Project/issues/97), end-to-end checklist [#99](https://github.com/seng321-group8/SENG321-Project/issues/99), run instructions and demo [#131](https://github.com/seng321-group8/SENG321-Project/issues/131), submission [#100](https://github.com/seng321-group8/SENG321-Project/issues/100).
+
+### Order of work
 
 | Order | Story | Points | Can start after |
 |---:|---|---:|---|
-| 1 | US-01, US-19, US-02, US-03 (access and e-mail) | 11 | — |
+| 1 | US-01, US-19, US-02, US-03 (access and e-mail) | 11 | [#86](https://github.com/seng321-group8/SENG321-Project/issues/86) models |
 | 2 | US-04, US-05 (administration) | 6 | US-03 |
 | 3 | US-06, US-07 (profiles) | 6 | US-04, US-05 |
 | 4 | US-08, US-09, US-10, US-11 (matching) | 15 | US-06, US-07 |
 | 5 | US-12, US-13 (match visibility) | 4 | US-11 |
 | 6 | US-14, US-15, US-16, US-17, US-18, US-20 (appointments) | 18 | US-07, US-12 |
+| 7 | US-25, US-26 (advisor change) | 8 | US-11, US-17 |

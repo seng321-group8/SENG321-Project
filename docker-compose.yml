@@ -29,6 +29,7 @@ services:
       python manage.py runserver 0.0.0.0:8000"
     volumes:
       - ./backend:/app
+      - ./docs/data:/docs/data:ro
       - cv_data:/app/media
     ports:
       - "8000:8000"
@@ -58,7 +59,7 @@ services:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:5173/"]
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:5173/"]
       interval: 10s
       timeout: 5s
       retries: 12

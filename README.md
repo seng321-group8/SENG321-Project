@@ -44,29 +44,53 @@ Detailed responsibilities per activity: [RACI matrix](docs/raci.md).
 - `feature/<issue>-<short-name>`: one branch per issue.
 - No direct pushes to `main` or `develop`. Every change goes through a pull request linked to an issue and reviewed by at least one teammate.
 
-## Local development
+## Run locally and demo
 
-The project skeleton uses Django REST Framework, PostgreSQL, React and Docker Compose.
+Docker Desktop (or a running Docker Engine with Compose) is required. From a clean clone, run this command in the repository root:
 
-1. Copy the example configuration:
+```bash
+docker compose up --build
+```
 
-   ```bash
-   cp .env.example .env
-   ```
+The first run builds the API and web images, starts PostgreSQL, applies Django migrations, and starts the API and web app. No `.env` file is required for the local defaults. If your Docker installation uses the standalone Compose command, use `docker-compose up --build` instead. Wait until all three services are healthy, then open the web app at <http://localhost:5173/login>. The API health check is <http://localhost:8000/api/health/>; API routes start at `/api/v1/`.
 
-2. Replace the local-only secret and passwords in `.env`.
+For custom local settings, copy `.env.example` to `.env` before starting the stack and replace its development secret and passwords. Do not use the default secrets or demo credentials in a deployed environment.
 
-3. Build and start the complete stack:
+### Load the demo data
 
-   ```bash
-   docker-compose up --build
-   ```
+In a second terminal, from the repository root, run:
 
-4. Open the web client at <http://localhost:5173>. The API health endpoint is available at <http://localhost:8000/api/health/> and versioned API routes start at `/api/v1/`.
+```bash
+docker compose exec api python manage.py seed_demo
+```
 
-PostgreSQL and uploaded CV files use named volumes. Stop the containers with `docker-compose down`; add `-v` only when intentionally deleting local database and CV data.
+This loads 5 departments, 44 interests, 24 placeholder advisors, one administrator and six students waiting for matching. It is safe to run again. Use `docker-compose exec api python manage.py seed_demo` if your installation uses standalone Compose. All demo accounts have the password `DemoPass123` by default:
+
+| Role | Demo login |
+|---|---|
+| Administrator | `admin.demo@ankarabilim.edu.tr` |
+| Advisor | `advisor.adv01@ankarabilim.edu.tr` (through `advisor.adv24@ankarabilim.edu.tr`) |
+| Student | `s230000001@ankarabilim.edu.tr` (through `s230000006@ankarabilim.edu.tr`) |
+
+### Suggested demo
+
+1. Log in as the administrator and open **Quotas & Matching**. Show the seeded advisors and six waiting students, then select **Run Matching Now**.
+2. Log out and log in as `s230000001@ankarabilim.edu.tr`. Open **My Advisor** to show the resulting match and **Profile** to show the seeded interests.
+3. Log out and log in as `advisor.adv01@ankarabilim.edu.tr`. Open **Profile** to show the advisor's seeded details and office hours.
+
+The seed students start unmatched, so the administrator must run matching before **My Advisor** shows an assignment. Matching may select an advisor other than ADV-01 for the example student; the advisor login above is for showing a seeded advisor profile.
+
+PostgreSQL and uploaded CV files use named volumes. Stop the stack with `docker compose down` (or `docker-compose down`). Add `-v` only when intentionally deleting local database and CV data.
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.
+
+## Tests and coverage
+
+Backend unit tests live in `backend/career_advising/tests/` and run on every push and pull request in the [CI workflow](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml). The build fails when total coverage is below 50 percent.
+
+- Run locally from `backend/`: `pytest -q --cov=career_advising --cov-report=term-missing`
+- Coverage report: open the latest [CI run on `develop`](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml?query=branch%3Adevelop) and download the `backend-coverage` artifact (`coverage.xml`). The coverage percentage is also printed in the "Run tests with coverage gate" step.
+- Test plan and scenario IDs: [`docs/test-scenario-matrix.md`](docs/test-scenario-matrix.md)
 
 ## License
 
@@ -160,6 +184,69 @@ Release tag: [sprint-2](https://github.com/seng321-group8/SENG321-Project/releas
 - Milestone: [Sprint 2](https://github.com/seng321-group8/SENG321-Project/milestone/1?closed=1)
 - Individual contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 - Project board: [GitHub Project](https://github.com/orgs/seng321-group8/projects/4) (view "Sprint 2")
+- Issues: [GitHub Issues](https://github.com/seng321-group8/SENG321-Project/issues)
+- Pull requests: [GitHub Pull Requests](https://github.com/seng321-group8/SENG321-Project/pulls?q=is%3Apr)
+- Commits: [GitHub Commits](https://github.com/seng321-group8/SENG321-Project/commits/develop/)
+
+## Sprint 3 Submission
+
+Team: Group 8
+Project: Career Advisor Matching and Appointment System
+Repository: https://github.com/seng321-group8/SENG321-Project
+Release tag: [sprint-3](https://github.com/seng321-group8/SENG321-Project/releases/tag/sprint-3)
+
+Sprint 3 delivers the first working version of the MVP (D-30: US-01 – US-20, US-25, US-26), a GitHub Actions CI pipeline and backend unit tests with a 50 percent coverage gate. Google Calendar/Meet, the manual meeting link screen and CV upload are outside the MVP (D-30).
+
+### Working system
+The system starts with one command from a clean clone: `docker compose up --build`, then `docker compose exec api python manage.py seed_demo` for the demo data. See [Run locally and demo](#run-locally-and-demo) for the demo accounts and a short demo script. There is no hosted deployment in Sprint 3.
+
+### Team members
+| Name | Role | GitHub | Sprint 3 work | Issues | Pull requests |
+|---|---|---|---|---|---|
+| Aybüke BALÇIK | Product Owner and Requirements Engineer | [@aybuke9](https://github.com/aybuke9) | MVP scope, seed data loader, administrator screens, end-to-end checklist | [#97](https://github.com/seng321-group8/SENG321-Project/issues/97), [#98](https://github.com/seng321-group8/SENG321-Project/issues/98), [#99](https://github.com/seng321-group8/SENG321-Project/issues/99), [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | [#141](https://github.com/seng321-group8/SENG321-Project/pull/141), [#156](https://github.com/seng321-group8/SENG321-Project/pull/156), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#158](https://github.com/seng321-group8/SENG321-Project/pull/158), [#164](https://github.com/seng321-group8/SENG321-Project/pull/164), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) |
+| Şevval Nil UÇAR | Scrum Master and Agile Process Coach | [@niluccr](https://github.com/niluccr) | React skeleton, login/register/profile screens, advisor screens, test fixes, seed anonymization, submission and release | [#92](https://github.com/seng321-group8/SENG321-Project/issues/92), [#93](https://github.com/seng321-group8/SENG321-Project/issues/93), [#94](https://github.com/seng321-group8/SENG321-Project/issues/94), [#96](https://github.com/seng321-group8/SENG321-Project/issues/96), [#100](https://github.com/seng321-group8/SENG321-Project/issues/100) | [#133](https://github.com/seng321-group8/SENG321-Project/pull/133), [#134](https://github.com/seng321-group8/SENG321-Project/pull/134), [#142](https://github.com/seng321-group8/SENG321-Project/pull/142), [#143](https://github.com/seng321-group8/SENG321-Project/pull/143), [#146](https://github.com/seng321-group8/SENG321-Project/pull/146)–[#148](https://github.com/seng321-group8/SENG321-Project/pull/148), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151), [#159](https://github.com/seng321-group8/SENG321-Project/pull/159), [#162](https://github.com/seng321-group8/SENG321-Project/pull/162) |
+| Fatima Zehra ÖKTEM | Lead Software Architect and Technical Lead | [@fatimazhroktem](https://github.com/fatimazhroktem) | Registration and login, matching engine, administrator API, booking window decision | [#87](https://github.com/seng321-group8/SENG321-Project/issues/87), [#89](https://github.com/seng321-group8/SENG321-Project/issues/89), [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#136](https://github.com/seng321-group8/SENG321-Project/pull/136), [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#139](https://github.com/seng321-group8/SENG321-Project/pull/139), [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152) |
+| Ebrar COMART | QA and Test Automation Engineer | [@ebrarcomart](https://github.com/ebrarcomart) | Backend unit tests, student advisor/appointments/advisor change screens | [#92](https://github.com/seng321-group8/SENG321-Project/issues/92), [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) | [#135](https://github.com/seng321-group8/SENG321-Project/pull/135), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144) |
+| Yağız Efe DERE | DevOps and CI/CD Infrastructure Engineer | [@yagizder](https://github.com/yagizder) | Project skeleton, CI pipeline, student profile API, advisor change API, appointment e-mails, run and demo guide | [#84](https://github.com/seng321-group8/SENG321-Project/issues/84), [#85](https://github.com/seng321-group8/SENG321-Project/issues/85), [#88](https://github.com/seng321-group8/SENG321-Project/issues/88), [#91](https://github.com/seng321-group8/SENG321-Project/issues/91), [#130](https://github.com/seng321-group8/SENG321-Project/issues/130), [#131](https://github.com/seng321-group8/SENG321-Project/issues/131) | [#109](https://github.com/seng321-group8/SENG321-Project/pull/109), [#110](https://github.com/seng321-group8/SENG321-Project/pull/110), [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#153](https://github.com/seng321-group8/SENG321-Project/pull/153), [#161](https://github.com/seng321-group8/SENG321-Project/pull/161), [#163](https://github.com/seng321-group8/SENG321-Project/pull/163) |
+| Emine BARAN | Implementation and Integration Engineer | [@Eminebaran](https://github.com/Eminebaran) | Database models, advisor profile and office hours API, appointment API | [#86](https://github.com/seng321-group8/SENG321-Project/issues/86), [#90](https://github.com/seng321-group8/SENG321-Project/issues/90), [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) | [#138](https://github.com/seng321-group8/SENG321-Project/pull/138), [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) |
+
+### Deliverables
+| Deliverable | Where | Issues | Pull requests |
+|---|---|---|---|
+| Project skeleton: Django REST Framework, PostgreSQL, React, Docker Compose | [`backend/`](backend), [`frontend/`](frontend), [`docker-compose.yml`](docker-compose.yml) | [#84](https://github.com/seng321-group8/SENG321-Project/issues/84) | [#109](https://github.com/seng321-group8/SENG321-Project/pull/109) |
+| GitHub Actions CI: backend tests and lint with a 50% coverage gate, frontend lint and build, Docker Compose check | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | [#85](https://github.com/seng321-group8/SENG321-Project/issues/85) | [#110](https://github.com/seng321-group8/SENG321-Project/pull/110), [#143](https://github.com/seng321-group8/SENG321-Project/pull/143) |
+| MVP scope (D-30) and stories mapped to issues | [`docs/backlog.md`](docs/backlog.md), [`docs/decision.md`](docs/decision.md) | [#98](https://github.com/seng321-group8/SENG321-Project/issues/98) | [#139](https://github.com/seng321-group8/SENG321-Project/pull/139), [#141](https://github.com/seng321-group8/SENG321-Project/pull/141) |
+| Database models and migrations | [`backend/career_advising/models.py`](backend/career_advising/models.py) | [#86](https://github.com/seng321-group8/SENG321-Project/issues/86) | [#138](https://github.com/seng321-group8/SENG321-Project/pull/138) |
+| Registration, e-mail verification, login and roles | [`backend/career_advising/accounts/`](backend/career_advising/accounts) | [#87](https://github.com/seng321-group8/SENG321-Project/issues/87) | [#136](https://github.com/seng321-group8/SENG321-Project/pull/136) |
+| Student profile and interest API | [`backend/career_advising/profile_api.py`](backend/career_advising/profile_api.py), [`backend/career_advising/student_api/`](backend/career_advising/student_api) | [#88](https://github.com/seng321-group8/SENG321-Project/issues/88) | [#149](https://github.com/seng321-group8/SENG321-Project/pull/149) |
+| Weekly matching engine and match reasons | [`backend/career_advising/matching_service.py`](backend/career_advising/matching_service.py) | [#89](https://github.com/seng321-group8/SENG321-Project/issues/89) | [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152) |
+| Administrator API (quotas, interests, advisor accounts, matching runs) | [`backend/career_advising/admin_api/`](backend/career_advising/admin_api) | [#129](https://github.com/seng321-group8/SENG321-Project/issues/129) | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145) |
+| Advisor profile, office hours and free slots API | [`backend/career_advising/advisor_api/`](backend/career_advising/advisor_api) | [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155) |
+| Appointment API (request, confirm, reject, cancel with the 30-minute lock, outcome, .ics) | [`backend/career_advising/appointment_api/`](backend/career_advising/appointment_api) | [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) |
+| Advisor change request API | [`backend/career_advising/change_requests/`](backend/career_advising/change_requests) | [#91](https://github.com/seng321-group8/SENG321-Project/issues/91) | [#153](https://github.com/seng321-group8/SENG321-Project/pull/153) |
+| Appointment e-mails with a calendar file | [`backend/career_advising/notifications.py`](backend/career_advising/notifications.py) | [#130](https://github.com/seng321-group8/SENG321-Project/issues/130) | [#163](https://github.com/seng321-group8/SENG321-Project/pull/163) |
+| Backend unit tests (matching, validation, state transitions) | [`backend/career_advising/tests/`](backend/career_advising/tests) | [#92](https://github.com/seng321-group8/SENG321-Project/issues/92) | [#135](https://github.com/seng321-group8/SENG321-Project/pull/135), [#148](https://github.com/seng321-group8/SENG321-Project/pull/148) |
+| React skeleton: routing, API client, layout | [`frontend/src/`](frontend/src) | [#93](https://github.com/seng321-group8/SENG321-Project/issues/93) | [#133](https://github.com/seng321-group8/SENG321-Project/pull/133), [#142](https://github.com/seng321-group8/SENG321-Project/pull/142), [#146](https://github.com/seng321-group8/SENG321-Project/pull/146) |
+| Login, register and student profile screens | [`frontend/src/pages/`](frontend/src/pages) | [#94](https://github.com/seng321-group8/SENG321-Project/issues/94) | [#134](https://github.com/seng321-group8/SENG321-Project/pull/134), [#147](https://github.com/seng321-group8/SENG321-Project/pull/147) |
+| My advisor, appointments and advisor change screens | [`frontend/src/pages/`](frontend/src/pages) | [#95](https://github.com/seng321-group8/SENG321-Project/issues/95) | [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144) |
+| Advisor screens | [`frontend/src/pages/`](frontend/src/pages) | [#96](https://github.com/seng321-group8/SENG321-Project/issues/96) | [#150](https://github.com/seng321-group8/SENG321-Project/pull/150), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) |
+| Administrator screens | [`frontend/src/pages/`](frontend/src/pages) | [#132](https://github.com/seng321-group8/SENG321-Project/issues/132) | [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) |
+| Seed data loader (24 advisors, demo accounts) and anonymized advisor introductions | [`seed_demo.py`](backend/career_advising/management/commands/seed_demo.py), [`docs/data/advisor-seed.json`](docs/data/advisor-seed.json) | [#97](https://github.com/seng321-group8/SENG321-Project/issues/97) | [#156](https://github.com/seng321-group8/SENG321-Project/pull/156), [#159](https://github.com/seng321-group8/SENG321-Project/pull/159), [#162](https://github.com/seng321-group8/SENG321-Project/pull/162) |
+| Run and demo guide | [Run locally and demo](#run-locally-and-demo) | [#131](https://github.com/seng321-group8/SENG321-Project/issues/131) | [#161](https://github.com/seng321-group8/SENG321-Project/pull/161) |
+| End-to-end test checklist and results (45 of 45 pass) | [`docs/e2e-checklist.md`](docs/e2e-checklist.md) | [#99](https://github.com/seng321-group8/SENG321-Project/issues/99) | [#158](https://github.com/seng321-group8/SENG321-Project/pull/158), [#164](https://github.com/seng321-group8/SENG321-Project/pull/164) |
+| Submission, stand-ups, retrospective | [`README.md`](README.md), [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md), [`docs/standups.md`](docs/standups.md), [`docs/retrospective.md`](docs/retrospective.md) | [#100](https://github.com/seng321-group8/SENG321-Project/issues/100) | this pull request |
+
+### Test and CI results
+- CI pipeline: [GitHub Actions](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml) — three checks on every pull request: backend tests and lint, frontend lint and build, Docker Compose configuration.
+- Last run on `develop` before the release: [run 49168505120](https://github.com/seng321-group8/SENG321-Project/actions/runs/49168505120) — 282 backend tests pass, total coverage **96.30%** (gate: 50%).
+- Coverage report: the `backend-coverage` artifact (`coverage.xml`) of every CI run (see the run page above).
+- End-to-end test report: [`docs/e2e-checklist.md`](docs/e2e-checklist.md) — 45 of 45 items pass (run on December 12–14, 2026).
+
+### Evidence
+- Release: [sprint-3](https://github.com/seng321-group8/SENG321-Project/releases/tag/sprint-3)
+- Milestone: [Sprint 3](https://github.com/seng321-group8/SENG321-Project/milestone/2?closed=1)
+- Individual contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
+- Project board: [GitHub Project](https://github.com/orgs/seng321-group8/projects/4)
 - Issues: [GitHub Issues](https://github.com/seng321-group8/SENG321-Project/issues)
 - Pull requests: [GitHub Pull Requests](https://github.com/seng321-group8/SENG321-Project/pulls?q=is%3Apr)
 - Commits: [GitHub Commits](https://github.com/seng321-group8/SENG321-Project/commits/develop/)

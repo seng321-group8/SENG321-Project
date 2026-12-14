@@ -89,3 +89,20 @@ No face-to-face stand-up meetings were held in Sprint 2. The team coordinated in
 | November 19–20, 2026 | Faculty form | The 24 advisors were shared between the six members (four each) and the form was filled in from public faculty pages and CVs. The final interest list and the seed data were merged on November 20 (#83). |
 | November 22, 2026 | Status check | Review of the repository: OpenAPI v0.5.0 and the aligned diagrams were in review; the NFR, deployment and auth/matching sequence tasks (#60, #66, #67) had not started and were raised as the main risk. A list of remaining work was shared. |
 | November 23, 2026 | Final check | #60, #66 and #67 were completed; review comments on the advisor and admin screens, the C4 terms, D-21 and the SRS were fixed; the submission section was prepared. |
+
+---
+
+## Sprint 3 — Coordination Log (November 22 – December 14, 2026)
+The team coordinated mainly in the team WhatsApp group and through pull request reviews. The main points are recorded below; dates come from the GitHub records.
+
+| Date | Topic | Outcome |
+|---|---|---|
+| November 22, 2026 | Sprint 3 planning | The Scrum Master opened the Sprint 3 issues #84 – #100 with an owner each. The project skeleton (#109) was merged the same day. |
+| November 23, 2026 | CI pipeline | The GitHub Actions pipeline with tests, lint and the 50% coverage gate was merged (#110). |
+| November 25, 2026 | Missing work items | Issues #128 – #132 were added for the advisor API, the administrator API, appointment e-mails, the run guide and the administrator screens. |
+| December 2–3, 2026 | First backend and frontend parts | D-29 (14-day booking window) was recorded; the models (#138), authentication (#136) and the student auth/profile screens (#134) were merged. |
+| December 5–6, 2026 | MVP scope and blockers | The MVP scope (D-30) was confirmed (#141). A merge that broke the tests on `develop` was fixed (#148), and migrations were excluded from ruff (#143). A priority list of blocking pull requests was shared. |
+| December 8–9, 2026 | Merge order and conflicts | Several pull requests changed `backend/career_advising/urls.py`; the merge order was agreed so that no route was lost. The advisor API attempt #154 was based on old code and was replaced by #155. |
+| December 12, 2026 | Status check and E2E run | The administrator screens (#157), the advisor change API (#153) and the first E2E run (#158: 34 pass, 11 fail) were merged. All failures were caused by the missing appointment API (#90), which became the main risk. |
+| December 13, 2026 | Appointment API and demo | The appointment API (#160), the run and demo guide (#161) and the anonymized seed data (#162) were merged; the E2E checklist was run again. |
+| December 14, 2026 | Final check | The appointment e-mails (#163) were merged and the E2E checklist passed 45 of 45 items (#164). The submission section, `CONTRIBUTIONS.md` and the retrospective were prepared and the `sprint-3` release was published. |

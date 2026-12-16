@@ -178,7 +178,7 @@ class ConnectTests(GoogleBase):
     def test_disconnect_forgets_the_token_and_revokes_it(self):
         self.connect(refresh="refresh-9")
         self.client.force_authenticate(self.advisor_user)
-        with mock.patch(f"{CLIENT}.revoke") as revoke:
+        with mock.patch(f"{CLIENT}.revoke") as revoke, self.captureOnCommitCallbacks(execute=True):
             response = self.client.delete(BASE)
         self.assertEqual(response.status_code, 204)
         revoke.assert_called_once_with("refresh-9")
@@ -191,8 +191,10 @@ class ConnectTests(GoogleBase):
         self.client.force_authenticate(self.advisor_user)
         self.assertEqual(self.client.delete(BASE).status_code, 204)               # was never connected
         self.connect()
-        with mock.patch(f"{CLIENT}.revoke", side_effect=client.GoogleError("down")):
+        with mock.patch(f"{CLIENT}.revoke", side_effect=client.GoogleError("down")) as revoke, \
+                self.captureOnCommitCallbacks(execute=True):
             self.assertEqual(self.client.delete(BASE).status_code, 204)
+        revoke.assert_called_once()
         self.assertFalse(GoogleCalendarConnection.objects.exists())
 
     def test_each_advisor_sees_only_their_own_connection(self):

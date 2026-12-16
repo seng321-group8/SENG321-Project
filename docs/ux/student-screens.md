@@ -9,13 +9,17 @@ Each screen is designed and verified across two viewport sizes:
 | Desktop | 1440 x 1024 px |
 | Phone (iPhone 14 & 15 Pro) | 393 x 852 px |
 
-All screen states follow the student flow in [user-flows.md](user-flows.md). Each state below includes both the **Figma design** (`docs/ux/`) and the **implemented application screenshot** (`docs/ux/img/`). *(Sprint 2 baseline exports remain preserved in `docs/ux/` for historical reference.)*
+All screen states follow the student flow in [user-flows.md](user-flows.md). Each screen lists the requirements (SRS), stories (backlog) and API operations (`openapi.yaml`) it covers, as in the [advisor and administrator screens](advisor-admin-screens.md); the full matrix is in [`docs/traceability.md`](../traceability.md) Section 4.1 (revision item R-5). Each state below includes both the **Figma design** (`docs/ux/`) and the **implemented application screenshot** (`docs/ux/img/`). *(Sprint 2 baseline exports remain preserved in `docs/ux/` for historical reference.)*
 
 ---
 
 ## 1. Log in and register
 
 ### 1.1 Log in
+
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-05, FR-06 | US-03 | `login` |
 
 Students log in with their school email (`s` + 9 digits, for example `s123456789@ankarabilim.edu.tr`).
 
@@ -55,7 +59,7 @@ Students log in with their school email (`s` + 9 digits, for example `s123456789
   ![Log in error 401 implemented, desktop](img/login-error-401-desktop.png)
   ![Log in error 401 implemented, mobile](img/login-error-401-mobile.png)
 
-#### Forbidden 403 – Unverified email (`forbidden-403`)
+#### Forbidden 403 – Page of another role (`forbidden-403`)
 
 * **Figma:**
   ![Log in forbidden 403, desktop](1-login-forbidden-403-desktop.png)
@@ -65,6 +69,10 @@ Students log in with their school email (`s` + 9 digits, for example `s123456789
   ![Log in forbidden 403 implemented, mobile](img/login-forbidden-403-mobile.png)
 
 ### 1.2 Register
+
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-01 – FR-04 | US-01, US-02 | `registerStudent`, `verifyEmail`, `resendVerification` |
 
 New students switch to Register with name, school email and password (minimum 8 characters), and click the verification link sent to their inbox.
 
@@ -135,6 +143,10 @@ New students switch to Register with name, school email and password (minimum 8 
 
 ## 2. Student profile
 
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-10, FR-11, FR-36 | US-06, US-23 | `listDepartments`, `listInterests`, `getMyStudentProfile`, `saveMyStudentProfile`, `uploadMyCv` |
+
 The student enters year, department, GPA and at least one interest, and can upload a CV (PDF, max 2 MB, optional). The profile is used for the weekly advisor matching.
 
 #### Empty state (`empty`)
@@ -154,6 +166,24 @@ The student enters year, department, GPA and at least one interest, and can uplo
 * **Implemented:**
   ![Profile validation empty implemented, desktop](img/profile-validation-empty-desktop.png)
   ![Profile validation empty implemented, mobile](img/profile-validation-empty-mobile.png)
+
+#### Validation – GPA out of range (`validation-gpa`)
+
+* **Figma:**
+  ![Profile validation GPA, desktop](2-profile-validation-gpa-desktop.png)
+  ![Profile validation GPA, mobile](2-profile-validation-gpa-mobile.png)
+* **Implemented:**
+  ![Profile validation GPA implemented, desktop](img/profile-validation-gpa-desktop.png)
+  ![Profile validation GPA implemented, mobile](img/profile-validation-gpa-mobile.png)
+
+#### Validation – No interest selected (`validation-interests`)
+
+* **Figma:**
+  ![Profile validation interests, desktop](2-profile-validation-interests-desktop.png)
+  ![Profile validation interests, mobile](2-profile-validation-interests-mobile.png)
+* **Implemented:**
+  ![Profile validation interests implemented, desktop](img/profile-validation-interests-desktop.png)
+  ![Profile validation interests implemented, mobile](img/profile-validation-interests-mobile.png)
 
 #### Filled (`filled`)
 
@@ -186,6 +216,10 @@ The student enters year, department, GPA and at least one interest, and can uplo
 
 ## 3. My advisor
 
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-19, FR-21 | US-10, US-12 | `getMyAdvisor` (200 with match reasons; 404 while waiting) |
+
 The student sees the assigned advisor, the reason for the match and the weekly assignment time (Sunday 22:00). From this screen the student can request an appointment or an advisor change. Before the first matching run, the student sees a waiting message with the time of the next run.
 
 #### Assigned (`assigned`)
@@ -210,6 +244,10 @@ The student sees the assigned advisor, the reason for the match and the weekly a
 
 ## 4. Appointments
 
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-24 – FR-26, FR-28, FR-29, FR-31, FR-33 | US-15, US-17, US-18, US-20 | `listAvailableSlots`, `requestAppointment`, `listAppointments`, `cancelAppointment`, `downloadAppointmentCalendar` |
+
 The student requests an appointment from the advisor's office hours and chooses online or in-person. Only one active appointment is allowed at a time (FR-26), so the request form is disabled while an active appointment exists. The list shows the active appointment alongside past appointments (`COMPLETED`, `CANCELLED`, `REJECTED`). Confirmed appointments include a calendar file (`.ics`), and cancellation is locked 30 minutes before the meeting.
 
 #### Empty – Before advisor match (`empty`)
@@ -228,7 +266,7 @@ The student requests an appointment from the advisor's office hours and chooses 
   ![Appointments validation, mobile](4-appointments-validation-mobile.png)
 * **Implemented:**
   ![Appointments validation implemented, desktop](img/appointments-validation-desktop.png)
-  ![Appointments validation implemented, mobile](img/appointments-validation-mobile.jpeg)
+  ![Appointments validation implemented, mobile](img/appointments-validation-mobile.png)
 
 #### Filled (`filled`)
 
@@ -257,6 +295,15 @@ The student requests an appointment from the advisor's office hours and chooses 
   ![Appointments submitted implemented, desktop](img/appointments-submitted-desktop.png)
   ![Appointments submitted implemented, mobile](img/appointments-submitted-mobile.png)
 
+#### Conflict 409 – Slot already booked (`conflict-409`)
+
+* **Figma:**
+  ![Appointments conflict 409, desktop](4-appointments-conflict-409-desktop.png)
+  ![Appointments conflict 409, mobile](4-appointments-conflict-409-mobile.png)
+* **Implemented:**
+  ![Appointments conflict 409 implemented, desktop](img/appointments-conflict-409-desktop.png)
+  ![Appointments conflict 409 implemented, mobile](img/appointments-conflict-409-mobile.png)
+
 #### Booked – Active appointment (`booked`)
 
 * **Figma:**
@@ -278,6 +325,10 @@ The student requests an appointment from the advisor's office hours and chooses 
 ---
 
 ## 5. Advisor change request
+
+| Requirements | Stories | API operations |
+|---|---|---|
+| FR-37 – FR-39 | US-25, US-26 | `createAdvisorChangeRequest`, `listAdvisorChangeRequests` |
 
 The student selects a reason (`Time conflict`, `Field mismatch`, `Communication issue`, `Year change` or `Other`), writes an explanation of at least 20 characters and sends the request to the administrator. Only one pending request is allowed at a time. If the request is approved, the student is matched again and the previous advisor is excluded.
 

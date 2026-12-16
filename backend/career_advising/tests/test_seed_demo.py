@@ -1,6 +1,7 @@
 """Seed data loader (#97, D-28): 24 advisors, 44 interests, one administrator, demo students; safe to run twice."""
 import json
 import unittest
+from datetime import timedelta
 from io import StringIO
 from pathlib import Path
 
@@ -15,9 +16,10 @@ from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
+from django.utils import timezone
 
 from career_advising.management.commands.seed_demo import ADMIN_EMAIL, DEMO_STUDENTS, advisor_email
-from career_advising.models import AdvisorProfile, Department, Interest, OfficeHour, StudentProfile
+from career_advising.models import AdvisorProfile, Appointment, Department, Interest, OfficeHour, StudentProfile
 
 SEED = json.loads((Path(settings.BASE_DIR).parent / "docs" / "data" / "advisor-seed.json").read_text(encoding="utf-8"))
 User = get_user_model()
@@ -83,6 +85,18 @@ class SeedDemoTests(TestCase):
         self.assertEqual(AdvisorProfile.objects.count(), 24)
         self.assertEqual(Interest.objects.count(), 44)
         self.assertEqual(User.objects.count(), 24 + 1 + len(DEMO_STUDENTS))
+        self.assertEqual(OfficeHour.objects.count(), sum(len(a["office_hours"]) for a in SEED["advisors"]))
+
+    def test_running_again_keeps_office_hours_that_have_appointments(self):
+        seed()
+        student = StudentProfile.objects.first()
+        advisor = AdvisorProfile.objects.get(user__email=advisor_email("ADV-01"))
+        hour = advisor.office_hours.first()
+        start = timezone.now() + timedelta(days=1)
+        Appointment.objects.create(student=student, advisor=advisor, office_hour=hour, start_at=start,
+                                   end_at=start + timedelta(minutes=30), meeting_type="in_person", status="REQUESTED")
+        seed()  # used to fail with ProtectedError because all office hours were deleted and recreated
+        self.assertTrue(OfficeHour.objects.filter(pk=hour.pk).exists())
         self.assertEqual(OfficeHour.objects.count(), sum(len(a["office_hours"]) for a in SEED["advisors"]))
 
     def test_no_students_option(self):

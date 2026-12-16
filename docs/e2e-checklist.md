@@ -2,7 +2,7 @@
 
 Issue: #99 · Scope: Sprint 3 MVP stories US-01 – US-20, US-25, US-26 (D-30) · Test IDs: [`test-scenario-matrix.md`](test-scenario-matrix.md)
 
-The checklist is run by hand on the running system before the `sprint-3` release. Every item gets a result (**Pass** or **Fail**) and the date it was run. Every failed item gets an issue, linked in the last column.
+The checklist is run by hand on the running system before each release. The main journeys are also automated with Playwright: see the [automated E2E test report](testing/e2e-report.md) for the tests and the checklist items they cover. Every item gets a result (**Pass** or **Fail**) and the date it was run. Every failed item gets an issue, linked in the last column.
 
 ## Setup
 

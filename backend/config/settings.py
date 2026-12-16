@@ -112,6 +112,14 @@ RESEND_VERIFICATION_WINDOW_SECONDS = int(os.getenv("RESEND_VERIFICATION_WINDOW_S
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173")
 MAX_PROFILE_INTERESTS = int(os.getenv("MAX_PROFILE_INTERESTS", "5"))
 
+# Google Calendar / Meet (#170). Values come from the environment, never from source code.
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID", "")
+GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET", "")
+GOOGLE_REDIRECT_URI = os.getenv("GOOGLE_REDIRECT_URI", "http://localhost:5173/google-calendar/callback")
+GOOGLE_TOKEN_ENCRYPTION_KEY = os.getenv("GOOGLE_TOKEN_ENCRYPTION_KEY", "")    # empty -> derived from SECRET_KEY
+MEET_LINK_PROVIDER = "career_advising.google_calendar.services.create_meet_link"
+CALENDAR_EVENT_DELETER = "career_advising.google_calendar.services.delete_calendar_event"
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": ["career_advising.accounts.authentication.JWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],

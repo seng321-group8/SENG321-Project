@@ -112,6 +112,16 @@ class AdvisorProfile(models.Model):
         return self.user.get_full_name() or self.user.email
 
 
+class GoogleCalendarConnection(models.Model):
+    """An advisor's Google authorization (FR-34, #170). The refresh token is stored encrypted
+    (google_calendar/crypto.py); the row is deleted when the advisor disconnects."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    advisor = models.OneToOneField(AdvisorProfile, on_delete=models.CASCADE, related_name="google_connection")
+    google_email = models.EmailField(blank=True)
+    refresh_token = models.TextField()
+    connected_at = models.DateTimeField(default=timezone.now)
+
+
 class OfficeHour(models.Model):
     """A weekly recurring rule (Europe/Istanbul time). Free 30-minute slots are computed from it and are not stored."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

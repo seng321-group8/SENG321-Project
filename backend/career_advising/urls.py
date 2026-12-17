@@ -13,4 +13,5 @@ urlpatterns = [
     path("", include("career_advising.advisor_api.urls")),
     path("", include("career_advising.appointment_api.urls")),
     path("", include("career_advising.change_requests.urls")),
+    path("", include("career_advising.google_calendar.urls")),
 ]

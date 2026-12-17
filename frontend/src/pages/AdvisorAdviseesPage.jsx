@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 
-import { listMyStudents } from "../api/endpoints.js";
-import { errorMessage } from "../utils/appointments.js";
+import { downloadStudentCv, listMyStudents } from "../api/endpoints.js";
+import { downloadBlob, errorMessage } from "../utils/appointments.js";
 
 const YEAR_LABEL = { 1: "1st Year", 2: "2nd Year", 3: "3rd Year", 4: "4th Year" };
 
 // Screen A3 in docs/ux/advisor-admin-screens.md (FR-31, FR-40, US-18).
-// Year and GPA are visible only to the assigned advisor. CV preview and download (US-24) are outside the
-// Sprint 3 MVP (D-30).
+// Year and GPA are visible only to the assigned advisor. The CV can be downloaded (US-24, #168); an in-page
+// preview is outside the Sprint 3 MVP (D-30).
 export default function AdvisorAdviseesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [students, setStudents] = useState([]);
+  const [cvBusyId, setCvBusyId] = useState(null);
+  const [cvError, setCvError] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -35,6 +37,23 @@ export default function AdvisorAdviseesPage() {
     return () => controller.abort();
   }, []);
 
+  async function handleCvDownload(student) {
+    setCvError("");
+    setCvBusyId(student.studentId);
+    try {
+      const blob = await downloadStudentCv(student.studentId);
+      if (!blob) {
+        setCvError(`${student.fullName}'s CV could not be downloaded.`);
+        return;
+      }
+      downloadBlob(blob, `cv-${student.studentNo}.pdf`);
+    } catch (err) {
+      setCvError(errorMessage(err, "The CV could not be downloaded."));
+    } finally {
+      setCvBusyId(null);
+    }
+  }
+
   return (
     <section className="card card--wide">
       <h1 className="profile-card__title">Assigned Advisees</h1>
@@ -43,6 +62,11 @@ export default function AdvisorAdviseesPage() {
       {error && (
         <div className="alert alert--error" role="alert">
           <p>{error}</p>
+        </div>
+      )}
+      {cvError && (
+        <div className="alert alert--error" role="alert">
+          <p>{cvError}</p>
         </div>
       )}
       {!loading && !error && students.length === 0 && (
@@ -65,6 +89,20 @@ export default function AdvisorAdviseesPage() {
                   {student.department?.name || "-"} • {YEAR_LABEL[student.year] || `Year ${student.year}`}
                   {typeof student.gpa === "number" ? ` • GPA: ${student.gpa.toFixed(2)}` : ""}
                 </p>
+                <div className="row-card__actions">
+                  {student.hasCv ? (
+                    <button
+                      type="button"
+                      className="button button--small"
+                      disabled={cvBusyId === student.studentId}
+                      onClick={() => handleCvDownload(student)}
+                    >
+                      {cvBusyId === student.studentId ? "Downloading..." : "Download CV"}
+                    </button>
+                  ) : (
+                    <span className="muted">No CV uploaded</span>
+                  )}
+                </div>
                 {student.interests?.length > 0 && (
                   <div className="interest-row">
                     {student.interests.map((interest) => (

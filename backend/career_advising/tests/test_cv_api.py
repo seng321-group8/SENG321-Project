@@ -191,8 +191,7 @@ class AdvisorDownloadTests(CvBase):
 
     def test_access_follows_the_current_advisor(self):
         self.upload()
-        self.student.advisor = self.other_advisor
-        self.student.save()
+        StudentProfile.objects.filter(pk=self.student.pk).update(advisor=self.other_advisor)
         self.client.force_authenticate(self.advisor_user)                 # the old advisor
         self.assertEqual(self.client.get(self.url()).status_code, 403)
         self.client.force_authenticate(self.other_advisor_user)           # the new advisor
@@ -200,8 +199,7 @@ class AdvisorDownloadTests(CvBase):
 
     def test_unmatched_student_is_forbidden_for_every_advisor(self):
         self.upload()
-        self.student.advisor = None
-        self.student.save()
+        StudentProfile.objects.filter(pk=self.student.pk).update(advisor=None)
         for user in (self.advisor_user, self.other_advisor_user):
             self.client.force_authenticate(user)
             self.assertEqual(self.client.get(self.url()).status_code, 403)

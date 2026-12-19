@@ -22,6 +22,11 @@ import {
 } from "../utils/appointments.js";
 
 // Screen A2 in docs/ux/advisor-admin-screens.md (FR-27 .. FR-30, US-16, US-17, US-18).
+// The API explains a rejected field in details[0].message (for example the https-only rule of the meeting link).
+function fieldProblem(err) {
+  return Array.isArray(err?.details) && err.details.length > 0 ? err.details[0].message || "" : "";
+}
+
 export default function AdvisorRequestsPage() {
   const [reloadKey, setReloadKey] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -84,7 +89,7 @@ export default function AdvisorRequestsPage() {
       setMessage({ type: "success", text: successText });
       setReloadKey((key) => key + 1);
     } catch (err) {
-      const text = errorMessage(err, "The action could not be completed.");
+      const text = fieldProblem(err) || errorMessage(err, "The action could not be completed.");
       if (openForm?.id === appointment.id) setFormError(text);
       else setMessage({ type: "error", text });
     } finally {
@@ -114,7 +119,7 @@ export default function AdvisorRequestsPage() {
   function submitLink(event, appointment) {
     event.preventDefault();
     const link = formText.trim();
-    if (link && !/^https?:\/\/\S+$/.test(link)) {
+    if (link && !/^https:\/\/\S+$/i.test(link)) {
       setFormError("Enter a full link that starts with https://");
       return;
     }
@@ -136,7 +141,7 @@ export default function AdvisorRequestsPage() {
     if (openForm?.id !== appointment.id) return null;
     const isLink = openForm.kind === "approve";
     const label = isLink
-      ? "Meeting link (optional for online meetings)"
+      ? "Meeting link (https://, leave empty only if Google Calendar is connected)"
       : openForm.kind === "reject"
         ? "Reason for rejection (required)"
         : "Reason for cancellation (required)";

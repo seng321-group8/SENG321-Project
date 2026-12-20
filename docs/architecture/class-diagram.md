@@ -1,7 +1,8 @@
 # Class Diagram and Database (ER)
 
-> Issue #69 · Reviewers: Ebrar, Fatima
-> Names follow `openapi.yaml` v0.5.0 (#70). API fields are camelCase; database columns are the same names in snake_case.
+> Issues #69 and #171 · Reviewers: Ebrar, Fatima, Aybüke
+> Names follow `openapi.yaml` (#70). API fields are camelCase; database columns are the same names in snake_case.
+> Updated in #171 to match `backend/career_advising/models.py` and `accounts/models.py`. In the code, `Student` is `StudentProfile` and `Advisor` is `AdvisorProfile`; both belong to one `User`. Table names in the ER diagram are logical names; Django creates them as `career_advising_<model>`.
 
 ## 1. Class diagram
 
@@ -11,24 +12,34 @@ classDiagram
         <<abstract>>
         +UUID id
         +String email
-        +String passwordHash
+        +String password
         +String fullName
         +Role role
         +boolean emailVerified
         +DateTime createdAt
     }
     class Student {
+        +UUID id
         +String studentNo
         +int year
         +double gpa
         +MatchStatus matchStatus
         +UUID advisorId
+        +DateTime createdAt
     }
     class Advisor {
+        +UUID id
         +int[] servedYears
         +String bio
         +boolean offersOnline
         +int quota
+        +boolean googleCalendarConnected
+    }
+    class GoogleCalendarConnection {
+        +UUID id
+        +String googleEmail
+        +String refreshToken
+        +DateTime connectedAt
     }
     class Admin
     class Department {
@@ -41,6 +52,7 @@ classDiagram
         +boolean active
     }
     class Cv {
+        +String file
         +String fileName
         +int sizeBytes
         +DateTime uploadedAt
@@ -61,6 +73,7 @@ classDiagram
         +String location
         +String meetingLink
         +String meetingLinkSource
+        +String calendarEventId
         +String note
         +String cancelledBy
         +String cancellationReason
@@ -82,6 +95,7 @@ classDiagram
         +UUID id
         +Trigger trigger
         +RunStatus status
+        +int seed
         +DateTime startedAt
         +DateTime finishedAt
         +int processedCount
@@ -105,6 +119,7 @@ classDiagram
     Advisor "*" -- "*" Interest : interests
     Student "1" --> "0..1" Cv : has
     Student "*" --> "0..1" Advisor : assigned advisor
+    Advisor "1" --> "0..1" GoogleCalendarConnection : connects
     Advisor "1" --> "*" OfficeHour : defines
     Student "1" --> "*" Appointment : requests
     Advisor "1" --> "*" Appointment : receives
@@ -118,10 +133,16 @@ classDiagram
     MatchingRun "1" --> "*" MatchingResult : produces
     MatchingResult "*" --> "1" Student
     MatchingResult "*" --> "1" Advisor
+    MatchingResult "*" -- "*" Interest : shared interests
 ```
 
 Notes
-- `studentNo` is derived from the e-mail address (`s` + 9 digits). It is read-only and unique.
+- `studentNo` is derived from the e-mail address (`s` + 9 digits); it is not a stored column. `matchStatus` is `matched` when `advisorId` is set, otherwise `waiting`.
+- `User.password` holds the hash made by Django, never the password. `Cv.file` is a PDF in the `cv_data` volume.
+- `Cv` is not its own table: the file name, size and upload time are columns of the student profile, and the PDF lives in the `cv_data` volume.
+- `Admin` has no table of its own: an administrator is a `User` with role `ADMIN`.
+- The refresh token of `GoogleCalendarConnection` is encrypted (Fernet). The row is deleted when the advisor disconnects.
+- `Appointment.calendarEventId` is the Google event, kept so the event can be deleted on cancellation.
 - Office hours are weekly rules. Free 30-minute slots are computed from them and are not stored.
 - `Advisor.quota` replaces `maxStudents` (D-17).
 - `ChangeRequest.newAdvisorId` is set only when an approved request is re-matched.
@@ -133,7 +154,7 @@ erDiagram
     USERS {
         uuid id PK
         varchar email UK
-        varchar password_hash
+        varchar password "hash made by Django"
         varchar full_name
         varchar role "STUDENT | ADVISOR | ADMIN"
         boolean email_verified
@@ -144,32 +165,38 @@ erDiagram
         varchar name UK
     }
     STUDENTS {
-        uuid user_id PK, FK
-        varchar student_no UK
+        uuid id PK
+        uuid user_id UK, FK
         uuid department_id FK
         smallint year
         numeric gpa
-        varchar match_status "matched | waiting"
         uuid advisor_id FK "nullable"
+        varchar cv_file "nullable, path in cv_data"
         varchar cv_file_name "nullable"
         int cv_size_bytes "nullable"
         timestamp cv_uploaded_at "nullable"
+        timestamp created_at
     }
     ADVISORS {
-        uuid user_id PK, FK
+        uuid id PK
+        uuid user_id UK, FK
         uuid department_id FK
-        smallint_array served_years
+        json served_years
         text bio
         boolean offers_online
         int quota
         boolean google_calendar_connected
     }
-    ADMINS {
-        uuid user_id PK, FK
+    GOOGLE_CALENDAR_CONNECTIONS {
+        uuid id PK
+        uuid advisor_id UK, FK
+        varchar google_email
+        text refresh_token "encrypted"
+        timestamp connected_at
     }
     INTERESTS {
         uuid id PK
-        varchar name UK
+        varchar name UK "unique ignoring case"
         boolean active
     }
     STUDENT_INTERESTS {
@@ -200,6 +227,7 @@ erDiagram
         varchar location "nullable"
         varchar meeting_link "nullable"
         varchar meeting_link_source "google_meet | manual, nullable"
+        varchar calendar_event_id "nullable"
         varchar note "nullable"
         varchar cancelled_by "student | advisor, nullable"
         varchar cancellation_reason "nullable"
@@ -217,16 +245,17 @@ erDiagram
         varchar status "PENDING | APPROVED | REJECTED"
         varchar outcome "reassigned | kept_current_advisor, nullable"
         varchar decision_note "nullable"
-        uuid decided_by FK "nullable, admin"
+        uuid decided_by FK "nullable, user with role ADMIN"
         timestamp created_at
         timestamp decided_at "nullable"
     }
     MATCHING_RUNS {
         uuid id PK
-        uuid triggered_by FK "nullable, admin"
+        uuid triggered_by FK "nullable, user with role ADMIN"
         uuid change_request_id FK "nullable"
         varchar trigger "scheduled | manual | change_request"
         varchar status "RUNNING | COMPLETED | FAILED"
+        int seed "nullable, random seed of round 3"
         timestamp started_at
         timestamp finished_at "nullable"
         int processed_count
@@ -243,10 +272,14 @@ erDiagram
         boolean same_department
         boolean serves_student_year
     }
+    MATCHING_RESULT_INTERESTS {
+        uuid matching_result_id PK, FK
+        uuid interest_id PK, FK
+    }
 
     USERS ||--o| STUDENTS : "is a"
     USERS ||--o| ADVISORS : "is a"
-    USERS ||--o| ADMINS : "is a"
+    ADVISORS ||--o| GOOGLE_CALENDAR_CONNECTIONS : connects
     DEPARTMENTS ||--o{ STUDENTS : has
     DEPARTMENTS ||--o{ ADVISORS : has
     ADVISORS ||--o{ STUDENTS : "assigned advisor"
@@ -260,23 +293,27 @@ erDiagram
     ADVISORS ||--o{ APPOINTMENTS : receives
     STUDENTS ||--o{ CHANGE_REQUESTS : opens
     ADVISORS ||--o{ CHANGE_REQUESTS : "current advisor"
-    ADMINS ||--o{ CHANGE_REQUESTS : decides
-    ADMINS ||--o{ MATCHING_RUNS : starts
+    USERS ||--o{ CHANGE_REQUESTS : "decides (admin)"
+    USERS ||--o{ MATCHING_RUNS : "starts (admin)"
     CHANGE_REQUESTS ||--o{ MATCHING_RUNS : triggers
     MATCHING_RUNS ||--o{ MATCHING_RESULTS : produces
     STUDENTS ||--o{ MATCHING_RESULTS : for
     ADVISORS ||--o{ MATCHING_RESULTS : suggested
+    MATCHING_RESULTS ||--o{ MATCHING_RESULT_INTERESTS : "shared interests"
+    INTERESTS ||--o{ MATCHING_RESULT_INTERESTS : in
 ```
 
 ## 3. Constraints and notes
 
 - `appointments`: for the same `advisor_id` and `start_at`, at most one `REQUESTED` or `CONFIRMED` row (unique partial index). This gives exactly one winner when two students request the same slot (FR-26).
 - `appointments`: `start_at` must be on a 30-minute boundary inside an office-hour rule of that advisor; `end_at = start_at + 30 minutes`.
-- A student has at most one active (`REQUESTED` or `CONFIRMED`) appointment.
+- A student has at most one active (`REQUESTED` or `CONFIRMED`) appointment (unique partial index on `student_id`).
 - Cancellation is not allowed within 30 minutes of `start_at` (409 `CANCELLATION_WINDOW_CLOSED`).
 - The number of students with the same `advisor_id` cannot exceed `advisors.quota`; the quota cannot be set below that number.
 - `change_requests`: a student has at most one `PENDING` request.
+- `matching_runs`: at most one row with status `RUNNING` (unique partial index), so two runs can never overlap. A run still `RUNNING` after 30 minutes is marked `FAILED`.
 - `matching_results`: `(run_id, student_id)` is unique.
 - `office_hours`: rules of the same advisor on the same day cannot overlap; the duration is a multiple of 30 minutes.
-- Role is stored in `users.role`; `students`, `advisors` and `admins` share the primary key with `users.id`.
+- Role is stored in `users.role`. `students` and `advisors` have their own `id` and a one-to-one link to `users`; administrators have no profile table.
+- `students.year` is 1 to 4, `students.gpa` is 0 to 4, `advisors.quota` is at least 1 (check constraints).
 - Privacy: `students.gpa`, the CV and `change_requests.explanation` follow the visibility rules of FR-40.

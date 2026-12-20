@@ -37,7 +37,7 @@ Screen names are the Figma frames exported to `docs/ux` (student screens S1–S5
 | SC-7 Data protection | FR-06 | all | every protected operation (401, 403) | all screens (role-based navigation) | Access Control | `sequence-auth-matching.md` §2 | T-AA-06, T-PR-04 | QM-06 (SEC-03, SEC-04) |
 | Administration ready | FR-07 – FR-10 | US-04, US-05 | `createAdvisorAccount`, `updateAdvisorQuota` (409 below current count), `createInterest` (409 duplicate), `updateInterest` | B1 Quotas and matching, B3 Interest list, B4 Advisor accounts | Administration | `class-diagram.md` §3 (quota constraint) | T-AA-01 … T-AA-05 | — |
 | Matching input | FR-11 – FR-13 | US-06, US-07 | `saveMyStudentProfile` (400), `saveMyAdvisorProfile` | S2 Profile, A1 Advisor profile and office hours | Profiles | `sequence-auth-matching.md` §3 | T-SP-01 … T-SP-06, T-AV-01 … T-AV-03 | QM-04 |
-| SC-2, SC-3 Correct matching for everyone | FR-14 – FR-20 | US-08 – US-11 | `runMatchingNow` (202, 409 run in progress), `listMatchingRuns`; internal matching engine | B1 Quotas and matching | Matching (+ scheduler container) | `sequence-auth-matching.md` §4; `deployment.md` (scheduler) | T-AM-01 … T-AM-11 | QM-02 (NFR-02) |
+| SC-2, SC-3 Correct matching for everyone | FR-14 – FR-20 | US-08 – US-11 | `runMatchingNow` (202, 409 run in progress), `listMatchingRuns`; internal matching engine | B1 Quotas and matching | Matching (weekly run: cron + run_weekly_matching) | `sequence-auth-matching.md` §4; `deployment.md` (weekly run) | T-AM-01 … T-AM-11 | QM-02 (NFR-02) |
 | Student sees the result | FR-21, FR-22 | US-12, US-13 | `getMyAdvisor` (404 while waiting), `listWaitingStudents` | S3 My advisor, S3b Waiting for a match, B1 | Profiles, Matching | `sequence-auth-matching.md` §4 | T-AM-12, T-AM-13 | — |
 | Bookable time | FR-23 | US-14 | `createOfficeHour` (400 grid, 409 overlap), `deleteOfficeHour` (409 booked slot) | A1 | Office Hours | `class-diagram.md` §3 (office-hour rules) | T-AP-01 | — |
 | SC-4 Fast request | FR-24, FR-25 | US-15 | `listAvailableSlots`, `requestAppointment` (201, 400 `INVALID_START_TIME` / `ONLINE_NOT_OFFERED`, 403) | S4 Appointments | Office Hours, Appointments | `appointment-change.md` §1 | T-AP-02, T-AP-03, T-AP-06, T-AP-07 | QM-08 (NFR-05) |
@@ -70,7 +70,7 @@ Method = test level from `docs/test-scenario-matrix.md`. All tests are planned f
 | FR-11 | Must | US-06 | Integration + Unit | T-SP-01, T-SP-02, T-SP-03, T-SP-04, T-SP-05, T-SP-06 |  |
 | FR-12 | Must | US-07 | Integration + Unit | T-AV-01, T-AV-02 |  |
 | FR-13 | Must | US-07 | Integration | T-AV-03 |  |
-| FR-14 | Must | US-11 | Integration | T-AM-10, T-AM-11 | Scheduler test with a frozen clock (QM-02, NFR-02) |
+| FR-14 | Must | US-11 | Integration | T-AM-10, T-AM-11 | Weekly run test (run_weekly_matching in test_admin_api) (QM-02, NFR-02) |
 | FR-15 | Must | US-08 | Unit | T-AM-01, T-AM-05 |  |
 | FR-16 | Must | US-08, US-09, US-10 | Unit | T-AM-02, T-AM-03, T-AM-06, T-AM-07 |  |
 | FR-17 | Must | US-08, US-10 | Unit | T-AM-04, T-AM-08 |  |

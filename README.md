@@ -52,19 +52,31 @@ Docker Desktop (or a running Docker Engine with Compose) is required. From a cle
 docker compose up --build
 ```
 
-The first run builds the API and web images, starts PostgreSQL, applies Django migrations, and starts the API and web app. No `.env` file is required for the local defaults. If your Docker installation uses the standalone Compose command, use `docker-compose up --build` instead. Wait until all three services are healthy, then open the web app at <http://localhost:5173/login>. The API health check is <http://localhost:8000/api/health/>; API routes start at `/api/v1/`.
+The first run builds the API and web images, starts PostgreSQL, applies Django migrations, and starts the API and web app. No `.env` file is required for the local defaults. If your Docker installation uses the standalone Compose command, use `docker-compose up --build` instead. Wait until all three services are healthy, then open the web app at <http://localhost:5173/login>. The API health check is <http://localhost:8000/api/health/>; API routes start at `/api/v1/`. All three services have health checks and restart automatically after an unexpected stop.
 
-For custom local settings, copy `.env.example` to `.env` before starting the stack and replace its development secret and passwords. Do not use the default secrets or demo credentials in a deployed environment.
+For custom local settings, copy `.env.example` to `.env` before starting the stack and replace its development secret and passwords. Do not use the default secrets or demo credentials in a deployed environment. `.env` is ignored by Git.
 
 ### Load the demo data
 
-In a second terminal, from the repository root, run:
+Set `SEED_DEMO=true` before starting Compose to load the demo data during startup. From a clean clone, use one of these commands:
+
+```powershell
+# Windows PowerShell
+$env:SEED_DEMO='true'; docker compose up --build
+```
+
+```bash
+# macOS or Linux shell
+SEED_DEMO=true docker compose up --build
+```
+
+The API waits for migrations and seeding to finish before it becomes healthy; the web app starts after that. For an already running stack, load the data manually from the repository root:
 
 ```bash
 docker compose exec api python manage.py seed_demo
 ```
 
-This loads 5 departments, 44 interests, 24 placeholder advisors, one administrator and six students waiting for matching. It is safe to run again. Use `docker-compose exec api python manage.py seed_demo` if your installation uses standalone Compose. All demo accounts have the password `DemoPass123` by default:
+This loads 5 departments, 44 interests, 24 placeholder advisors, one administrator and six students waiting for matching. Automatic seeding runs only when the demo administrator is absent, so restarting the stack does not overwrite existing demo data. The manual command is safe to run again but resets seed account passwords and advisor details. Use `docker-compose exec api python manage.py seed_demo` if your installation uses standalone Compose. All demo accounts have the password `DemoPass123` by default:
 
 | Role | Demo login |
 |---|---|
@@ -80,7 +92,25 @@ This loads 5 departments, 44 interests, 24 placeholder advisors, one administrat
 
 The seed students start unmatched, so the administrator must run matching before **My Advisor** shows an assignment. Matching may select an advisor other than ADV-01 for the example student; the advisor login above is for showing a seeded advisor profile.
 
-PostgreSQL and uploaded CV files use named volumes. Stop the stack with `docker compose down` (or `docker-compose down`). Add `-v` only when intentionally deleting local database and CV data.
+### Back up and restore the database
+
+PostgreSQL and uploaded CV files use named volumes. The `backups/` folder is mounted into the database container and ignored by Git. With the default database name and user, create a PostgreSQL custom-format backup:
+
+```bash
+docker compose exec -T db pg_dump -U career_advising -d career_advising -Fc -f /backups/career_advising.dump
+```
+
+The file appears at `backups/career_advising.dump` on the host. With custom `POSTGRES_USER` or `POSTGRES_DB`, substitute those values in both commands. To restore, stop the app connections first:
+
+```bash
+docker compose stop api web
+docker compose exec -T db pg_restore -U career_advising -d career_advising --clean --if-exists --no-owner --single-transaction --exit-on-error /backups/career_advising.dump
+docker compose start api web
+```
+
+This replaces the database contents with the backup; the CV volume is separate and is not included. Keep a separate copy of `backups/` outside the project before deleting the project directory. Stop the stack with `docker compose down` (or `docker-compose down`). Add `-v` only when intentionally deleting local database and CV data.
+
+The clean-clone startup, automatic demo seed, health endpoints, and backup/restore were tested on Windows with Docker Desktop. On macOS, repeat the demo start command, confirm all three services are healthy with `docker compose ps`, open the web and API health URLs, then run the backup and restore commands above. Record the outcome before the final submission.
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.
 

@@ -87,6 +87,15 @@ class SeedDemoTests(TestCase):
         self.assertEqual(User.objects.count(), 24 + 1 + len(DEMO_STUDENTS))
         self.assertEqual(OfficeHour.objects.count(), sum(len(a["office_hours"]) for a in SEED["advisors"]))
 
+    def test_docker_startup_seeds_only_an_empty_database(self):
+        self.assertIn("Seed loaded", seed("--if-empty"))
+        admin = User.objects.get(email=ADMIN_EMAIL)
+        admin.full_name = "Restored Administrator"
+        admin.save(update_fields=["full_name"])
+        self.assertIn("already present", seed("--if-empty"))
+        admin.refresh_from_db()
+        self.assertEqual(admin.full_name, "Restored Administrator")
+
     def test_running_again_keeps_office_hours_that_have_appointments(self):
         seed()
         student = StudentProfile.objects.first()

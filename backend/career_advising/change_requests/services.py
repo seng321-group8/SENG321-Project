@@ -56,6 +56,7 @@ def request_data(change):
     return {
         "id": str(change.id),
         "studentId": str(change.student_id),
+        "studentName": change.student.user.get_full_name() or change.student.user.email,
         "currentAdvisorId": str(change.current_advisor_id),
         "newAdvisorId": str(change.new_advisor_id) if change.new_advisor_id else None,
         "reason": change.reason,
@@ -69,7 +70,7 @@ def request_data(change):
 
 
 def list_requests(user, status=None):
-    requests = AdvisorChangeRequest.objects.all()
+    requests = AdvisorChangeRequest.objects.select_related("student__user")
     if user.role == "STUDENT":
         requests = requests.filter(student__user=user)
     if status:

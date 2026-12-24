@@ -239,6 +239,10 @@ export default function AdminAccountsPage() {
                       <span className="muted">({advisor.email})</span>
                     </>
                   )}
+                  <br />
+                  <span className={`badge ${advisor.status === "ACTIVE" ? "badge--success" : "badge--warning"}`}>
+                    {advisor.status === "ACTIVE" ? "Active" : "Pending verification"}
+                  </span>
                 </span>
                 <span>{advisor.department?.name || "-"}</span>
                 <span>

@@ -1,5 +1,7 @@
 # Career Advisor Matching and Appointment System
 
+[![SonarCloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=seng321-group8_SENG321-Project&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=seng321-group8_SENG321-Project)
+
 SENG 321 Software Engineering Project, Group 8.
 
 A web system that matches students with suitable career advisors and lets them book appointments in one place.
@@ -121,6 +123,7 @@ Backend unit tests live in `backend/career_advising/tests/` and run on every pus
 - Run locally from `backend/`: `pytest -q --cov=career_advising --cov-report=term-missing`
 - Coverage report: open the latest [CI run on `develop`](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml?query=branch%3Adevelop) and download the `backend-coverage` artifact (`coverage.xml`). The coverage percentage is also printed in the "Run tests with coverage gate" step.
 - Test plan and scenario IDs: [`docs/test-scenario-matrix.md`](docs/test-scenario-matrix.md)
+- SonarCloud analysis: [workflow](.github/workflows/sonar.yml), [scanner settings](sonar-project.properties), [project dashboard](https://sonarcloud.io/project/overview?id=seng321-group8_SENG321-Project), and [quality report](docs/quality/sonarqube-report.md). The project is imported on the Free plan and `SONAR_TOKEN` is configured as a GitHub Actions repository secret. The CI scanner waits for the quality gate result.
 
 ## License
 

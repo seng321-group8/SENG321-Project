@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Project | Career Advisor Matching and Appointment System (SENG 321, Team 8) |
-| Sprint | Sprint 2 |
-| Related issue | #57 |
+| Sprint | Sprint 2 (baseline); Section 8 updated for the final submission |
+| Related issues | #57, #178 |
 | Owner | Aybüke BALÇIK — Product Owner and Requirements Engineer |
 | Reviewer | Fatima Zehra ÖKTEM — Lead Software Architect |
 | Baseline | SRS 1.1, `openapi.yaml` 0.5.0, release `sprint-2` |
@@ -37,7 +37,7 @@ Screen names are the Figma frames exported to `docs/ux` (student screens S1–S5
 | SC-7 Data protection | FR-06 | all | every protected operation (401, 403) | all screens (role-based navigation) | Access Control | `sequence-auth-matching.md` §2 | T-AA-06, T-PR-04 | QM-06 (SEC-03, SEC-04) |
 | Administration ready | FR-07 – FR-10 | US-04, US-05 | `createAdvisorAccount`, `updateAdvisorQuota` (409 below current count), `createInterest` (409 duplicate), `updateInterest` | B1 Quotas and matching, B3 Interest list, B4 Advisor accounts | Administration | `class-diagram.md` §3 (quota constraint) | T-AA-01 … T-AA-05 | — |
 | Matching input | FR-11 – FR-13 | US-06, US-07 | `saveMyStudentProfile` (400), `saveMyAdvisorProfile` | S2 Profile, A1 Advisor profile and office hours | Profiles | `sequence-auth-matching.md` §3 | T-SP-01 … T-SP-06, T-AV-01 … T-AV-03 | QM-04 |
-| SC-2, SC-3 Correct matching for everyone | FR-14 – FR-20 | US-08 – US-11 | `runMatchingNow` (202, 409 run in progress), `listMatchingRuns`; internal matching engine | B1 Quotas and matching | Matching (+ scheduler container) | `sequence-auth-matching.md` §4; `deployment.md` (scheduler) | T-AM-01 … T-AM-11 | QM-02 (NFR-02) |
+| SC-2, SC-3 Correct matching for everyone | FR-14 – FR-20 | US-08 – US-11 | `runMatchingNow` (202, 409 run in progress), `listMatchingRuns`; internal matching engine | B1 Quotas and matching | Matching (weekly run: cron + run_weekly_matching) | `sequence-auth-matching.md` §4; `deployment.md` (weekly run) | T-AM-01 … T-AM-11 | QM-02 (NFR-02) |
 | Student sees the result | FR-21, FR-22 | US-12, US-13 | `getMyAdvisor` (404 while waiting), `listWaitingStudents` | S3 My advisor, S3b Waiting for a match, B1 | Profiles, Matching | `sequence-auth-matching.md` §4 | T-AM-12, T-AM-13 | — |
 | Bookable time | FR-23 | US-14 | `createOfficeHour` (400 grid, 409 overlap), `deleteOfficeHour` (409 booked slot) | A1 | Office Hours | `class-diagram.md` §3 (office-hour rules) | T-AP-01 | — |
 | SC-4 Fast request | FR-24, FR-25 | US-15 | `listAvailableSlots`, `requestAppointment` (201, 400 `INVALID_START_TIME` / `ONLINE_NOT_OFFERED`, 403) | S4 Appointments | Office Hours, Appointments | `appointment-change.md` §1 | T-AP-02, T-AP-03, T-AP-06, T-AP-07 | QM-08 (NFR-05) |
@@ -70,7 +70,7 @@ Method = test level from `docs/test-scenario-matrix.md`. All tests are planned f
 | FR-11 | Must | US-06 | Integration + Unit | T-SP-01, T-SP-02, T-SP-03, T-SP-04, T-SP-05, T-SP-06 |  |
 | FR-12 | Must | US-07 | Integration + Unit | T-AV-01, T-AV-02 |  |
 | FR-13 | Must | US-07 | Integration | T-AV-03 |  |
-| FR-14 | Must | US-11 | Integration | T-AM-10, T-AM-11 | Scheduler test with a frozen clock (QM-02, NFR-02) |
+| FR-14 | Must | US-11 | Integration | T-AM-10, T-AM-11 | Weekly run test (run_weekly_matching in test_admin_api) (QM-02, NFR-02) |
 | FR-15 | Must | US-08 | Unit | T-AM-01, T-AM-05 |  |
 | FR-16 | Must | US-08, US-09, US-10 | Unit | T-AM-02, T-AM-03, T-AM-06, T-AM-07 |  |
 | FR-17 | Must | US-08, US-10 | Unit | T-AM-04, T-AM-08 |  |
@@ -188,11 +188,11 @@ Each row checks the same rule in every Sprint 2 artifact (assignment checklist: 
 
 | ID | Finding | Affected artifact | Owner | Planned |
 |---|---|---|---|---|
-| R-1 | The appointment journey does not show loading, empty slot list, validation (400), authorization (401 / 403) and slot-conflict (409 after submit) states. Registration and profile screens do not show validation errors. | Figma student screens | Nil | Sprint 3 |
+| R-1 | The appointment journey does not show loading, empty slot list, validation (400), authorization (401 / 403) and slot-conflict (409 after submit) states. Registration and profile screens do not show validation errors. | Figma student screens | Nil | Fixed in #183 (#179): every state has a Figma frame and a screenshot of the implemented screen in `docs/ux/student-screens.md` |
 | R-2 | The administrator screen B1 showed "Match Advisor" per student and "Auto Match / Confirm Match". The SRS allows only the weekly run or "Run matching now" (FR-14, FR-16); there is no manual assignment. | Figma administrator screens | Ebrar | Fixed in #126: B1 shows "Run Matching Now" and the next scheduled run |
 | R-3 | The advisor screen A2 had no cancellation reason field and no "cancel locked" state (FR-28, FR-29). | Figma advisor screens | Ebrar | Fixed in #126 |
-| R-4 | SC-4 in the proposal sets "request in under 1 minute"; QM-08 and NFR-05 measure "booking in under 2 minutes". QM-08 / NFR-05 are the binding targets; SC-4 is updated in Sprint 3. | `docs/proposal.md` | Aybüke | Sprint 3 |
-| R-5 | Figma frames are not annotated with FR, story and operation identifiers. Advisor and administrator screens: annotated in `docs/ux/advisor-admin-screens.md` (#126). Student screens: Section 4.1 of this document; the identifiers are added to the frames. | Figma files | Nil | Sprint 3 (student screens) |
+| R-4 | SC-4 in the proposal sets "request in under 1 minute"; QM-08 and NFR-05 measure "booking in under 2 minutes". QM-08 / NFR-05 are the binding targets; SC-4 is updated in Sprint 3. | `docs/proposal.md` | Aybüke | Fixed in #178: SC-4 uses the 2-minute target |
+| R-5 | Figma frames are not annotated with FR, story and operation identifiers. Advisor and administrator screens: annotated in `docs/ux/advisor-admin-screens.md` (#126). Student screens: Section 4.1 of this document; the identifiers are added to the frames. | Figma files | Nil | Fixed in #183 (#179): `docs/ux/student-screens.md` lists FR, stories and API operations for every student screen |
 | R-6 | The backlog listed the API of US-22 as "to be added in #70". The operation exists (`confirmAppointment` with `meetingLink`). | `docs/backlog.md` | Aybüke | Fixed with this document |
 
 ## 7. Change management
@@ -204,3 +204,39 @@ A change to a requirement is complete only when every artifact in its row of Sec
 | Date | Change | Pull request |
 |---|---|---|
 | November 24, 2026 | Advisor and administrator screens corrected after the consistency review (R-2, R-3), advisor accounts screen (B4) added, screens annotated with FR, story and API identifiers | #126 |
+| December 20, 2026 | SC-4 aligned with the 2-minute target (R-4); R-1 and R-5 closed by #183; Section 8 added: implementation and automated test traceability for all 40 FRs | #178 |
+
+## 8. Implementation and automated test traceability (final submission)
+
+This section links every functional requirement to the code that implements it and to the automated tests that verify it. Module paths are under `backend/career_advising/`.
+
+- **Unit and API tests:** `backend/career_advising/tests/` (run in `ci.yml` with the 50% coverage gate; 96% coverage).
+- **Integration tests (IT-01 – IT-08):** `backend/career_advising/tests/integration/`, run against PostgreSQL in `integration.yml`; report: [`docs/testing/integration-report.md`](testing/integration-report.md) ([#182](https://github.com/seng321-group8/SENG321-Project/pull/182)).
+- **Automated E2E tests (1 – 15):** `e2e/tests/` (Playwright), run against the Docker Compose system in `e2e.yml`; report: [`docs/testing/e2e-report.md`](testing/e2e-report.md) ([#181](https://github.com/seng321-group8/SENG321-Project/pull/181)). The numbers in the E2E column are the test numbers of that report.
+- **Manual E2E checklist:** [`docs/e2e-checklist.md`](e2e-checklist.md) (45 items, all passed on December 14, 2026).
+
+| FR | Feature | Implementation | Pull requests | Unit and API tests | Integration tests | Automated E2E tests | Status |
+|---|---|---|---|---|---|---|---|
+| FR-01 – FR-05 | Registration, verification, login | `accounts/` | [#136](https://github.com/seng321-group8/SENG321-Project/pull/136), [#134](https://github.com/seng321-group8/SENG321-Project/pull/134) | `test_auth_api`, `test_auth_rules`, `test_email_rules`, `test_tokens` | IT-01 | 2 | Done |
+| FR-06 | Role and ownership checks | `accounts/authentication.py`, every API module | [#136](https://github.com/seng321-group8/SENG321-Project/pull/136) | `test_auth_api`, `test_admin_api`, `test_profile_api`, `test_appointment_api` | IT-02 | 1 | Done |
+| FR-07, FR-08 | Advisor accounts and quotas | `admin_api/` | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) | `test_admin_api`, `test_admin_rules` | — | 12 | Done |
+| FR-09, FR-10 | Interests and the interest limit | `admin_api/`, `profile_api.py` | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | `test_admin_api`, `test_profile_api`, `test_profile_validation` | — | — | Done (manual E2E-14, E2E-41, E2E-42) |
+| FR-11 | Student profile | `profile_api.py` | [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#134](https://github.com/seng321-group8/SENG321-Project/pull/134) | `test_profile_api`, `test_profile_validation` | IT-03 | 3 | Done |
+| FR-12, FR-13 | Advisor profile | `advisor_api/` | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150) | `test_advisor_api` | — | — | Done (manual) |
+| FR-14 – FR-20 | Weekly three-round matching, run now, run history | `matching_service.py`, `domain/` | [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152) | `test_matching`, `test_matching_batch`, `test_matching_rules`, `test_rules` | IT-03 | 11 | Done |
+| FR-21 | Student sees the advisor and the match reasons | `student_api/` | [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140) | `test_student_advisor_api` | IT-03 | 4 | Done |
+| FR-22 | Waiting students | `admin_api/` | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | `test_admin_api` | IT-03 | — | Done |
+| FR-23 | Office hours | `advisor_api/`, `domain/office_hours.py` | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150) | `test_advisor_api`, `test_office_hour_rules` | — | — | Done (manual E2E-22 – E2E-24) |
+| FR-24, FR-25 | Free slots and appointment request | `appointment_api/`, `advisor_api/` | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140) | `test_appointment_api`, `test_appointment_flow` | IT-04 | 5 | Done |
+| FR-26 | One appointment per slot and per student | `appointment_api/`, database constraints | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) | `test_appointment_api`, `test_models` | IT-05, IT-07 (parallel, PostgreSQL) | 5, 14 | Done |
+| FR-27 | Confirm or reject | `appointment_api/` | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | `test_appointment_api`, `test_appointment_transitions` | IT-04, IT-05 | 7, 8 | Done |
+| FR-28, FR-29 | Cancellation with a reason, 30-minute lock | `appointment_api/`, `domain/appointment_rules.py` | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | `test_appointment_api`, `test_appointment_transitions`, `test_appointment_flow` | IT-04, IT-06 | 6, 15 | Done |
+| FR-30, FR-31 | Outcome and appointment lists | `appointment_api/` | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | `test_appointment_api` | IT-04 | 9, 10 | Done |
+| FR-32, FR-33 | E-mails and the .ics file | `notifications.py`, `domain/ics.py` | [#163](https://github.com/seng321-group8/SENG321-Project/pull/163), [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) | `test_notifications`, `test_ics` | IT-01, IT-04 | 7 | Done |
+| FR-34 | Google Calendar and Meet | `google_calendar/`, `integrations.py`, `domain/google_rules.py` | [#184](https://github.com/seng321-group8/SENG321-Project/pull/184) | `test_google_calendar_api`, `test_google_rules` | — | — | Done |
+| FR-35 | Manual meeting link | `appointment_api/`, `notifications.py` | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#185](https://github.com/seng321-group8/SENG321-Project/pull/185) | `test_meeting_link`, `test_appointment_api` | — | — | Done |
+| FR-36 | CV upload and download | `cv_api/`, `domain/cv_rules.py` | [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) | `test_cv_api`, `test_cv_rules` | — | — | Done |
+| FR-37 – FR-39 | Advisor change request and decision | `change_requests/` | [#153](https://github.com/seng321-group8/SENG321-Project/pull/153), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | `test_change_requests_api` | IT-08 | 13 | Done |
+| FR-40 | Privacy of student data | `advisor_api/`, `change_requests/` | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#153](https://github.com/seng321-group8/SENG321-Project/pull/153) | `test_advisor_api`, `test_change_requests_api`, `test_student_advisor_api` | IT-02 | — | Done |
+
+All 40 functional requirements are implemented and covered by automated tests.

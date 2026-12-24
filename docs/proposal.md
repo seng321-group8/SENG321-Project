@@ -165,7 +165,7 @@ Targets are design goals, not measured results.
 | SC-1 | Fast onboarding | A new student registers, verifies the e-mail and completes the profile in under 5 minutes (median of 5 usability trials) | Usability check, Sprint 3 |
 | SC-2 | Every student matched when capacity exists | After a weekly run, no student is waiting while any advisor has free quota | Automated tests on seeded data |
 | SC-3 | Correct matching | 100 % of assignments in the test set follow the three-round rule, including ties, full quotas and the seeded random choice | Unit tests, Sprint 3 |
-| SC-4 | Fast request | A matched student sends an appointment request in under 1 minute | Usability check, Sprint 3 |
+| SC-4 | Fast request | A matched student sends an appointment request in under 2 minutes (same target as QM-08 and NFR-05) | Usability check; automated E2E test of the request flow (`docs/testing/e2e-report.md`) |
 | SC-5 | No double booking | Two concurrent requests for one slot never both succeed | Integration test, Sprint 3 |
 | SC-6 | Users informed | Notification e-mails are sent within 1 minute of a request, decision or cancellation | Integration test with a test mail server |
 | SC-7 | Data protection | GPA, CV and change-request explanations are visible only to the authorised roles | Authorisation tests |

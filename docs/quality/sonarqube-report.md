@@ -1,18 +1,16 @@
 # SonarCloud quality report (#174)
 
-The workflow and scanner configuration are ready. The first SonarCloud analysis requires the organization project to be imported and a repository `SONAR_TOKEN` secret. The project key and organization in `sonar-project.properties` must match the values SonarCloud assigns. No SonarCloud results or screenshots are available yet, so metrics are intentionally left unreported.
+The [SonarCloud project](https://sonarcloud.io/project/overview?id=seng321-group8_SENG321-Project) is imported under `seng321-group8` on the Free plan. Its assigned project key matches `sonar-project.properties`, and `SONAR_TOKEN` is configured as a GitHub Actions repository secret. SonarCloud ran an initial automatic scan of `develop` before CI analysis was enabled. Automatic analysis is now off so the GitHub Actions workflow can provide the backend coverage report. The initial automatic scan found 41 open issues and 0.0% duplication, but had no coverage data and did not compute a quality gate; these are preliminary observations, not the CI baseline.
 
 ## First scan
 
-1. Import `seng321-group8/SENG321-Project` into SonarCloud under the appropriate organization. Verify the assigned project key and organization against `sonar-project.properties`.
-2. Add a SonarCloud analysis token as the repository secret `SONAR_TOKEN`. Do not put the token in the repository or a screenshot.
-3. Run the **SonarCloud analysis** GitHub Actions workflow on a branch covered by its triggers. Confirm the test and scan steps pass and that the quality gate result appears in SonarCloud.
-4. Capture the SonarCloud overview and measures pages after the first analysis. Add the screenshots to this report and record the analysis date and commit SHA.
-5. After remediation (#175), repeat the analysis and record the final values alongside the initial values.
+1. Run the **SonarCloud analysis** GitHub Actions workflow on the #174 pull request. Confirm the test and scan steps pass and that the quality gate result appears in SonarCloud.
+2. Capture the SonarCloud overview and measures pages after CI analysis. Add the screenshots to this report and record the analysis date and commit SHA.
+3. After remediation (#175), repeat the analysis and record the final values alongside the initial values.
 
 ## Measurements
 
-Analysis date: Pending first scan. Commit SHA: Pending first scan.
+CI analysis date: Pending first workflow run. Commit SHA: Pending first workflow run.
 
 | Measure | First scan | After remediation | Source |
 |---|---|---|---|
@@ -34,7 +32,7 @@ Local preparation check on Windows (Python 3.14): `pytest -q --cov=career_advisi
 ## Evidence
 
 - First scan Actions run: Pending
-- First scan SonarCloud dashboard: Pending
+- First scan SonarCloud dashboard: [project overview](https://sonarcloud.io/project/overview?id=seng321-group8_SENG321-Project)
 - Overview screenshot: Pending
 - Measures screenshot: Pending
 - Final scan Actions run: Pending
@@ -44,8 +42,8 @@ Local preparation check on Windows (Python 3.14): `pytest -q --cov=career_advisi
 
 | Finding | Fix and evidence | Before | After | Remaining reason |
 |---|---|---|---|---|
-| Pending first analysis | Pending review and remediation in #175 | Pending | Pending | Analysis has not run yet |
+| Pending CI baseline | Pending review and remediation in #175 | Pending | Pending | CI analysis and coverage import have not run yet |
 
 Record each resolved finding with its rule, affected file, fix commit or pull request, and before/after measurements. List each unresolved finding with its reason and owner. Do not mark a finding fixed until the follow-up scan confirms it.
 
-The SonarCloud workflow waits for the quality gate and fails when the gate fails. The final before/after values depend on the project setup, the first scan, and fixes from #175.
+The SonarCloud workflow waits for the quality gate and fails when the gate fails. The final before/after values depend on the CI scan and fixes from #175. The personal analysis token expires on 24 March 2027 and must be rotated before then.

@@ -33,7 +33,7 @@ export default function AdvisorAdviseesPage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, []);
 

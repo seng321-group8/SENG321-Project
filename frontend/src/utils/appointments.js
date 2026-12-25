@@ -113,7 +113,7 @@ export function downloadBlob(blob, fileName) {
 
 function minutes(time) {
   const [h, m] = (time || "").split(":").map(Number);
-  return Number.isInteger(h) && Number.isInteger(m) ? h * 60 + m : NaN;
+  return Number.isInteger(h) && Number.isInteger(m) ? h * 60 + m : Number.NaN;
 }
 
 export function validateOfficeHour({ startTime, endTime }) {

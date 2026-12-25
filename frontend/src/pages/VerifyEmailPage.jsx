@@ -15,7 +15,7 @@ export default function VerifyEmailPage() {
   useEffect(() => {
     if (!initialToken || startedRef.current) return;
     startedRef.current = true;
-    (async () => {
+    void (async () => {
       try {
         await verifyEmail({ token: initialToken });
         setStatus("success");

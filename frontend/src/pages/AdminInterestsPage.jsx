@@ -45,7 +45,7 @@ export default function AdminInterestsPage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, []);
 

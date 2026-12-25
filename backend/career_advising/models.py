@@ -143,7 +143,7 @@ class Appointment(models.Model):
     STATUSES = [(s, s) for s in (REQUESTED, CONFIRMED, REJECTED, CANCELLED, COMPLETED, NO_SHOW)]
     MEETING_TYPES = [(ONLINE, "Online"), (IN_PERSON, "In person")]
     LINK_SOURCES = [("google_meet", "Google Meet"), ("manual", "Manual")]
-    CANCELLED_BY = [("student", "student"), ("advisor", "advisor")]
+    CANCELLED_BY_CHOICES = [("student", "student"), ("advisor", "advisor")]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name="appointments")
@@ -157,7 +157,7 @@ class Appointment(models.Model):
     meeting_link = models.URLField(blank=True)
     meeting_link_source = models.CharField(max_length=12, choices=LINK_SOURCES, blank=True)
     note = models.TextField(blank=True)
-    cancelled_by = models.CharField(max_length=10, choices=CANCELLED_BY, blank=True)
+    cancelled_by = models.CharField(max_length=10, choices=CANCELLED_BY_CHOICES, blank=True)
     cancellation_reason = models.TextField(blank=True)
     rejection_reason = models.TextField(blank=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)

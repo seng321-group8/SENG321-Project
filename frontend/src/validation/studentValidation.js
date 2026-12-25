@@ -1,6 +1,6 @@
 const STUDENT_EMAIL_REGEX = /^s[0-9]{9}@ankarabilim\.edu\.tr$/;
 const ADVISOR_EMAIL_REGEX = /^[a-z]+(\.[a-z]+)+@ankarabilim\.edu\.tr$/;
-const BASIC_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const BASIC_EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
 export const MAX_CV_BYTES = 2 * 1024 * 1024; // 2 MB (2,097,152 bytes)
 export const MAX_INTERESTS = 5;

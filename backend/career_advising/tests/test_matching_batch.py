@@ -54,8 +54,9 @@ class Rounds(unittest.TestCase):
         advisors = [adv(i, {9}, quota=5) for i in "abcd"]
         picks = {run([stu("s", {1})], advisors, seed=k)["s"].advisor_id for k in range(40)}
         self.assertGreater(len(picks), 1)                                                # not always the same
-        self.assertEqual(run([stu("s", {1})], advisors, seed=7)["s"].advisor_id,
-                         run([stu("s", {1})], advisors, seed=7)["s"].advisor_id)
+        first = run([stu("s", {1})], advisors, seed=7)["s"].advisor_id
+        second = run([stu("s", {1})], advisors, seed=7)["s"].advisor_id
+        self.assertEqual(first, second)                                                  # same seed, same pick
 
     def test_ties_in_rounds_1_and_2_go_to_fewer_students_then_lowest_id(self):
         r = run([stu("s", {1})], [adv("a", {1}, n=12), adv("b", {1}, n=4), adv("c", {1}, n=9)])

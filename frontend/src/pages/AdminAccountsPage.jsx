@@ -57,7 +57,7 @@ export default function AdminAccountsPage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, []);
 

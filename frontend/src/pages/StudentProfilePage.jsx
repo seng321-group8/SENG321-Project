@@ -97,7 +97,7 @@ export default function StudentProfilePage() {
       setLoading(false);
     }
 
-    loadInitialData();
+    void loadInitialData();
     return () => controller.abort();
   }, []);
 

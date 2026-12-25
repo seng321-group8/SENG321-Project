@@ -62,7 +62,7 @@ export default function AdvisorRequestsPage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, [reloadKey]);
 
@@ -110,9 +110,9 @@ export default function AdvisorRequestsPage() {
     }
     const reason = formText.trim();
     if (openForm.kind === "reject") {
-      run(appointment, () => rejectAppointment(appointment.id, reason), "Request rejected.");
+      void run(appointment, () => rejectAppointment(appointment.id, reason), "Request rejected.");
     } else {
-      run(appointment, () => cancelAppointment(appointment.id, reason), "Appointment cancelled.");
+      void run(appointment, () => cancelAppointment(appointment.id, reason), "Appointment cancelled.");
     }
   }
 
@@ -123,7 +123,7 @@ export default function AdvisorRequestsPage() {
       setFormError("Enter a full link that starts with https://");
       return;
     }
-    approve(appointment, link);
+    void approve(appointment, link);
   }
 
   function studentHeader(appointment) {

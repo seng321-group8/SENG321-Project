@@ -106,3 +106,20 @@ The team coordinated mainly in the team WhatsApp group and through pull request 
 | December 12, 2026 | Status check and E2E run | The administrator screens (#157), the advisor change API (#153) and the first E2E run (#158: 34 pass, 11 fail) were merged. All failures were caused by the missing appointment API (#90), which became the main risk. |
 | December 13, 2026 | Appointment API and demo | The appointment API (#160), the run and demo guide (#161) and the anonymized seed data (#162) were merged; the E2E checklist was run again. |
 | December 14, 2026 | Final check | The appointment e-mails (#163) were merged and the E2E checklist passed 45 of 45 items (#164). The submission section, `CONTRIBUTIONS.md` and the retrospective were prepared and the `sprint-3` release was published. |
+
+## Final Sprint — Coordination Log (December 14 – 27, 2026)
+The team coordinated in the team WhatsApp group and through pull request reviews. A list of the remaining work with "who is waiting on whom" was shared several times. Dates come from the GitHub records.
+
+| Date | Topic | Outcome |
+|---|---|---|
+| December 14, 2026 | Final planning | The Scrum Master opened the final issues #168 – #180 with an owner and a reviewer each and created the Final milestone. The live demo and the slides were kept outside the issues and planned in the group. |
+| December 16, 2026 | Automated tests | The Playwright E2E tests (#181) and the PostgreSQL integration tests (#182) were merged; both run on every pull request. |
+| December 17, 2026 | Google Calendar and Figma | The Google Calendar connection (#184) and the final student screens in Figma (#183) were merged. |
+| December 19, 2026 | Remaining stories | The manual meeting link (#185) and CV upload and download (#186) were merged; all 26 stories were implemented. |
+| December 20, 2026 | Requirement check | The team checked that e-mails on change request creation, rejection and reassignment are not required (FR-32, FR-38, US-26). |
+| December 22, 2026 | Architecture and instructor question | The architecture update (#188) was merged. The instructor asked whether elicitation, specification and unit testing were done; the team answered with the survey and stakeholder analysis (`docs/proposal.md`), the SRS and acceptance criteria, and the unit tests in CI. |
+| December 23–24, 2026 | DevOps work | The API gaps (#189) and the final Docker setup (#190) were merged after a macOS test. SonarCloud was set up (#191); the first CI scan found 20 findings and the quality gate passed. The final traceability (#187) was merged. |
+| December 25, 2026 | SonarCloud remediation | All 20 findings were fixed (#192). The quality gate first failed on new code coverage, because the frontend is tested by E2E tests without a coverage report; the frontend was excluded from the coverage measure and the gate passed. |
+| December 26, 2026 | Quality report | The results after remediation were recorded (#193): 20 → 0 findings, 32 → 0 minutes of debt. |
+| December 27, 2026 | Submission | The final submission section, `CONTRIBUTIONS.md` and the retrospective were prepared and the `v1.0.0` release was published. |
+

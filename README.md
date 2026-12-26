@@ -112,7 +112,7 @@ docker compose start api web
 
 This replaces the database contents with the backup; the CV volume is separate and is not included. Keep a separate copy of `backups/` outside the project before deleting the project directory. Stop the stack with `docker compose down` (or `docker-compose down`). Add `-v` only when intentionally deleting local database and CV data.
 
-The clean-clone startup, automatic demo seed, health endpoints, and backup/restore were tested on Windows with Docker Desktop. On macOS, repeat the demo start command, confirm all three services are healthy with `docker compose ps`, open the web and API health URLs, then run the backup and restore commands above. Record the outcome before the final submission.
+The clean-clone startup, automatic demo seed, health endpoints, and backup/restore were tested on Windows with Docker Desktop and on macOS (Apple Silicon) with Docker Desktop on December 24, 2026 ([#190](https://github.com/seng321-group8/SENG321-Project/pull/190)). On macOS, clone the repository outside the Desktop and Documents folders (for example in your home folder): macOS privacy settings can block Docker from reading those folders and Compose then stops with `open ..: operation not permitted`.
 
 For host-side backend development, install `backend/requirements-dev.txt`, run commands from `backend/`, and leave `POSTGRES_HOST` unset to use the local SQLite fallback. Frontend commands run from `frontend/` with `npm install`, `npm run lint` and `npm run build`.
 
@@ -278,6 +278,71 @@ The system starts with one command from a clean clone: `docker compose up --buil
 ### Evidence
 - Release: [sprint-3](https://github.com/seng321-group8/SENG321-Project/releases/tag/sprint-3)
 - Milestone: [Sprint 3](https://github.com/seng321-group8/SENG321-Project/milestone/2?closed=1)
+- Individual contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
+- Project board: [GitHub Project](https://github.com/orgs/seng321-group8/projects/4)
+- Issues: [GitHub Issues](https://github.com/seng321-group8/SENG321-Project/issues)
+- Pull requests: [GitHub Pull Requests](https://github.com/seng321-group8/SENG321-Project/pulls?q=is%3Apr)
+- Commits: [GitHub Commits](https://github.com/seng321-group8/SENG321-Project/commits/develop/)
+
+## Final Submission
+
+Team: Group 8
+Project: Career Advisor Matching and Appointment System
+Repository: https://github.com/seng321-group8/SENG321-Project
+Release tag: [v1.0.0](https://github.com/seng321-group8/SENG321-Project/releases/tag/v1.0.0)
+
+The final release completes all 26 user stories (US-01 – US-26) and the 40 functional requirements, including the parts that were outside the Sprint 3 MVP: Google Calendar and Meet links (US-21), the manual meeting link (US-22) and CV upload and download (US-23, US-24). It adds the four items required for the final submission: a one-command Docker setup, automated integration and end-to-end test reports, a SonarCloud static analysis and technical debt report, and the material for the live demonstration and architectural defense.
+
+### Run the product
+From a clean clone, one command starts the database, the API and the web app with the demo data:
+
+```bash
+SEED_DEMO=true docker compose up --build
+```
+
+On Windows PowerShell use `$env:SEED_DEMO='true'; docker compose up --build`. Then open <http://localhost:5173/login> and log in as `admin.demo@ankarabilim.edu.tr` with the password `DemoPass123`. The demo accounts, a short demo script, backup and restore and troubleshooting are in [Run locally and demo](#run-locally-and-demo). The setup was tested on Windows and macOS. There is no hosted deployment; the product runs locally with Docker.
+
+### Team members
+| Name | Role | GitHub | Final work | Issues | Pull requests |
+|---|---|---|---|---|---|
+| Aybüke BALÇIK | Product Owner and Requirements Engineer | [@aybuke9](https://github.com/aybuke9) | Playwright end-to-end tests and report, final requirements, backlog and traceability, macOS test of the Docker setup | [#173](https://github.com/seng321-group8/SENG321-Project/issues/173), [#178](https://github.com/seng321-group8/SENG321-Project/issues/178) | [#181](https://github.com/seng321-group8/SENG321-Project/pull/181), [#187](https://github.com/seng321-group8/SENG321-Project/pull/187) |
+| Şevval Nil UÇAR | Scrum Master and Agile Process Coach | [@niluccr](https://github.com/niluccr) | Final issue plan and milestone, final Figma screens, submission and v1.0.0 release | [#179](https://github.com/seng321-group8/SENG321-Project/issues/179), [#180](https://github.com/seng321-group8/SENG321-Project/issues/180) | [#183](https://github.com/seng321-group8/SENG321-Project/pull/183), this pull request |
+| Fatima Zehra ÖKTEM | Lead Software Architect and Technical Lead | [@fatimazhroktem](https://github.com/fatimazhroktem) | Google Calendar connection and Meet links, architecture update | [#170](https://github.com/seng321-group8/SENG321-Project/issues/170), [#171](https://github.com/seng321-group8/SENG321-Project/issues/171) | [#184](https://github.com/seng321-group8/SENG321-Project/pull/184), [#188](https://github.com/seng321-group8/SENG321-Project/pull/188) |
+| Ebrar COMART | QA and Test Automation Engineer | [@ebrarcomart](https://github.com/ebrarcomart) | API integration tests on PostgreSQL and report, SonarCloud findings resolved | [#172](https://github.com/seng321-group8/SENG321-Project/issues/172), [#175](https://github.com/seng321-group8/SENG321-Project/issues/175) | [#182](https://github.com/seng321-group8/SENG321-Project/pull/182), [#192](https://github.com/seng321-group8/SENG321-Project/pull/192) |
+| Yağız Efe DERE | DevOps and CI/CD Infrastructure Engineer | [@yagizder](https://github.com/yagizder) | Final Docker setup, API gaps from the E2E notes, SonarCloud analysis and technical debt report | [#174](https://github.com/seng321-group8/SENG321-Project/issues/174), [#176](https://github.com/seng321-group8/SENG321-Project/issues/176), [#177](https://github.com/seng321-group8/SENG321-Project/issues/177) | [#189](https://github.com/seng321-group8/SENG321-Project/pull/189), [#190](https://github.com/seng321-group8/SENG321-Project/pull/190), [#191](https://github.com/seng321-group8/SENG321-Project/pull/191), [#193](https://github.com/seng321-group8/SENG321-Project/pull/193) |
+| Emine BARAN | Implementation and Integration Engineer | [@Eminebaran](https://github.com/Eminebaran) | Manual meeting link, CV upload and download | [#168](https://github.com/seng321-group8/SENG321-Project/issues/168), [#169](https://github.com/seng321-group8/SENG321-Project/issues/169) | [#185](https://github.com/seng321-group8/SENG321-Project/pull/185), [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) |
+
+### Deliverables
+| Deliverable | Where | Issues | Pull requests |
+|---|---|---|---|
+| One-command Docker setup with automatic demo data, health checks, backup and restore | [`docker-compose.yml`](docker-compose.yml), [Run locally and demo](#run-locally-and-demo) | [#176](https://github.com/seng321-group8/SENG321-Project/issues/176) | [#190](https://github.com/seng321-group8/SENG321-Project/pull/190) |
+| Automated API integration tests on PostgreSQL and report | [`docs/testing/integration-report.md`](docs/testing/integration-report.md), [`.github/workflows/integration.yml`](.github/workflows/integration.yml) | [#172](https://github.com/seng321-group8/SENG321-Project/issues/172) | [#182](https://github.com/seng321-group8/SENG321-Project/pull/182) |
+| Automated end-to-end tests with Playwright and report | [`docs/testing/e2e-report.md`](docs/testing/e2e-report.md), [`e2e/`](e2e), [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) | [#173](https://github.com/seng321-group8/SENG321-Project/issues/173) | [#181](https://github.com/seng321-group8/SENG321-Project/pull/181) |
+| SonarCloud static analysis and technical debt report | [`docs/quality/sonarqube-report.md`](docs/quality/sonarqube-report.md), [`.github/workflows/sonar.yml`](.github/workflows/sonar.yml) | [#174](https://github.com/seng321-group8/SENG321-Project/issues/174), [#175](https://github.com/seng321-group8/SENG321-Project/issues/175) | [#191](https://github.com/seng321-group8/SENG321-Project/pull/191), [#192](https://github.com/seng321-group8/SENG321-Project/pull/192), [#193](https://github.com/seng321-group8/SENG321-Project/pull/193) |
+| Google Calendar connection and Meet links (US-21) | [`backend/career_advising/google_calendar/`](backend/career_advising/google_calendar) | [#170](https://github.com/seng321-group8/SENG321-Project/issues/170) | [#184](https://github.com/seng321-group8/SENG321-Project/pull/184) |
+| Manual meeting link (US-22) | [`backend/career_advising/appointment_api/`](backend/career_advising/appointment_api), [`AdvisorRequestsPage.jsx`](frontend/src/pages/AdvisorRequestsPage.jsx) | [#169](https://github.com/seng321-group8/SENG321-Project/issues/169) | [#185](https://github.com/seng321-group8/SENG321-Project/pull/185) |
+| CV upload and download (US-23, US-24) | [`backend/career_advising/cv_api/`](backend/career_advising/cv_api) | [#168](https://github.com/seng321-group8/SENG321-Project/issues/168) | [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) |
+| API gaps from the E2E notes | [`openapi.yaml`](openapi.yaml) | [#177](https://github.com/seng321-group8/SENG321-Project/issues/177) | [#189](https://github.com/seng321-group8/SENG321-Project/pull/189) |
+| Architecture updated to the implemented system | [`docs/architecture/`](docs/architecture) | [#171](https://github.com/seng321-group8/SENG321-Project/issues/171) | [#188](https://github.com/seng321-group8/SENG321-Project/pull/188) |
+| Final requirements, backlog delivery status and traceability (all 40 FRs and 26 stories) | [`docs/traceability.md`](docs/traceability.md), [`docs/backlog.md`](docs/backlog.md), [`docs/proposal.md`](docs/proposal.md) | [#178](https://github.com/seng321-group8/SENG321-Project/issues/178) | [#187](https://github.com/seng321-group8/SENG321-Project/pull/187) |
+| Final Figma screens with all states and R-5 identifiers | [`docs/ux/`](docs/ux) | [#179](https://github.com/seng321-group8/SENG321-Project/issues/179) | [#183](https://github.com/seng321-group8/SENG321-Project/pull/183) |
+| Submission, contributions, stand-ups, retrospective and release | [`README.md`](README.md), [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md), [`docs/standups.md`](docs/standups.md), [`docs/retrospective.md`](docs/retrospective.md) | [#180](https://github.com/seng321-group8/SENG321-Project/issues/180) | this pull request |
+
+### Test and quality results
+- Every pull request runs seven checks: backend tests and lint, frontend lint and build, Docker Compose configuration, API integration tests on PostgreSQL, end-to-end tests with Playwright, and the SonarCloud analysis with its quality gate.
+- Backend unit and API tests: 360 pass (1 skipped on SQLite), backend coverage **95.49%** (gate: 50%). See the [CI workflow runs](https://github.com/seng321-group8/SENG321-Project/actions/workflows/ci.yml?query=branch%3Adevelop) and the `backend-coverage` artifact.
+- Integration tests: 8 of 8 pass on PostgreSQL. [Report](docs/testing/integration-report.md) · [Integration workflow runs](https://github.com/seng321-group8/SENG321-Project/actions/workflows/integration.yml?query=branch%3Adevelop) (artifact `integration-report`).
+- End-to-end tests: 15 of 15 pass in Chromium. [Report](docs/testing/e2e-report.md) · [E2E workflow runs](https://github.com/seng321-group8/SENG321-Project/actions/workflows/e2e.yml?query=branch%3Adevelop) (artifact `playwright-report`). The manual checklist is in [`docs/e2e-checklist.md`](docs/e2e-checklist.md).
+- SonarCloud: quality gate passed; findings went from 20 to 0 and maintainability debt from 32 minutes to 0 after #175. [Report](docs/quality/sonarqube-report.md) · [Dashboard](https://sonarcloud.io/project/overview?id=seng321-group8_SENG321-Project).
+
+### Architecture
+- [C4 model](docs/architecture/c4.md), [deployment view](docs/architecture/deployment.md), [class diagram](docs/architecture/class-diagram.md)
+- Sequence diagrams: [registration and matching](docs/architecture/sequence-auth-matching.md), [appointment and advisor change](docs/architecture/appointment-change.md)
+- [OpenAPI contract](openapi.yaml) and [decision log](docs/decision.md)
+
+### Evidence
+- Release: [v1.0.0](https://github.com/seng321-group8/SENG321-Project/releases/tag/v1.0.0)
+- Milestone: [Final](https://github.com/seng321-group8/SENG321-Project/milestone/3?closed=1)
 - Individual contributions: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 - Project board: [GitHub Project](https://github.com/orgs/seng321-group8/projects/4)
 - Issues: [GitHub Issues](https://github.com/seng321-group8/SENG321-Project/issues)

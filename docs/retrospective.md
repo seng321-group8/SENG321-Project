@@ -106,3 +106,37 @@ Format: asynchronous, in the team WhatsApp group
 - Run the E2E checklist every week, not only before the release. Owner: Aybüke
 - Track the critical-path issues (the ones other work depends on) at the start of the sprint and check them twice a week. Owner: Nil
 - Prepare the integration test report and the SonarQube analysis required for the final submission. Owner: Ebrar, Yağız
+
+# Final Sprint Retrospective
+
+Date: December 27, 2026
+Facilitator: Şevval Nil UÇAR (Scrum Master)
+Format: asynchronous, in the team WhatsApp group
+
+## Follow-up of the Sprint 3 action items
+| Action | Result |
+|---|---|
+| Open a draft pull request within two days and merge small pieces | Partly. The feature and test pull requests were opened within two days (#181 – #186, December 16 – 17), but the DevOps pull requests (#189 – #191) were opened on December 23 – 24, close to the deadline. |
+| Let each feature register its routes in its own module; update the branch before review | Mostly done. No merge broke `develop`. Shared files (`README.md`, `openapi.yaml`) were changed in an agreed order. |
+| Run the E2E checks every week | Done and improved. The E2E tests were automated with Playwright (#181) and run on every pull request. |
+| Track the critical-path issues and check them twice a week | Done. A list of remaining work with the dependencies between members was shared and updated several times. |
+| Prepare the integration test report and the SonarQube analysis | Done. Integration report in #182, SonarCloud report in #191 and #193. |
+
+## What went well
+- All 26 user stories and 40 functional requirements are implemented and traced to code and tests.
+- Every pull request runs seven automated checks, including integration tests on PostgreSQL, Playwright E2E tests and the SonarCloud quality gate.
+- The SonarCloud findings went from 20 to 0 in one day, and the report explains honestly which change in coverage comes from the measured scope.
+- The product starts with one command and was tested on Windows and macOS.
+
+## What could be improved
+- The SonarCloud setup started on December 24; the remediation (#175) and the submission (#180) depended on it and were compressed into the last three days.
+- Several tasks waited on one member at the same time, which made that member a bottleneck.
+- Configuration text sent in the chat lost characters (`**` was read as bold), which broke one CI run; files should be shared as files.
+- The first E2E workflow failed because of the runner operating system version and had to be pinned.
+
+## Lessons learned
+- Start the work that others depend on (CI, analysis tools, shared contracts) first and give it a fixed date.
+- Automate checks early: the automated E2E and integration tests found problems faster than the manual checklist.
+- Keep a visible list of who is waiting on whom and review it at least twice a week.
+- Share configuration and code as files or commits, not as chat text.
+

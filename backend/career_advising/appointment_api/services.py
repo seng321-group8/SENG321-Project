@@ -1,5 +1,7 @@
 """Appointment use cases (#90): request, list, details, confirm, reject, cancel, outcome, .ics (FR-22..FR-31).
 Response dictionaries use the names of openapi.yaml. Notifications are queued after commit."""
+from functools import partial
+
 from django.db import IntegrityError, transaction
 from django.http import HttpResponse
 from django.utils import timezone
@@ -17,7 +19,7 @@ from ..domain.appointment_errors import (
 from ..domain.appointment_rules import ACTIVE_STATUSES, CONFIRMED
 from ..domain.errors import Forbidden, NotFound, ValidationFailed
 from ..domain.ics import build_ics
-from ..integrations import try_create_meet_link
+from ..integrations import try_create_meet_link, try_delete_calendar_event
 from ..models import AdvisorProfile, Appointment, OfficeHour, StudentProfile
 
 STUDENT, ADVISOR = "student", "advisor"
@@ -205,6 +207,8 @@ def cancel_appointment(user, appointment_id, reason):
     item.cancelled_by, item.cancellation_reason, item.cancelled_at = actor, reason.strip(), now
     item.save(update_fields=["status", "cancelled_by", "cancellation_reason", "cancelled_at"])
     notifications.queue_cancellation_emails(item.pk, was_confirmed, actor)
+    if was_confirmed and item.calendar_event_id:
+        transaction.on_commit(partial(try_delete_calendar_event, item))
     return appointment_dict(item)
 
 

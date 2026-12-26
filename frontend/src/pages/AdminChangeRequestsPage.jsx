@@ -57,7 +57,7 @@ export default function AdminChangeRequestsPage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, [reloadKey]);
 

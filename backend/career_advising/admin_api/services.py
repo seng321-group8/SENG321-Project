@@ -54,6 +54,7 @@ def advisor_dict(profile, student_count=None):
         "id": str(profile.id),
         "fullName": profile.user.get_full_name(),
         "email": profile.user.email,
+        "status": "ACTIVE" if profile.user.email_verified else "PENDING_VERIFICATION",
         "department": department_dict(profile.department),
         "interests": [interest_dict(i) for i in profile.interests.all()],
         "servedYears": sorted(profile.served_years or []),

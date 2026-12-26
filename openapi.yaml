@@ -1878,7 +1878,7 @@ components:
 
     Advisor:
       type: object
-      required: [id, fullName, department, interests, servedYears, quota, studentCount, offersOnline]
+      required: [id, fullName, status, department, interests, servedYears, quota, studentCount, offersOnline]
       properties:
         id:
           type: string
@@ -1888,6 +1888,10 @@ components:
         email:
           type: string
           format: email
+        status:
+          type: string
+          enum: [ACTIVE, PENDING_VERIFICATION]
+          description: Whether the advisor has verified their e-mail address.
         department:
           $ref: '#/components/schemas/Department'
         interests:
@@ -2173,7 +2177,7 @@ components:
 
     AdvisorChangeRequest:
       type: object
-      required: [id, studentId, currentAdvisorId, reason, status, createdAt]
+      required: [id, studentId, studentName, currentAdvisorId, reason, status, createdAt]
       properties:
         id:
           type: string
@@ -2181,6 +2185,9 @@ components:
         studentId:
           type: string
           format: uuid
+        studentName:
+          type: string
+          description: Student's full name, visible only to the student and administrators.
         currentAdvisorId:
           type: string
           format: uuid

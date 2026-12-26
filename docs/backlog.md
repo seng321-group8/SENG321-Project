@@ -357,3 +357,28 @@ Supporting issues: project skeleton [#84](https://github.com/seng321-group8/SENG
 | 5 | US-12, US-13 (match visibility) | 4 | US-11 |
 | 6 | US-14, US-15, US-16, US-17, US-18, US-20 (appointments) | 18 | US-07, US-12 |
 | 7 | US-25, US-26 (advisor change) | 8 | US-11, US-17 |
+
+## Delivery status (final submission)
+
+Status on December 20, 2026: all 26 stories are done. "Done" means the story is merged into `develop` and covered by automated tests; the MVP stories (US-01 – US-20, US-25, US-26) also passed the [E2E checklist](e2e-checklist.md); the tests of each requirement are listed in [`traceability.md`](traceability.md) Section 8.
+
+| Stories | Feature | Pull requests | Status |
+|---|---|---|---|
+| US-01, US-02, US-03 | Registration, verification, login | [#136](https://github.com/seng321-group8/SENG321-Project/pull/136), [#134](https://github.com/seng321-group8/SENG321-Project/pull/134) | Done |
+| US-04, US-05 | Interests, advisor accounts and quotas | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157), [#165](https://github.com/seng321-group8/SENG321-Project/pull/165) | Done |
+| US-06 | Student profile | [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#134](https://github.com/seng321-group8/SENG321-Project/pull/134) | Done |
+| US-07 | Advisor profile | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150) | Done |
+| US-08 – US-11 | Matching, run now, run history | [#137](https://github.com/seng321-group8/SENG321-Project/pull/137), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | Done |
+| US-12 | My advisor and match reasons | [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140) | Done |
+| US-13 | Waiting students | [#145](https://github.com/seng321-group8/SENG321-Project/pull/145), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | Done |
+| US-14 | Office hours | [#155](https://github.com/seng321-group8/SENG321-Project/pull/155), [#150](https://github.com/seng321-group8/SENG321-Project/pull/150) | Done |
+| US-15 | Request an appointment | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140) | Done |
+| US-16 | Confirm or reject | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | Done |
+| US-17 | Cancel with a reason, 30-minute lock | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#140](https://github.com/seng321-group8/SENG321-Project/pull/140), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | Done |
+| US-18 | Completed / No-Show, advisees | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#151](https://github.com/seng321-group8/SENG321-Project/pull/151) | Done |
+| US-19 | E-mails | [#163](https://github.com/seng321-group8/SENG321-Project/pull/163) | Done |
+| US-20 | .ics file | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#163](https://github.com/seng321-group8/SENG321-Project/pull/163) | Done |
+| US-21 | Google Calendar and Meet | [#184](https://github.com/seng321-group8/SENG321-Project/pull/184) | Done |
+| US-22 | Manual meeting link | [#160](https://github.com/seng321-group8/SENG321-Project/pull/160), [#185](https://github.com/seng321-group8/SENG321-Project/pull/185) | Done |
+| US-23, US-24 | CV upload and download | [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) | Done |
+| US-25, US-26 | Advisor change request and decision | [#153](https://github.com/seng321-group8/SENG321-Project/pull/153), [#144](https://github.com/seng321-group8/SENG321-Project/pull/144), [#157](https://github.com/seng321-group8/SENG321-Project/pull/157) | Done |

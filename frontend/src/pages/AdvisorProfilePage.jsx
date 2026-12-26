@@ -69,7 +69,7 @@ export default function AdvisorProfilePage() {
       if (!controller.signal.aborted) setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, []);
 
@@ -83,7 +83,7 @@ export default function AdvisorProfilePage() {
 
   function toggleYear(year) {
     setProfileErrors((prev) => ({ ...prev, servedYears: undefined }));
-    setServedYears((prev) => (prev.includes(year) ? prev.filter((y) => y !== year) : [...prev, year].sort()));
+    setServedYears((prev) => (prev.includes(year) ? prev.filter((y) => y !== year) : [...prev, year].sort((a, b) => a - b)));
   }
 
   function addInterest(id) {

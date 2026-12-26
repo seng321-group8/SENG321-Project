@@ -44,7 +44,7 @@ export default function StudentAdvisorPage() {
       setLoading(false);
     }
 
-    load();
+    void load();
     return () => controller.abort();
   }, []);
 

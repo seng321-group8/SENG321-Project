@@ -112,6 +112,16 @@ class AdvisorProfile(models.Model):
         return self.user.get_full_name() or self.user.email
 
 
+class GoogleCalendarConnection(models.Model):
+    """An advisor's Google authorization (FR-34, #170). The refresh token is stored encrypted
+    (google_calendar/crypto.py); the row is deleted when the advisor disconnects."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    advisor = models.OneToOneField(AdvisorProfile, on_delete=models.CASCADE, related_name="google_connection")
+    google_email = models.EmailField(blank=True)
+    refresh_token = models.TextField()
+    connected_at = models.DateTimeField(default=timezone.now)
+
+
 class OfficeHour(models.Model):
     """A weekly recurring rule (Europe/Istanbul time). Free 30-minute slots are computed from it and are not stored."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -133,7 +143,7 @@ class Appointment(models.Model):
     STATUSES = [(s, s) for s in (REQUESTED, CONFIRMED, REJECTED, CANCELLED, COMPLETED, NO_SHOW)]
     MEETING_TYPES = [(ONLINE, "Online"), (IN_PERSON, "In person")]
     LINK_SOURCES = [("google_meet", "Google Meet"), ("manual", "Manual")]
-    CANCELLED_BY = [("student", "student"), ("advisor", "advisor")]
+    CANCELLED_BY_CHOICES = [("student", "student"), ("advisor", "advisor")]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name="appointments")
@@ -147,7 +157,7 @@ class Appointment(models.Model):
     meeting_link = models.URLField(blank=True)
     meeting_link_source = models.CharField(max_length=12, choices=LINK_SOURCES, blank=True)
     note = models.TextField(blank=True)
-    cancelled_by = models.CharField(max_length=10, choices=CANCELLED_BY, blank=True)
+    cancelled_by = models.CharField(max_length=10, choices=CANCELLED_BY_CHOICES, blank=True)
     cancellation_reason = models.TextField(blank=True)
     rejection_reason = models.TextField(blank=True)
     cancelled_at = models.DateTimeField(null=True, blank=True)

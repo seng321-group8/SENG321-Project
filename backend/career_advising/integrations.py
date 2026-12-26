@@ -15,3 +15,11 @@ def try_create_meet_link(appointment) -> Optional[str]:
     if not path:
         return None
     return import_string(path)(appointment)
+
+
+def try_delete_calendar_event(appointment) -> None:
+    """Remove the Google Calendar event of a cancelled appointment (FR-34). Set
+    settings.CALENDAR_EVENT_DELETER = "dotted.path.to.function"; it must never raise."""
+    path = getattr(settings, "CALENDAR_EVENT_DELETER", None)
+    if path:
+        import_string(path)(appointment)

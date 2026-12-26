@@ -64,8 +64,12 @@ class Command(BaseCommand):
         parser.add_argument("--file", default=str(DEFAULT_SEED_FILE), help="Path to advisor-seed.json")
         parser.add_argument("--password", default=DEFAULT_PASSWORD, help="Password for every demo account")
         parser.add_argument("--no-students", action="store_true", help="Do not create the demo students")
+        parser.add_argument("--if-empty", action="store_true", help="Skip when the demo administrator exists")
 
     def handle(self, *args, **options):
+        if options["if_empty"] and get_user_model().objects.filter(email=ADMIN_EMAIL).exists():
+            self.stdout.write("Demo seed already present; skipping.")
+            return
         path = Path(options["file"])
         if not path.exists():
             raise CommandError(f"Seed file not found: {path}")
@@ -132,10 +136,13 @@ class Command(BaseCommand):
                 },
             )
             profile.interests.set(interests[name] for name in item["interests"])
-            profile.office_hours.all().delete()
-            for hour in item.get("office_hours", []):
-                OfficeHour.objects.create(advisor=profile, day_of_week=DAYS[hour["day"]],
-                                          start_time=_time(hour["start"]), end_time=_time(hour["end"]))
+            wanted = {(DAYS[h["day"]], _time(h["start"]), _time(h["end"])) for h in item.get("office_hours", [])}
+            for hour in profile.office_hours.all():
+                # Keep hours that existing appointments point to (protected foreign key); remove the rest.
+                if (hour.day_of_week, hour.start_time, hour.end_time) not in wanted and not hour.appointments.exists():
+                    hour.delete()
+            for day, start, end in wanted:
+                OfficeHour.objects.get_or_create(advisor=profile, day_of_week=day, start_time=start, end_time=end)
 
     def _students(self, departments, interests, password):
         for number, name, department, year, gpa, picked in DEMO_STUDENTS:

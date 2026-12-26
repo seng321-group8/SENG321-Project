@@ -29,13 +29,18 @@ def _when(appointment):
     return timezone.localtime(appointment.start_at).strftime("%d.%m.%Y %H:%M")
 
 
+def _where(appointment):
+    """The room for an in-person meeting, the link for an online one (shown by calendar apps)."""
+    return appointment.meeting_link if appointment.meeting_type == ONLINE else appointment.location
+
+
 def appointment_ics(appointment, method="PUBLISH", sequence=0):
     student, advisor = appointment.student.user, appointment.advisor.user
     return build_ics(
         uid=appointment.calendar_event_id or f"appointment-{appointment.pk}@{DOMAIN}",
         summary=f"Career advising: {_name(student)} and {_name(advisor)}",
         start=appointment.start_at, end=appointment.end_at,
-        description=appointment.note, location=appointment.location or None,
+        description=appointment.note, location=_where(appointment) or None,
         url=appointment.meeting_link or None,
         organizer=(_name(advisor), advisor.email),
         attendees=[(_name(student), student.email)],
@@ -72,8 +77,8 @@ def send_decision_emails(appointment_id, approved):
               f"Choose another slot at {settings.FRONTEND_URL}.", student.email)
         return
     calendar = appointment_ics(appointment, method="REQUEST")
-    place = appointment.meeting_link if appointment.meeting_type == ONLINE else appointment.location
-    body = f"Your appointment on {_when(appointment)} is confirmed.\nLocation or link: {place or '-'}"
+    label = "Meeting link" if appointment.meeting_type == ONLINE else "Location"
+    body = f"Your appointment on {_when(appointment)} is confirmed.\n{label}: {_where(appointment) or '-'}"
     _send(f"Appointment confirmed - {_when(appointment)}", body, student.email, calendar)
     _send(f"Appointment confirmed - {_when(appointment)}", body, advisor.email, calendar)
 

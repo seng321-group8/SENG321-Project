@@ -1,7 +1,7 @@
 # Sequence: Appointment and Advisor Change
 
-> Issue #68 · Reviewers: Nil, Fatima
-> Paths, bodies and status codes follow `openapi.yaml` v0.5.0 (#70).
+> Issues #68 and #171 · Reviewers: Nil, Fatima, Aybüke
+> Paths, bodies and status codes follow `openapi.yaml` (#70). Updated in #171 to match `appointment_api/`, `change_requests/`, `notifications.py` and `google_calendar/`.
 
 ## 1. Appointment: request, confirm, e-mail with .ics
 
@@ -10,6 +10,7 @@ sequenceDiagram
     actor S as Student
     participant API as Backend API
     participant DB as Database
+    participant Cal as Calendar Integration
     participant Mail as E-mail service
     actor A as Advisor
 
@@ -17,8 +18,10 @@ sequenceDiagram
     API-->>S: 200 free slots (officeHourId, startAt, endAt)
 
     S->>API: POST /appointments (officeHourId, startAt, meetingType, note)
-    API->>DB: Check own advisor, 30-minute grid, window, slot free, no other active appointment
-    alt startAt not a bookable time
+    API->>DB: Check own advisor, 30-minute grid, 14-day window, slot free, no other active appointment
+    alt not the student's own advisor
+        API-->>S: 403 FORBIDDEN
+    else startAt not a bookable time
         API-->>S: 400 INVALID_START_TIME
     else online not offered
         API-->>S: 400 ONLINE_NOT_OFFERED
@@ -26,46 +29,64 @@ sequenceDiagram
         API-->>S: 409 SLOT_ALREADY_BOOKED / ACTIVE_APPOINTMENT_EXISTS
     else free
         API->>DB: INSERT appointment (status=REQUESTED)
-        API->>Mail: New request e-mail to the advisor
+        API->>Mail: After the commit, new request e-mail to the advisor
         API-->>S: 201 Created (REQUESTED)
     end
 
     A->>API: POST /appointments/{id}/confirm (meetingLink if needed)
-    API->>DB: status=CONFIRMED (Google Meet link or manual link)
-    API->>API: Create .ics file
-    API->>Mail: Confirmation e-mail with .ics to the student
+    API->>DB: Lock the appointment, check it is still REQUESTED
+
+    opt Online appointment
+        alt The advisor connected Google Calendar
+            API->>Cal: Create event with Meet link
+            Cal-->>API: Meet link and event ID (or nothing if Google fails)
+        end
+        alt No Meet link was created
+            API->>API: Use the https meetingLink sent by the advisor
+            Note over API: Empty or invalid link: 400 MEETING_LINK_REQUIRED or VALIDATION_ERROR
+        end
+    end
+
+    API->>DB: status=CONFIRMED, meeting link and its source (google_meet or manual)
+    API->>Mail: After the commit, confirmation e-mail with .ics to the student and the advisor
     API-->>A: 200 OK
 
     opt The advisor rejects
         A->>API: POST /appointments/{id}/reject (reason)
         API->>DB: status=REJECTED, slot is free again
-        API->>Mail: Rejection e-mail to the student
+        API->>Mail: After the commit, rejection e-mail to the student
         API-->>A: 200 OK
     end
 ```
 
+A request can only be booked inside the next 14 days (D-29) and only on the 30-minute grid of one of the advisor's office hours. Two requests for the same slot at the same moment are decided by the database: the unique partial indexes let one win and the other receives 409. For an in-person appointment the location of the office hour is copied and a `meetingLink` sent by mistake is ignored. After the start time the advisor marks a confirmed appointment as `COMPLETED` or `NO_SHOW` (`PATCH /appointments/{id}`); before the start time this is a 409.
+
 ## 2. Cancellation and the 30-minute lock
 
-An appointment cannot be cancelled by either side within 30 minutes of its start.
+An appointment cannot be cancelled by either side within 30 minutes of its start. The other side always gets an e-mail; the person who cancels gets one too only when the appointment was already confirmed (the e-mail then carries the cancelling calendar file).
 
 ```mermaid
 sequenceDiagram
     actor U as Student / Advisor
     participant API as Backend API
     participant DB as Database
+    participant Cal as Calendar Integration
     participant Mail as E-mail service
 
     U->>API: POST /appointments/{id}/cancel (reason)
-    API->>DB: Get the appointment
+    API->>DB: Lock the appointment, check the user is the student or the advisor of it
     alt reason is missing
-        API-->>U: 400 Validation error
+        API-->>U: 400 VALIDATION_ERROR
     else status is not REQUESTED or CONFIRMED
-        API-->>U: 409 Conflict
+        API-->>U: 409 APPOINTMENT_STATE_CONFLICT
     else startAt - now <= 30 min
         API-->>U: 409 CANCELLATION_WINDOW_CLOSED
     else can be cancelled
         API->>DB: status=CANCELLED, cancelled_by, cancellation_reason, cancelled_at=now
-        API->>Mail: Cancellation e-mail to the other side
+        API->>Mail: After the commit, cancellation e-mail (.ics CANCEL if it was confirmed)
+        opt Was CONFIRMED and has a Google event
+            API->>Cal: After the commit, delete the event (a Google error is only logged)
+        end
         API-->>U: 200 OK
     end
 ```
@@ -82,39 +103,50 @@ sequenceDiagram
     participant Mail as E-mail service
 
     S->>API: POST /advisor-change-requests (reason, explanation)
-    API->>DB: Is there a PENDING request?
-    alt a PENDING request exists
-        API-->>S: 409 Conflict
+    API->>DB: Does the student have an advisor? Is there a PENDING request?
+    alt no assigned advisor
+        API-->>S: 400 VALIDATION_ERROR
+    else a PENDING request exists
+        API-->>S: 409 PENDING_REQUEST_EXISTS
     else none
-        API->>DB: INSERT change_request (PENDING)
-        API->>Mail: Notification to the administrator
+        API->>DB: INSERT change_request (PENDING, current advisor)
         API-->>S: 201 Created
     end
 
     AD->>API: POST /admin/advisor-change-requests/{id}/decision (APPROVED, decisionNote)
-    API->>DB: status=APPROVED
-    API->>M: Re-match this student without the current advisor (trigger=change_request)
-    M->>DB: INSERT matching_run (RUNNING, change_request_id)
-    M->>DB: Score with the matching rules and free quota
-    M->>DB: INSERT matching_results, run=COMPLETED
-    alt another advisor found
-        M-->>API: New advisor
-        API->>DB: students.advisor_id = new advisor, new_advisor_id set, outcome=reassigned
-        API->>DB: Future REQUESTED/CONFIRMED appointments with the old advisor become CANCELLED
-        API->>Mail: Notification to the student, the old and the new advisor
-    else no other advisor has free quota
-        API->>DB: outcome=kept_current_advisor, student keeps the advisor, no appointment is cancelled
-        API->>Mail: Notification to the student
+    API->>DB: Lock the request
+    alt already decided
+        API-->>AD: 409 REQUEST_ALREADY_DECIDED
+    else the student's advisor changed in the meantime
+        API-->>AD: 409 ADVISOR_ASSIGNMENT_CHANGED
+    else pending
+        API->>M: Re-match this student without the current advisor
+        M->>DB: INSERT matching_run (trigger=change_request, change_request_id) and matching_result, run=COMPLETED
+        alt another advisor found
+            M-->>API: New advisor
+            API->>DB: status=APPROVED, outcome=reassigned, new_advisor_id set, students.advisor_id = new advisor
+            API->>DB: Future REQUESTED/CONFIRMED appointments with the old advisor become CANCELLED
+            API->>Mail: After the commit, cancellation e-mails for each cancelled appointment
+            opt No appointment was cancelled
+                API->>Mail: After the commit, e-mail to the old advisor
+            end
+        else no other advisor has free quota
+            M-->>API: No advisor
+            API->>DB: status=APPROVED, outcome=kept_current_advisor
+            API->>Mail: After the commit, e-mail to the student (advisor and appointments stay)
+        end
+        API->>DB: decision_note, decided_by, decided_at
+        API-->>AD: 200 OK
     end
-    API-->>AD: 200 OK
 
     opt The administrator rejects
         AD->>API: POST /admin/advisor-change-requests/{id}/decision (REJECTED, decisionNote)
         API->>DB: status=REJECTED
-        API->>Mail: Notification to the student
         API-->>AD: 200 OK
     end
 ```
+
+The decision, the re-match record, the new assignment and the appointment cancellations are saved in one database transaction; e-mails are sent only after it has committed. The student sees the result (`status`, `outcome`, `newAdvisorId`) in the web application; the code sends no e-mail when a request is created or rejected, and no e-mail to the new advisor.
 
 ## 4. Appointment state diagram
 

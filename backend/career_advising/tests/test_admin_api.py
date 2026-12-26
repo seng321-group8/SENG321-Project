@@ -114,6 +114,7 @@ class AdvisorTests(AdminApiCase):
         row = res.json()[0]
         self.assertEqual(row["id"], str(advisor.id))
         self.assertEqual(row["email"], "ayse.kaya@ankarabilim.edu.tr")
+        self.assertEqual(row["status"], "ACTIVE")
         self.assertEqual((row["quota"], row["studentCount"]), (20, 1))
         self.assertEqual(row["servedYears"], [1, 3])
         self.assertEqual(row["department"], {"id": str(self.cs.id), "name": "Computer Engineering"})
@@ -129,6 +130,7 @@ class AdvisorTests(AdminApiCase):
         body = res.json()
         self.assertEqual((body["email"], body["quota"], body["studentCount"]),
                          ("mehmet.demir@ankarabilim.edu.tr", 20, 0))
+        self.assertEqual(body["status"], "PENDING_VERIFICATION")
         self.assertEqual(body["department"]["name"], "Electrical Engineering")
         user = User.objects.get(email="mehmet.demir@ankarabilim.edu.tr")
         self.assertEqual((user.role, user.email_verified), ("ADVISOR", False))
@@ -149,7 +151,9 @@ class AdvisorTests(AdminApiCase):
                         format="json")
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.json()["user"]["role"], "ADVISOR")
-        self.assertEqual(AdvisorProfile.objects.get(user__email="mehmet.demir@ankarabilim.edu.tr").quota, 7)
+        advisor = AdvisorProfile.objects.get(user__email="mehmet.demir@ankarabilim.edu.tr")
+        self.assertEqual(self.call("get", "advisors").json()[0]["status"], "ACTIVE")
+        self.assertEqual(advisor.quota, 7)
 
     def test_create_advisor_rejects_bad_input_with_openapi_codes(self):
         ok = {"fullName": "Mehmet Demir", "departmentId": str(self.cs.id)}

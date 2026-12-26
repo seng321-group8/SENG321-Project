@@ -284,3 +284,86 @@ Counts were taken from GitHub on December 14, 2026, and cover the Sprint 3 pull 
 | Implemented the advisor profile, office hours, my students and free slots API (first attempt #154 was replaced by #155 on the current code) | Issue [#128](https://github.com/seng321-group8/SENG321-Project/issues/128) · PR [#155](https://github.com/seng321-group8/SENG321-Project/pull/155) · `backend/career_advising/advisor_api/` |
 | Implemented the appointment API: request, confirm, reject, cancel with the 30-minute lock, outcome and the .ics download | Issue [#90](https://github.com/seng321-group8/SENG321-Project/issues/90) · PR [#160](https://github.com/seng321-group8/SENG321-Project/pull/160) · `backend/career_advising/appointment_api/` |
 | Reviewed teammates' pull requests | [#149](https://github.com/seng321-group8/SENG321-Project/pull/149), [#152](https://github.com/seng321-group8/SENG321-Project/pull/152), [#156](https://github.com/seng321-group8/SENG321-Project/pull/156) |
+
+---
+
+# Individual Contributions — Final
+
+**Team 8 · Career Advisor Matching and Appointment System**
+Release: [`v1.0.0`](https://github.com/seng321-group8/SENG321-Project/releases/tag/v1.0.0) · Milestone: [Final](https://github.com/seng321-group8/SENG321-Project/milestone/3)
+
+This section lists what each member did in the final sprint (December 14 – 27, 2026): the remaining user stories, the automated integration and end-to-end tests, the final Docker setup, the SonarCloud analysis and the final documentation. Every item links to the GitHub records that support it.
+
+## Summary
+
+| Member | GitHub | Role | Merged PRs | Open PRs | Reviews |
+|---|---|---|---|---|---|
+| Aybüke BALÇIK | [aybuke9](https://github.com/aybuke9) | Product Owner and Requirements Engineer | 2 | 0 | 1 |
+| Şevval Nil UÇAR | [niluccr](https://github.com/niluccr) | Scrum Master and Agile Process Coach | 1 | 0 | 2 |
+| Fatima Zehra ÖKTEM | [fatimazhroktem](https://github.com/fatimazhroktem) | Lead Software Architect and Technical Lead | 2 | 0 | 5 |
+| Ebrar COMART | [ebrarcomart](https://github.com/ebrarcomart) | QA and Test Automation Engineer | 2 | 0 | 2 |
+| Yağız Efe DERE | [yagizder](https://github.com/yagizder) | DevOps and CI/CD Infrastructure Engineer | 4 | 0 | 1 |
+| Emine BARAN | [Eminebaran](https://github.com/Eminebaran) | Implementation and Integration Engineer | 2 | 0 | 2 |
+
+Counts were taken from GitHub on December 26, 2026, and cover the final pull requests #181–#193 (the submission and release pull requests are not counted). "Reviews" = pull requests of other members that the member approved.
+
+---
+
+## Aybüke BALÇIK — Product Owner and Requirements Engineer
+- **Responsibilities:** end-to-end test automation, final requirements and traceability, acceptance of the final setup.
+
+| Work | Evidence |
+|---|---|
+| Automated the end-to-end tests with Playwright (15 tests for access, student, advisor, administrator and rule flows), added the E2E workflow and wrote the E2E report; made the demo seed keep office hours that already have appointments | Issue [#173](https://github.com/seng321-group8/SENG321-Project/issues/173) · PR [#181](https://github.com/seng321-group8/SENG321-Project/pull/181) · `e2e/`, `.github/workflows/e2e.yml`, `docs/testing/e2e-report.md` |
+| Completed the final traceability from each functional requirement to code, pull requests and unit, integration and E2E tests (all 40 FRs), the delivery status of all 26 stories and the SC-4 target | Issue [#178](https://github.com/seng321-group8/SENG321-Project/issues/178) · PR [#187](https://github.com/seng321-group8/SENG321-Project/pull/187) · `docs/traceability.md`, `docs/backlog.md`, `docs/proposal.md` |
+| Tested the final Docker setup on macOS (clean start, health checks, demo login, backup and restore) | PR [#190](https://github.com/seng321-group8/SENG321-Project/pull/190) (review comment) |
+| Checked whether the change request e-mails were required (FR-32, FR-38, US-26) and reviewed the architecture update against the code | PR [#188](https://github.com/seng321-group8/SENG321-Project/pull/188) |
+| Reviewed teammates' pull requests | [#188](https://github.com/seng321-group8/SENG321-Project/pull/188) |
+
+## Şevval Nil UÇAR — Scrum Master and Agile Process Coach
+- **Responsibilities:** final sprint planning and tracking, final Figma screens, submission and release.
+
+| Work | Evidence |
+|---|---|
+| Opened and assigned the final issues (#168 – #180) and created the Final milestone | Issues [#168](https://github.com/seng321-group8/SENG321-Project/issues/168)–[#180](https://github.com/seng321-group8/SENG321-Project/issues/180) · [Milestone](https://github.com/seng321-group8/SENG321-Project/milestone/3) |
+| Updated the Figma frames to the implemented student screens with all states and R-5 identifiers | Issue [#179](https://github.com/seng321-group8/SENG321-Project/issues/179) · PR [#183](https://github.com/seng321-group8/SENG321-Project/pull/183) · `docs/ux/` |
+| Kept the final coordination records and the retrospective, wrote the final submission section and published the `v1.0.0` release | Issue [#180](https://github.com/seng321-group8/SENG321-Project/issues/180) · `docs/standups.md`, `docs/retrospective.md`, `CONTRIBUTIONS.md`, `README.md` · [Release](https://github.com/seng321-group8/SENG321-Project/releases/tag/v1.0.0) |
+| Reviewed teammates' pull requests | [#182](https://github.com/seng321-group8/SENG321-Project/pull/182), [#187](https://github.com/seng321-group8/SENG321-Project/pull/187) |
+
+## Fatima Zehra ÖKTEM — Lead Software Architect and Technical Lead
+- **Responsibilities:** Google Calendar integration, architecture documentation, technical review.
+
+| Work | Evidence |
+|---|---|
+| Implemented the Google Calendar connection and automatic Meet links for confirmed appointments, with encrypted tokens and event deletion on cancellation | Issue [#170](https://github.com/seng321-group8/SENG321-Project/issues/170) · PR [#184](https://github.com/seng321-group8/SENG321-Project/pull/184) · `backend/career_advising/google_calendar/` |
+| Updated the C4, deployment, class and sequence diagrams to the implemented system | Issue [#171](https://github.com/seng321-group8/SENG321-Project/issues/171) · PR [#188](https://github.com/seng321-group8/SENG321-Project/pull/188) · `docs/architecture/` |
+| Reviewed teammates' pull requests | [#185](https://github.com/seng321-group8/SENG321-Project/pull/185), [#189](https://github.com/seng321-group8/SENG321-Project/pull/189), [#191](https://github.com/seng321-group8/SENG321-Project/pull/191), [#192](https://github.com/seng321-group8/SENG321-Project/pull/192), [#193](https://github.com/seng321-group8/SENG321-Project/pull/193) |
+
+## Ebrar COMART — QA and Test Automation Engineer
+- **Responsibilities:** integration tests, SonarCloud findings, review of the test work.
+
+| Work | Evidence |
+|---|---|
+| Wrote the API integration tests on PostgreSQL (IT-01 – IT-08), added the integration workflow and wrote the integration report | Issue [#172](https://github.com/seng321-group8/SENG321-Project/issues/172) · PR [#182](https://github.com/seng321-group8/SENG321-Project/pull/182) · `backend/career_advising/tests/integration/`, `docs/testing/integration-report.md` |
+| Resolved all 20 SonarCloud findings and set the coverage scope so that the quality gate passes | Issue [#175](https://github.com/seng321-group8/SENG321-Project/issues/175) · PR [#192](https://github.com/seng321-group8/SENG321-Project/pull/192) · `sonar-project.properties` |
+| Reviewed teammates' pull requests | [#181](https://github.com/seng321-group8/SENG321-Project/pull/181), [#183](https://github.com/seng321-group8/SENG321-Project/pull/183) |
+
+## Yağız Efe DERE — DevOps and CI/CD Infrastructure Engineer
+- **Responsibilities:** final Docker setup, SonarCloud analysis, API fixes.
+
+| Work | Evidence |
+|---|---|
+| Closed the API gaps found in the E2E notes (advisor status, student name in change requests) | Issue [#177](https://github.com/seng321-group8/SENG321-Project/issues/177) · PR [#189](https://github.com/seng321-group8/SENG321-Project/pull/189) · `openapi.yaml` |
+| Finished the one-command Docker setup with automatic demo data, health checks, backup and restore and the run guide | Issue [#176](https://github.com/seng321-group8/SENG321-Project/issues/176) · PR [#190](https://github.com/seng321-group8/SENG321-Project/pull/190) · `docker-compose.yml`, `README.md` |
+| Set up the SonarCloud analysis in CI, wrote the technical debt report and recorded the results before and after remediation | Issue [#174](https://github.com/seng321-group8/SENG321-Project/issues/174) · PRs [#191](https://github.com/seng321-group8/SENG321-Project/pull/191), [#193](https://github.com/seng321-group8/SENG321-Project/pull/193) · `.github/workflows/sonar.yml`, `docs/quality/sonarqube-report.md` |
+| Reviewed teammates' pull requests | [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) |
+
+## Emine BARAN — Implementation and Integration Engineer
+- **Responsibilities:** manual meeting link and CV features.
+
+| Work | Evidence |
+|---|---|
+| Finished the manual meeting link for online appointments (https check, e-mails, advisor screen) | Issue [#169](https://github.com/seng321-group8/SENG321-Project/issues/169) · PR [#185](https://github.com/seng321-group8/SENG321-Project/pull/185) · `backend/career_advising/appointment_api/`, `frontend/src/pages/AdvisorRequestsPage.jsx` |
+| Implemented CV upload, download and delete for students and CV download for the advisor | Issue [#168](https://github.com/seng321-group8/SENG321-Project/issues/168) · PR [#186](https://github.com/seng321-group8/SENG321-Project/pull/186) · `backend/career_advising/cv_api/`, `frontend/src/pages/AdvisorAdviseesPage.jsx` |
+| Reviewed teammates' pull requests | [#184](https://github.com/seng321-group8/SENG321-Project/pull/184), [#190](https://github.com/seng321-group8/SENG321-Project/pull/190) |
+
